@@ -5,6 +5,8 @@ which main agents are waiting on subagents, which need you, what branch each ses
 close you are to your account limits. It uses no tokens. Claude Code posts hook events and status line
 data to a small server on this machine, and the browser page updates within a second.
 
+New here? Follow the step-by-step guide in [`docs/HOW-TO.md`](docs/HOW-TO.md).
+
 ## Run it
 
 1. Double-click `start.cmd` (or run `node server.js` in this folder). Needs Node.js 18 or later.
@@ -103,13 +105,13 @@ To turn it off, set `"pullRequests": false` in `config.json`.
 
 ## What's new in v2
 
-Spec: `Agent Ops Feature Spec v2.md`. Interface between server and page: `docs/build-contract.md`.
+Interface between server and page: `docs/build-contract.md`.
 
 - **Timeline view** (TREE / TIMELINE switch on each session): swimlanes, tool ticks, turn lines, time range.
 - **Tool trail** on every agent card, **loop and stuck alerts** (strip at the top, dismissible), **files per agent** (click the count), **model badge** on every agent (dashed = expected, solid = confirmed).
 - **Notifications:** press NOTIFY in the header, then choose triggers in the settings popover. Only works while the page is open.
 - **Agent types** panel (today / 7 days) and the **result drawer** (click a subagent or MAIN). Brief and result are read from your transcript on demand and never stored.
-- **Themes:** THEME menu in the header, Install (.zip), Export, Theme Lab at `/theme-lab`. Built-in: Neon, Daylight, High Contrast, Glass, Bridge. To make one, see `THEMES.md`, `THEME-CONTRACT.md` and `THEME-PROMPT.md`; check with `node theme-check.js <id>`.
+- **Themes:** THEME menu in the header, Install (.zip), Export, Theme Lab at `/theme-lab`. Included: Neon, Daylight, High Contrast, Glass, Bridge, Outpost, Fluent and Fluent Dark. To make one, see `THEMES.md`, `THEME-CONTRACT.md` and `THEME-PROMPT.md`; check with `node theme-check.js <id>`.
 - **Simulator:** `node simulate.js parallel|loop|background|longwait|permission|churn --port 4790` (add `--fast` for the long waits). From v3 it will not post to port 4777 unless you add `--real`.
 - **Tests:** `node test/run.js` (server) and `node test/page.js` (page and themes). They use temp folders and ports.
 - New `config.json` keys: `timeline`, `timelineDefault`, `toolTrail`, `toolTrailLength`, `alerts`, `filesPerAgent`, `notifications`, `notifyTurnSeconds`, `agentTypes`, `retentionDays` (now 7), `resultPanel`, `themes`, `defaultTheme`, `modelBadges`, `modelNames`.
@@ -117,7 +119,7 @@ Spec: `Agent Ops Feature Spec v2.md`. Interface between server and page: `docs/b
 
 ## What's new in v3
 
-Spec: `docs/Agent-Ops-Feature-Spec-v3.md`. Interface between server, page and tools: `docs/build-contract-v3.md`.
+Interface between server, page and tools: `docs/build-contract-v3.md`.
 Until now the dashboard only watched. v3 can also answer a permission prompt for you, tell you what happened while you were away, keep the past, and cover Codex as well as Claude Code. Every feature can be switched off in `config.json`.
 
 1. **Approve permission prompts.** When an agent asks to run a command or edit a file, the session card shows what it wants (the full command, or a short diff for an edit) with ALLOW, DENY and LET ME ANSWER IN THE TERMINAL. You can type a note with DENY ("use the test database") and the agent sees it. Several prompts queue up, and `A`, `D` and `T` answer the first one. Nothing is ever approved by default: if you do not answer within `permissionHoldSeconds`, or the dashboard is closed or not running, Claude Code shows its normal prompt in the terminal. Allow means "this once"; no permanent rules are added.
