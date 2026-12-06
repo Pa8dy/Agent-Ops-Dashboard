@@ -1,0 +1,15 @@
+<div class="dh">
+  <div><span class="dsup mono">{{session}} · {{turnLabel}}</span>
+    <div class="dt"><h2 class="dname">{{name}}</h2><span class="st" data-state="{{state}}">{{label}}</span>{{widget "modelbadge"}}</div>
+    {{#if hasDesc}}<p class="mono desc">{{desc}}</p>{{/if}}
+  </div>
+  <button type="button" class="close" data-act="close-drawer" aria-label="Close">&times;</button>
+</div>
+<div class="dstats">{{#each stats}}<div><span class="mono dim small">{{label}}</span><b class="mono">{{value}}</b></div>{{/each}}</div>
+{{#if hasBrief}}<h3 class="dsec">{{briefTitle}}</h3><div class="dbox brief">{{widget "brief"}}</div>{{/if}}
+<h3 class="dsec">{{resultTitle}}</h3><div class="dbox result">{{widget "result"}}</div>
+{{#if hasNotes}}{{#each notes}}<p class="mono dim small">{{this}}</p>{{/each}}{{/if}}
+<h3 class="dsec">{{activityTitle}}</h3>
+{{#each trail}}<div class="arow mono"><span class="tg" data-state="{{state}}">{{glyph}}</span><span class="dim">{{clock}}</span><span class="atext">{{text}}</span><span class="adur dim">{{dur}}</span></div>{{else}}<p class="mono dim small">No tool calls recorded.</p>{{/each}}
+{{#if hasFiles}}<h3 class="dsec">FILES</h3><div class="dfiles">{{#each files}}<span class="fchip mono"{{#if edited}} data-edited="1"{{/if}}>{{label}}</span>{{/each}}</div><p class="mono dim small">Edits made through Bash commands are not tracked.</p>{{/if}}
+<p class="dfoot mono dim small">{{footnote}}</p>

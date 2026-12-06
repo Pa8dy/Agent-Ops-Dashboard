@@ -1,0 +1,48 @@
+{
+  "name": "Fluent",
+  "author": "Agent Ops",
+  "version": 1,
+  "contract": 1,
+  "mode": "light",
+  "extends": "neon",
+  "description": "Microsoft 365 style: blue suite bar with app launcher, Teams-style left rail, command bar, Segoe UI, white cards on a grey canvas, Fluent icons and shadows.",
+  "colors": {
+    "bg": "#F5F5F5",
+    "panel": "#FFFFFF",
+    "card": "#FFFFFF",
+    "line": "#E0E0E0",
+    "line2": "#D1D1D1",
+    "text": "#242424",
+    "hi": "#242424",
+    "dim": "#616161",
+    "mid": "#424242",
+    "track": "#EBEBEB",
+    "work": "#0F6CBD",
+    "wait": "#5C2E91",
+    "ask": "#BC4B09",
+    "done": "#0E700E",
+    "idle": "#616161",
+    "ended": "#707070",
+    "fail": "#C50F1F",
+    "modelOpus": "#AF33A1",
+    "modelSonnet": "#00727A",
+    "modelHaiku": "#4F52B2",
+    "modelOther": "#616161"
+  },
+  "effects": {
+    "glow": 0,
+    "grid": false,
+    "corners": "rounded",
+    "radius": 8
+  },
+  "motion": {
+    "level": "full",
+    "speed": 0.8
+  },
+  "templates": [
+    "layout",
+    "header",
+    "screens",
+    "kpi"
+  ]
+}

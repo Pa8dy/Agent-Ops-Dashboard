@@ -1,0 +1,24 @@
+{
+  "name": "Outpost",
+  "author": "David",
+  "version": 1,
+  "contract": 1,
+  "mode": "dark",
+  "extends": "neon",
+  "description": "Late-70s practical-effects console: maroon hull panels, recessed CRT screens, white vector line art, phosphor glow, lit push keys and a targeting reticle for the main agent.",
+  "colors": {
+    "bg": "#3A1013", "panel": "#050708", "card": "#0B0F12", "line": "#3A4650", "line2": "#56636D",
+    "text": "#E9F1F7", "hi": "#FFFFFF", "dim": "#A9B6BE", "mid": "#C9D6DD", "track": "#1B2227",
+    "work": "#E9F1F7", "wait": "#F5C451", "ask": "#FF6A3D", "done": "#7CFF9B", "idle": "#6ED6CF", "ended": "#8A959C", "fail": "#FF2E63",
+    "modelOpus": "#FFD9A0", "modelSonnet": "#C9B6FF", "modelHaiku": "#9FE7FF", "modelOther": "#A9B6BE"
+  },
+  "effects": { "glow": 0.8, "grid": false, "corners": "rounded", "radius": 14 },
+  "fonts": {
+    "display": { "family": "Michroma", "files": { "400": "assets/michroma-latin-400-normal.woff2" } },
+    "mono": { "family": "Share Tech Mono", "files": { "400": "assets/share-tech-mono-latin-400-normal.woff2" } }
+  },
+  "motion": { "level": "full", "speed": 1 },
+  "sounds": { "notify": "assets/chirp.wav", "alert": "assets/alarm.wav" },
+  "glyphs": {},
+  "templates": ["layout", "header", "kpi", "session", "mainAgent", "agentCard", "limitCard", "agentTypes"]
+}

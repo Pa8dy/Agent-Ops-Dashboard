@@ -1,0 +1,7 @@
+<div class="g-card" data-state="{{state}}" data-sid="{{sid}}" data-agent="{{agent}}" data-who="{{name}}" data-act="drawer" role="button" tabindex="0"{{#if bg}} data-bg="1"{{/if}}{{#if quiet}} data-quiet="1"{{/if}}{{#if hl}} data-hl="1"{{/if}}{{#if hasAlert}} data-alerting="1"{{/if}}>
+  <div class="g-card-t"><span class="g-name">{{name}}</span>{{widget "modelbadge"}}<span class="g-pill">{{label}}</span></div>
+  {{#if hasDesc}}<p class="g-desc">{{desc}}</p>{{/if}}
+  <p class="g-line">{{line}}</p>
+  {{widget "alertbadge"}}
+  <div class="g-meta">{{widget "trail"}}<span>{{timing}}</span>{{widget "files"}}<span>{{tokens}} · {{cost}}</span></div>
+</div>

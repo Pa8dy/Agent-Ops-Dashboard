@@ -1,0 +1,15 @@
+<section class="panel pp" aria-label="Project">
+  <div class="hist-h"><div><a class="chipb mono" href="{{backHref}}">&#8249; PROJECTS</a></div><a class="btn" href="{{csvHref}}" download>EXPORT CSV</a></div>
+  <h2>{{name}}</h2>
+  <div class="hist-f"><span class="seg" role="group" aria-label="Range">{{#each rangeItems}}<button type="button" class="segb" data-act="proj-range" data-v="{{value}}" aria-pressed="{{#if selected}}true{{else}}false{{/if}}">{{label}}</button>{{/each}}</span><span class="mono dim">{{totalLabel}}</span></div>
+  {{#if loading}}<p class="mono dim">Loading...</p>{{/if}}
+  {{#if error}}<p class="mono" data-kind="fail">{{error}}</p>{{/if}}
+  {{#if hasBars}}<h3>DAILY COST</h3>{{widget "bars"}}{{/if}}
+  <div class="pp-cols">
+    {{#if hasTypes}}<div><h3>BY AGENT TYPE</h3>{{#each types}}<div class="srow mono"><span>{{type}} &middot; {{runs}} runs &middot; {{time}}</span><span>{{cost}} &middot; {{tokens}}</span></div>{{/each}}</div>{{/if}}
+    {{#if hasSrc}}<div><h3>BY SOURCE</h3>{{#each srcRows}}<div class="srow mono"><span>{{label}}</span><span>{{value}}</span></div>{{/each}}</div>{{/if}}
+    {{#if hasFiles}}<div><h3>MOST EDITED FILES</h3>{{#each files}}<div class="srow mono"><span>{{name}}</span><span>{{count}}</span></div>{{/each}}</div>{{/if}}
+  </div>
+  {{#if hasSessions}}<h3>SESSIONS</h3><div class="hist-l">{{#each sessions}}<a class="hrow" href="{{href}}" data-sid="{{sid}}" data-state="{{state}}">
+    <span class="hr-n"><b>{{name}}</b><span class="srcb mono">{{srcLabel}}</span></span><span class="hr-m mono"><span>{{startLabel}}</span><span>{{turns}} turns</span><span class="cost">{{cost}}</span></span><span class="hr-s" data-state="{{state}}">{{stateLabel}}</span></a>{{/each}}</div>{{/if}}
+</section>

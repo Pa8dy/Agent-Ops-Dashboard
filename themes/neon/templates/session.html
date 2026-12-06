@@ -1,0 +1,29 @@
+<article class="panel sess" data-kind="session" data-state="{{state}}" data-sid="{{sid}}">
+  <div class="shead">
+    <div class="stitle"><h3>{{nameUpper}}</h3>{{#if hasSrc}}<span class="srcb mono" data-src="{{src}}" data-tip="{{#if hasProject}}{{project}}{{/if}}">{{srcLabel}}</span>{{/if}}{{#if hasProject}}<span class="projb mono">{{project}}</span>{{/if}}<span class="mono cwd">{{cwd}}</span></div>
+    <div class="meta mono">
+      {{#if hasTurn}}<span>TURN <b>{{turn}}</b></span>{{/if}}<span>T+ <b>{{elapsed}}</b></span><span>TOK <b>{{tokens}}</b></span><span>COST <b class="cost">{{cost}}</b></span>
+      {{widget "viewswitch"}}{{widget "bell"}}
+    </div>
+  </div>
+  {{widget "tags"}}
+  {{#if viewTimeline}}
+    {{widget "timeline"}}
+  {{else}}
+    <div class="tree">
+      {{#with main}}{{> mainAgent}}{{/with}}
+      {{#if hasSubs}}
+        <div class="trunk" data-state="{{trunkState}}">{{widget "flow"}}</div>
+        <div class="branches">{{#each subs}}{{> agentCard}}{{/each}}</div>
+      {{else}}
+        <span class="solo">NO DELEGATED AGENTS THIS TURN.</span>
+      {{/if}}
+    </div>
+  {{/if}}
+  {{#if hasOlder}}
+    <div class="lineage"><span class="lh mono">{{lineage.label}}</span>
+      {{#each older}}{{> lineageTurn}}{{/each}}
+      {{#if lineage.hasMore}}<span class="lmore mono">{{lineage.moreLabel}}</span>{{/if}}
+    </div>
+  {{/if}}
+</article>

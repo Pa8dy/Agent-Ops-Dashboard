@@ -1,0 +1,16 @@
+<section class="panel projs" aria-label="Projects">
+  <div class="hist-h"><h2>PROJECTS &middot; {{rangeLabel}}</h2><a class="btn" href="{{csvHref}}" download>EXPORT CSV</a></div>
+  <div class="hist-f">
+    <span class="seg" role="group" aria-label="Range">{{#each rangeItems}}<button type="button" class="segb" data-act="proj-range" data-v="{{value}}" aria-pressed="{{#if selected}}true{{else}}false{{/if}}">{{label}}</button>{{/each}}</span>
+    <select class="sel mono" data-act="proj-src" aria-label="Source">{{#each srcItems}}<option value="{{value}}"{{#if selected}} selected{{/if}}>{{label}}</option>{{/each}}</select>
+  </div>
+  {{#if loading}}<p class="mono dim">Loading...</p>{{/if}}
+  {{#if error}}<p class="mono" data-kind="fail">{{error}}</p>{{/if}}
+  {{#if has}}<div class="tbl-w"><table class="ptable">
+    <thead><tr><th>PROJECT</th><th>ACTIVE</th><th>AGENT</th><th>YOUR TIME</th><th>SESSIONS</th><th>TURNS</th><th>COST</th><th>TOKENS</th><th>TOOLS</th><th>FAIL</th><th>SUB SHARE</th><th>COMMITS</th><th>TREND</th></tr></thead>
+    <tbody>{{#each rows}}{{> projectRow}}{{/each}}</tbody>
+    {{#if hasTotal}}<tfoot>{{#each total}}{{> projectRow}}{{/each}}</tfoot>{{/if}}
+  </table></div>
+  <p class="mono dim small">Active time counts parallel sessions once. Agent time adds them up. Your time is time spent waiting on you.</p>
+  {{else}}{{#if !loading}}{{#if !error}}<p class="mono dim">No project activity in this range.</p>{{/if}}{{/if}}{{/if}}
+</section>

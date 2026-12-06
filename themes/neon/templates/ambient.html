@@ -1,0 +1,22 @@
+<div class="amb-in">
+  <header class="amb-top">
+    <div class="amb-clock mono">{{clock}}</div>
+    <div class="amb-sub mono"><span>{{date}}</span><span>{{spendLabel}} <b>{{spend}}</b></span></div>
+    <div class="amb-lvl mono" data-level="{{level}}">{{levelLabel}}</div>
+    <div class="amb-acts"><button type="button" class="chipb mono" data-act="ambient-sound">{{soundLabel}}</button><button type="button" class="chipb mono" data-act="ambient-full">FULL SCREEN (F)</button><button type="button" class="chipb mono" data-act="ambient-exit">EXIT (ESC)</button></div>
+  </header>
+  <main class="amb-main">
+    {{#each takeover}}<section class="amb-take" role="alertdialog" aria-label="Permission request" data-perm="{{id}}" data-kind="ask">
+      <div class="amb-take-h">NEEDS YOU &middot; {{session}} &middot; {{who}}</div>
+      <div class="amb-take-tool mono">{{tool}}</div>
+      <pre class="amb-take-target mono">{{target}}</pre>
+      {{#if hasCwd}}<div class="mono dim amb-take-cwd">IN {{cwd}}</div>{{/if}}
+      <div class="perm-acts"><button type="button" class="btn perm-allow" data-act="perm-allow" data-id="{{id}}">ALLOW <kbd>A</kbd></button><button type="button" class="btn perm-deny" data-act="perm-deny" data-id="{{id}}">DENY <kbd>D</kbd></button><button type="button" class="btn perm-term" data-act="perm-term" data-id="{{id}}">TERMINAL <kbd>T</kbd></button></div>
+      {{#if hasError}}<div class="perm-err mono">{{error}}</div>{{/if}}
+    </section>{{/each}}
+    {{#if hasQueue}}<div class="amb-queue mono">{{queueLabel}}</div>{{/if}}
+    <section class="amb-tiles">{{#each tiles}}{{> ambientTile}}{{else}}<div class="amb-empty">NO ACTIVE SESSIONS</div>{{/each}}</section>
+    {{#if hasStrip}}<section class="amb-strip">{{#each strip}}{{> ambientTile}}{{/each}}</section>{{/if}}
+  </main>
+  <aside class="amb-rings" aria-label="Limits">{{#each rings}}<div class="amb-ring" data-state="{{state}}">{{widget "ring"}}<div class="amb-rt"><b>{{#each titleWords}}<span class="nw">{{this}}</span> {{/each}}</b><span class="mono">{{#if has}}{{resets}}{{else}}no reading{{/if}}</span></div></div>{{/each}}</aside>
+</div>

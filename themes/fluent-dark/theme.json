@@ -1,0 +1,48 @@
+{
+  "name": "Fluent Dark",
+  "author": "Agent Ops",
+  "version": 1,
+  "contract": 1,
+  "mode": "dark",
+  "extends": "neon",
+  "description": "Microsoft 365 style in dark mode: dark suite bar, Teams-style left rail, command bar, Segoe UI, Fluent dark neutrals, icons and shadows.",
+  "colors": {
+    "bg": "#141414",
+    "panel": "#292929",
+    "card": "#292929",
+    "line": "#3D3D3D",
+    "line2": "#525252",
+    "text": "#FFFFFF",
+    "hi": "#FFFFFF",
+    "dim": "#ADADAD",
+    "mid": "#D6D6D6",
+    "track": "#3D3D3D",
+    "work": "#479EF5",
+    "wait": "#B696E8",
+    "ask": "#FDC47B",
+    "done": "#54B054",
+    "idle": "#ADADAD",
+    "ended": "#858585",
+    "fail": "#E86C74",
+    "modelOpus": "#E591D9",
+    "modelSonnet": "#4FC2C9",
+    "modelHaiku": "#9EA3F5",
+    "modelOther": "#ADADAD"
+  },
+  "effects": {
+    "glow": 0,
+    "grid": false,
+    "corners": "rounded",
+    "radius": 8
+  },
+  "motion": {
+    "level": "full",
+    "speed": 0.8
+  },
+  "templates": [
+    "layout",
+    "header",
+    "screens",
+    "kpi"
+  ]
+}

@@ -1,0 +1,32 @@
+/* Theme Lab chrome. Hardcoded colours on purpose: the previewed theme must not restyle the lab itself. */
+html,body.lab-body{margin:0;background:#050B14;color:#D8F3FF;font-family:"Segoe UI",system-ui,sans-serif}
+.lab-body{min-height:100vh;padding:24px;background-image:linear-gradient(rgba(34,227,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(34,227,255,.05) 1px,transparent 1px);background-size:40px 40px}
+.lab-page{max-width:1500px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+.lab-head{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-start}
+.lab-h1{margin:0;font-size:30px;letter-spacing:.2em;color:#E9FBFF}
+.lab-path{margin:4px 0 0;font-family:Consolas,monospace;font-size:13px;color:#8FB4C9}
+.lab-ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.lab-vis{position:absolute;left:-9999px}
+.lab-sel select{background:#0B2A40;color:#E9FBFF;border:1px solid #1B4A63;padding:9px 12px;font:600 14px Consolas,monospace;letter-spacing:.06em;min-width:160px}
+.lab-seg{display:inline-flex;border:1px solid #1B4A63}
+.lab-seg button{background:transparent;color:#8FB4C9;border:0;padding:9px 14px;font:600 13px Consolas,monospace;letter-spacing:.06em;cursor:pointer}
+.lab-seg button[aria-pressed=true]{background:#0F3A55;color:#E9FBFF}
+.lab-seg button:hover,.lab-seg button:focus-visible,.lab-sel select:focus-visible{outline:2px solid #22E3FF;outline-offset:-2px}
+.lab-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+@media (max-width:1100px){.lab-grid{grid-template-columns:minmax(0,1fr)}}
+.lab-card,.lab-make{background:rgba(8,22,38,.85);border:1px solid #14405A;padding:20px;display:flex;flex-direction:column;gap:12px}
+.lab-make{border-style:dashed;border-color:#22E3FF}
+.lab-make-h{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.lab-h2{margin:0;font-size:16px;letter-spacing:.22em;color:#E9FBFF}.lab-h2.hot{color:#22E3FF}
+.lab-note{margin:0;font:13px/1.5 Consolas,monospace;color:#8FB4C9}
+.lab-btn{background:transparent;color:#22E3FF;border:1px solid #22E3FF;padding:10px 16px;font:600 13px Consolas,monospace;letter-spacing:.1em;cursor:pointer}.lab-btn:hover,.lab-btn:focus-visible{background:rgba(34,227,255,.12)}
+.lab-pre{margin:0;padding:14px;background:#02060C;border:1px solid #14405A;font:12px/1.6 Consolas,monospace;color:#C5E6F5;white-space:pre-wrap;max-height:300px;overflow:auto}
+.lab-frame{border:1px solid #14405A;overflow:visible;margin:0 auto;width:100%;transition:width .2s;position:relative}
+.lab-frame.narrow{width:390px}
+.lab-frame #preview{padding:16px;background:var(--bg,#050B14);color:var(--text,#D8F3FF);font-family:var(--font-display,inherit)}
+.lab-checks{display:flex;flex-direction:column;gap:8px;font:13px/1.4 Consolas,monospace}
+.lab-checks div{display:grid;grid-template-columns:52px 1fr;gap:8px}
+.lab-checks b.pass{color:#3DF5A6}.lab-checks b.warn{color:#FFB547}.lab-checks b.fail{color:#FF6B81}
+.lab-probes{display:flex;flex-wrap:wrap;gap:8px;font:12px Consolas,monospace}
+.lab-probes span{padding:4px 10px;border:2px solid var(--probe);color:var(--probe)}
+@media (prefers-reduced-motion:reduce){.lab-frame{transition:none}}

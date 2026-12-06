@@ -1,0 +1,15 @@
+{
+  "name": "High Contrast",
+  "author": "Agent Ops",
+  "version": 1,
+  "contract": 1,
+  "mode": "dark",
+  "extends": "neon",
+  "colors": {
+    "bg": "#000000", "panel": "rgba(0,0,0,.94)", "card": "#000000", "line": "#9A9A9A", "line2": "#CFCFCF",
+    "text": "#FFFFFF", "hi": "#FFFFFF", "dim": "#D6D6D6", "mid": "#F0F0F0", "track": "#333333",
+    "work": "#00E5FF", "wait": "#D7A8FF", "ask": "#FFE600", "done": "#00FF9C", "idle": "#D0D0D0", "ended": "#8C8C8C", "fail": "#FF5C6C",
+    "modelOpus": "#FFE600", "modelSonnet": "#D7A8FF", "modelHaiku": "#00E5FF", "modelOther": "#D6D6D6"
+  },
+  "effects": { "glow": 0, "grid": false, "corners": "square", "radius": 0 }
+}

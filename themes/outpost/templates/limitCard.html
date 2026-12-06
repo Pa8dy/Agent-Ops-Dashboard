@@ -1,0 +1,15 @@
+<div class="panel lim op-lim" data-state="{{state}}">
+  <div class="lim-h"><span class="lbl">{{title}}</span><span class="mono dim small">{{resets}}</span></div>
+  {{#if has}}
+    <div class="op-limrow">
+      <div class="op-radar" style="--p:{{pct}}" aria-hidden="true"><i class="op-sweep"></i><span class="op-rnum">{{pctText}}<small>%</small></span></div>
+      <div class="op-limtxt">
+        {{widget "limitbar"}}
+        <span class="mono note" data-state="{{noteState}}">{{note}}</span>
+        <span class="mono dim small">The bar's white marker shows how much of the window has passed.</span>
+      </div>
+    </div>
+  {{else}}
+    <span class="mono dim small">{{note}}</span>
+  {{/if}}
+</div>

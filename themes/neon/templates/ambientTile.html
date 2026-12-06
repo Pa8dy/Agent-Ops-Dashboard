@@ -1,0 +1,5 @@
+<article class="amb-tile" data-state="{{state}}" data-sid="{{sid}}"{{#if compact}} data-compact="1"{{/if}}{{#if hasMarker}} data-marker="{{marker}}"{{/if}}{{#if pulse}} data-pulse="1"{{/if}}>
+  <div class="amb-th"><b class="amb-name">{{name}}</b>{{#if hasSrc}}<span class="amb-src mono">{{srcLabel}}</span>{{/if}}</div>
+  <div class="amb-st">{{label}}{{#if hasMarker}} &middot; {{markerLabel}}{{/if}}{{#if compact}} &middot; {{since}}{{/if}}</div>
+  {{#if !compact}}{{#if hasTool}}<div class="amb-tool mono">{{tool}}</div>{{/if}}<div class="amb-meta mono">{{#if hasSubs}}{{subsLabel}} &middot; {{/if}}{{since}} IN THIS STATE{{#if project}} &middot; {{project}}{{/if}}</div>{{/if}}
+</article>

@@ -1,0 +1,6 @@
+<a class="hrow" href="{{href}}" data-sid="{{sid}}" data-state="{{state}}">
+  <span class="hr-n"><b>{{nameUpper}}</b><span class="srcb mono" data-src="{{src}}">{{srcLabel}}</span>{{#if pinned}}<span class="pin mono" data-tip="Pinned: kept beyond the log retention">PINNED</span>{{/if}}{{#if live}}<span class="pin mono" data-state="work">LIVE</span>{{/if}}</span>
+  <span class="hr-p mono dim">{{project}}{{#if cwd}} &middot; {{cwd}}{{/if}}</span>
+  <span class="hr-m mono"><span>{{startLabel}} &rarr; {{endLabel}}</span><span>{{duration}}</span><span>{{turns}} turns</span><span>{{agents}} agents</span><span class="cost">{{cost}}</span>{{#if hasFails}}<span data-state="fail">{{fails}} failed calls</span>{{/if}}{{#if hasAlerts}}<span data-state="ask">{{alerts}} alerts</span>{{/if}}</span>
+  <span class="hr-s" data-state="{{state}}">{{stateLabel}}</span>
+</a>

@@ -1,0 +1,6 @@
+<span class="screens" role="group" aria-label="Screens">
+  <span class="seg">{{#each items}}<a class="segb" href="{{href}}" data-screen="{{key}}" aria-pressed="{{#if active}}true{{else}}false{{/if}}"{{#if active}} aria-current="page"{{/if}}>{{label}}</a>{{/each}}</span>
+  {{#if hasPerms}}<button type="button" class="chipb mono perm-q" data-act="perm-first" data-kind="ask" aria-label="Go to the first waiting permission prompt">&#9679; {{permLabel}}</button>{{/if}}
+  {{#if hasDigest}}<button type="button" class="chipb mono" data-act="digest" aria-haspopup="dialog">DIGEST</button>{{/if}}
+  {{#if hasAmbient}}<button type="button" class="chipb mono" data-act="ambient" data-tip="Full-screen second-screen view (F)">AMBIENT</button>{{/if}}
+</span>

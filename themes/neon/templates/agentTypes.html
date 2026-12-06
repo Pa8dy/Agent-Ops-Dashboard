@@ -1,0 +1,22 @@
+<section class="panel atypes">
+  <div class="at-h"><h2>AGENT TYPES</h2>
+    <span class="seg" role="group" aria-label="Range">
+      <button type="button" class="segb" aria-pressed="{{#if isToday}}true{{else}}false{{/if}}" data-act="atrange" data-v="today">TODAY</button>
+      <button type="button" class="segb" aria-pressed="{{#if isWeek}}true{{else}}false{{/if}}" data-act="atrange" data-v="week">7 DAYS</button>
+    </span>
+  </div>
+  {{#if loading}}<p class="mono dim small">Loading...</p>{{else}}
+    {{#if has}}
+      <table class="mono at"><thead><tr><th>TYPE</th><th>MODEL</th><th>RUNS</th><th>AVG</th><th>COST</th></tr></thead><tbody>
+        {{#each rows}}<tr data-tip="{{detail}}"><td class="aty">{{type}}</td><td><span class="mtxt" data-model="{{modelFamily}}">{{model}}</span></td><td>{{runs}}</td><td>{{avg}}</td><td class="acost"><span class="abar"><i style="width:{{barPct}}%"></i></span>{{cost}}</td></tr>{{/each}}
+      </tbody></table>
+      {{#if hasNote}}<p class="mono dim small">{{note}}</p>{{/if}}
+    {{else}}<p class="mono dim small">No agents recorded in this range yet.</p>{{/if}}
+  {{/if}}
+  {{#if isWeek}}{{#if hasHistory}}
+    <p class="lbl at-days">BY DAY</p>
+    <table class="mono at"><thead><tr><th>DAY</th><th>SESS</th><th>TOOLS</th><th>AGENTS</th><th>WAIT</th></tr></thead><tbody>
+      {{#each history}}<tr><td>{{day}}</td><td>{{sessions}}</td><td>{{tools}}</td><td>{{agents}}</td><td>{{waiting}}</td></tr>{{/each}}
+    </tbody></table>
+  {{/if}}{{/if}}
+</section>

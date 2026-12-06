@@ -1,0 +1,4 @@
+<div class="lt">
+  <span class="ltn mono">{{turnLabel}}<small>{{total}}</small></span><div class="lrail"></div>
+  <div class="lchips">{{#each chips}}<button type="button" class="lchip mono" data-act="drawer" data-sid="{{sid}}" data-agent="{{agent}}" data-tip="{{tip}}"><b>{{type}}</b>{{desc}}{{#if hasModel}} <span class="mtxt" data-model="{{modelFamily}}">{{model}}</span>{{/if}}<i>{{took}}{{#if bg}} · BG{{/if}}</i></button>{{/each}}</div>
+</div>

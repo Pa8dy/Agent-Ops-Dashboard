@@ -1,0 +1,8 @@
+<div class="g-main" data-kind="main" data-state="{{state}}" data-sid="{{sid}}" data-agent="main" data-who="main"{{#if hl}} data-hl="1"{{/if}}>
+  {{widget "rings"}}
+  <div class="g-main-t">
+    <b class="g-st">{{label}}</b>
+    <span class="g-line">{{#if hasModel}}{{modelLabel}} · {{/if}}{{line}}</span>
+    <span class="g-meta">{{widget "trail"}}{{widget "files"}}{{widget "alertbadge"}}<span>{{timing}}</span></span>
+  </div>
+</div>

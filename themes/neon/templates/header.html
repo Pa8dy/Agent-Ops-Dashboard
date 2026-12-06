@@ -1,0 +1,16 @@
+<header>
+  <div class="brand">
+    <div class="logo" aria-hidden="true"><i class="l1"></i><i class="l2"></i><i class="l3"></i></div>
+    <div><h1>{{title}}</h1><span class="sub">{{subtitle}}</span></div>
+  </div>
+  <div class="chips mono">
+    {{#each notes}}<span class="chip" data-kind="ask" data-tip="{{tip}}">{{text}}</span>{{/each}}
+    <span class="chip live" data-state="{{linkState}}">&#9679; {{linkLabel}}</span>
+    {{#if hasFive}}<span class="chip">5H <b data-state="{{fiveState}}">{{five}}</b></span>{{/if}}
+    {{#if hasSeven}}<span class="chip">7D <b data-state="{{sevenState}}">{{seven}}</b></span>{{/if}}
+    {{widget "controls"}}
+    <span class="chip">{{host}}</span>
+    <span class="chip">{{observer}}</span>
+    <span class="chip hi">{{clock}}</span>
+  </div>
+</header>

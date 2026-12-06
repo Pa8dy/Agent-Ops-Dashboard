@@ -1,0 +1,10 @@
+<div class="b-card" data-state="{{state}}" data-sid="{{sid}}" data-agent="{{agent}}" data-who="{{name}}" data-act="drawer" role="button" tabindex="0"{{#if bg}} data-bg="1"{{/if}}{{#if quiet}} data-quiet="1"{{/if}}{{#if hl}} data-hl="1"{{/if}}{{#if hasAlert}} data-alerting="1"{{/if}}>
+  <span class="b-pillst">{{label}}</span>
+  <div class="b-card-b">
+    <div class="b-card-t"><b class="b-cname">{{name}}</b>{{widget "modelbadge"}}<span class="b-num">{{tokens}} · {{cost}}</span></div>
+    {{#if hasDesc}}<p class="b-desc">{{desc}}</p>{{/if}}
+    <p class="b-line">{{line}}</p>
+    {{widget "alertbadge"}}
+    <div class="b-meta">{{widget "trail"}}<span>{{timing}}</span>{{widget "files"}}</div>
+  </div>
+</div>

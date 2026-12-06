@@ -1,0 +1,17 @@
+{
+  "name": "Bridge",
+  "author": "Agent Ops",
+  "version": 1,
+  "contract": 1,
+  "mode": "dark",
+  "extends": "neon",
+  "colors": {
+    "bg": "#000000", "panel": "#0A0A0F", "card": "#0A0A0F", "line": "#5A4A6E", "line2": "#9A86B8",
+    "text": "#F2EDE4", "hi": "#FFFFFF", "dim": "#B9AEC8", "mid": "#DAD2E6", "track": "#241C30",
+    "work": "#FF9C00", "wait": "#CC99CC", "ask": "#FFDD55", "done": "#99CCFF", "idle": "#9A9A9A", "ended": "#7C7090", "fail": "#FF5555",
+    "modelOpus": "#FF9C00", "modelSonnet": "#CC99CC", "modelHaiku": "#99CCFF", "modelOther": "#B9AEC8"
+  },
+  "effects": { "glow": 0, "grid": false, "corners": "rounded", "radius": 24 },
+  "fonts": { "display": { "family": "Antonio", "files": { "500": "assets/antonio-latin-500-normal.woff2" } } },
+  "templates": ["layout", "header", "session", "agentCard"]
+}

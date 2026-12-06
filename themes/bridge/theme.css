@@ -1,0 +1,50 @@
+/* Bridge: LCARS-inspired. Black field, rounded elbows and pill bars. Replaces layout, header, session, agentCard. */
+:root{--font-display:"Antonio","Arial Narrow",Impact,sans-serif;--font-mono:Consolas,"Courier New",monospace;--o:#FF9C00;--l:#CC99CC;--b:#99CCFF}
+body{background:#000;text-transform:uppercase;letter-spacing:.06em}
+body::before,body::after{display:none}
+h1,h2,h3{font-weight:500;letter-spacing:.1em}
+.b-frame{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;max-width:1500px;margin:0 auto;padding:16px}
+.b-side{display:flex;flex-direction:column;gap:6px}
+.b-side i{display:block;border-radius:0 0 0 0}.b-s1{height:120px;background:var(--o);border-radius:48px 0 0 0}.b-s2{height:50px;background:var(--l)}.b-s3{height:180px;background:var(--b)}.b-s4{flex:1;min-height:60px;background:var(--o);border-radius:0 0 0 48px}
+.b-main{min-width:0}
+@media (max-width:800px){.b-frame{grid-template-columns:1fr}.b-side{flex-direction:row;height:28px}.b-side i{height:auto!important;flex:1}.b-s1{border-radius:28px 0 0 28px}.b-s4{border-radius:0 28px 28px 0;min-height:0}}
+.b-head{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin-bottom:14px}
+.b-title{display:flex;align-items:center;gap:14px}.b-cap{width:64px;height:40px;background:var(--o);border-radius:20px 0 0 20px}
+h1{color:var(--o);font-size:34px;margin:0}.sub{color:var(--l)}
+.chip,.chipb{border:0;border-radius:999px;background:var(--l);color:#000;padding:4px 14px}.chip *,.chipb *{color:#000!important}
+.chip.live{background:var(--b)}.chip[data-kind=ask]{background:var(--o)}
+.panel{clip-path:none;background:#000;border:0;border-left:14px solid var(--l);border-radius:0 18px 18px 0}
+.seg{border:0;gap:4px;background:none}.segb{border:0;border-radius:999px;background:#241C30;color:var(--mid);padding:4px 14px}.segb[aria-pressed=true]{background:var(--o);color:#000}
+.btn,.tagb{border-radius:999px}
+.tag,.tg{border-radius:999px}
+.gbar,.gbar .fill{border-radius:999px}
+.b-count{color:var(--b)}
+.b-sess{display:block;margin-bottom:18px}
+.b-elbow{display:flex;align-items:stretch;gap:6px;height:48px}
+.b-bar{flex:0 0 80px;background:var(--c);border-radius:24px 0 0 0}
+.b-name{flex:1;margin:0;display:flex;align-items:center;padding:0 16px;font-size:24px;color:#000;background:var(--c);border-radius:0 24px 0 0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.b-state{display:flex;align-items:center;padding:0 16px;background:var(--l);color:#000;border-radius:0 24px 0 0;font-weight:600}
+.b-body{margin-left:0;border-left:80px solid var(--c);padding:14px 16px;display:flex;flex-direction:column;gap:12px;background:#000;border-radius:0 0 0 0}
+.b-info{margin:0;font:13px var(--font-mono);color:var(--dim);overflow-wrap:anywhere}
+.b-tools{display:flex;gap:8px;align-items:center}
+.b-subs{display:flex;flex-direction:column;gap:8px}
+.b-card{display:flex;gap:6px;cursor:pointer;min-height:56px}
+.b-pillst{flex:0 0 120px;display:flex;align-items:center;justify-content:flex-end;padding:0 14px;background:var(--c);color:#000;border-radius:28px 0 0 28px;font-weight:600;font-size:14px;text-align:right}
+.b-card-b{flex:1;min-width:0;padding:8px 14px;background:#12101A;border-radius:0 18px 18px 0;display:flex;flex-direction:column;gap:3px}
+.b-card:hover .b-card-b,.b-card:focus-visible .b-card-b{background:#1C1828}.b-card:focus-visible{outline:2px solid var(--b);outline-offset:2px}
+.b-card[data-alerting] .b-pillst{background:var(--ask)}
+.b-card[data-hl] .b-card-b{box-shadow:inset 0 0 0 2px var(--b)}.b-card[data-bg] .b-card-b{border:1px dashed var(--c)}.b-card[data-quiet]{opacity:.6}
+.b-card-t{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.b-cname{font-size:18px;color:var(--hi);font-weight:500}.b-num{margin-left:auto;color:var(--o);font:13px var(--font-mono)}
+.b-desc,.b-line{margin:0;font:13px var(--font-mono);color:var(--mid);text-transform:none;overflow-wrap:anywhere}
+.b-meta{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font:12px var(--font-mono);color:var(--dim)}
+.b-earlier{display:flex;flex-direction:column;gap:6px;border-top:4px solid var(--l);padding-top:10px}
+.drawer{border-left:14px solid var(--o);border-radius:0;background:#000}
+*{text-shadow:none!important}
+.panel{box-shadow:none!important;margin-bottom:12px}
+
+/* v3 parts: commands and file paths keep their case; rounded LCARS ends */
+.perm-target,.perm-diff,.perm-note,.amb-take-target,.rp-t,.hr-p,.sel{text-transform:none}
+.perm,.hrow,.away{border-radius:0 18px 18px 0}
+.hrow{border-left-width:14px}
+.ambient{background:#000}
+.amb-tile{border-radius:0 24px 24px 0}

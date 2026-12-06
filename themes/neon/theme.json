@@ -1,0 +1,22 @@
+{
+  "name": "Neon",
+  "author": "Agent Ops",
+  "version": 1,
+  "contract": 1,
+  "mode": "dark",
+  "colors": {
+    "bg": "#050B14", "panel": "rgba(8,22,38,.82)", "card": "#07192A", "line": "#14405A", "line2": "#1B4A63",
+    "text": "#D8F3FF", "hi": "#E9FBFF", "dim": "#8FB4C9", "mid": "#C5E6F5", "track": "#0F2E44",
+    "work": "#22E3FF", "wait": "#B68CFF", "ask": "#FFB547", "done": "#3DF5A6", "idle": "#8FB4C9", "ended": "#5F7F92", "fail": "#FF6B81",
+    "modelOpus": "#FF7AD9", "modelSonnet": "#7EA6FF", "modelHaiku": "#C9F26B", "modelOther": "#8FB4C9"
+  },
+  "effects": { "glow": 1, "grid": true, "corners": "cut", "radius": 0 },
+  "fonts": {
+    "display": { "family": "Rajdhani", "files": { "500": "assets/rajdhani-latin-500-normal.woff2", "600": "assets/rajdhani-latin-600-normal.woff2", "700": "assets/rajdhani-latin-700-normal.woff2" } },
+    "mono": { "family": "JetBrains Mono", "files": { "400": "assets/jetbrains-mono-latin-400-normal.woff2", "600": "assets/jetbrains-mono-latin-600-normal.woff2" } }
+  },
+  "motion": { "level": "full", "speed": 1 },
+  "sounds": {},
+  "glyphs": {},
+  "templates": ["layout", "header", "kpi", "alert", "session", "mainAgent", "agentCard", "lineageTurn", "limitCard", "repoPanel", "feedItem", "statsPanel", "filesPanel", "agentTypes", "drawer", "sideCard", "screens", "permission", "awayCard", "history", "historyRow", "replay", "projects", "projectRow", "projectPage", "ambient", "ambientTile"]
+}

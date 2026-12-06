@@ -1,0 +1,23 @@
+<article class="g-sess" data-kind="session" data-state="{{state}}" data-sid="{{sid}}">
+  <div class="g-head">
+    <div><h3 class="g-title">{{name}}</h3><p class="g-sub">{{cwd}} · turn {{turn}} · {{elapsed}} · {{tokens}} tok</p></div>
+    <div class="g-right"><span class="g-cost">{{cost}}</span>{{widget "viewswitch"}}{{widget "bell"}}</div>
+  </div>
+  {{widget "tags"}}
+  {{#if viewTimeline}}
+    {{widget "timeline"}}
+  {{else}}
+    {{#with main}}{{> mainAgent}}{{/with}}
+    {{#if hasSubs}}
+      <div class="g-subs">{{#each subs}}{{> agentCard}}{{/each}}</div>
+    {{else}}
+      <p class="g-solo">No delegated agents this turn.</p>
+    {{/if}}
+  {{/if}}
+  {{#if hasOlder}}
+    <div class="g-earlier"><p class="g-sub">{{lineage.label}}</p>
+      {{#each older}}{{> lineageTurn}}{{/each}}
+      {{#if lineage.hasMore}}<p class="g-sub">{{lineage.moreLabel}}</p>{{/if}}
+    </div>
+  {{/if}}
+</article>

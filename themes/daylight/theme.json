@@ -1,0 +1,15 @@
+{
+  "name": "Daylight",
+  "author": "Agent Ops",
+  "version": 1,
+  "contract": 1,
+  "mode": "light",
+  "extends": "neon",
+  "colors": {
+    "bg": "#F3F6FA", "panel": "rgba(255,255,255,.92)", "card": "#FFFFFF", "line": "#C4D2E1", "line2": "#A9BCCF",
+    "text": "#14222F", "hi": "#0A1520", "dim": "#4F6478", "mid": "#2E4458", "track": "#DCE5EE",
+    "work": "#0A7EA4", "wait": "#6B46C1", "ask": "#B45309", "done": "#15803D", "idle": "#4B5A69", "ended": "#7D8996", "fail": "#C0263E",
+    "modelOpus": "#B45309", "modelSonnet": "#6B46C1", "modelHaiku": "#0A7EA4", "modelOther": "#4F6478"
+  },
+  "effects": { "glow": 0, "grid": false, "corners": "rounded", "radius": 10 }
+}

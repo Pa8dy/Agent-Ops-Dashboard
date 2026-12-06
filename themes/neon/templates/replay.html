@@ -1,0 +1,14 @@
+<section class="rp" aria-label="Session replay">
+  <div class="rp-h">
+    <a class="chipb mono" href="{{backHref}}">&#8249; HISTORY</a>
+    <div class="rp-t"><h2>REPLAY &middot; {{nameUpper}}</h2><span class="mono dim">{{project}} {{#if cwd}}&middot; {{cwd}}{{/if}}</span></div>
+    {{#if srcLabel}}<span class="srcb mono" data-src="{{src}}">{{srcLabel}}</span>{{/if}}
+    {{#if live}}<a class="chipb mono" href="{{liveHref}}">SESSION IS LIVE</a>{{/if}}
+    {{#if canPin}}<button type="button" class="chipb mono" data-act="rp-pin" aria-pressed="{{#if pinned}}true{{else}}false{{/if}}">{{#if pinned}}UNPIN{{else}}PIN{{/if}}</button>{{/if}}
+  </div>
+  {{#if loading}}<p class="mono dim">Loading...</p>{{/if}}
+  {{#if error}}<p class="mono" data-kind="fail">{{error}}</p>{{/if}}
+  {{widget "scrubber"}}
+  {{widget "replaycard"}}
+  <p class="mono dim small">Replay shows the session as the log recorded it: tool names and targets, not output. It never changes the live screen.</p>
+</section>

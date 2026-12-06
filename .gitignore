@@ -1,0 +1,22 @@
+# real session history and live readings: private, regenerated at run time
+log/
+limits-cache.json
+# local backups, scratch output, duplicate design zip, stray binary
+backup-*/
+Claude outputs/
+Agent Ops v2 Designs-png.zip
+web/_probe.exe
+# installed/rejected theme zips
+themes/_*/
+node_modules/
+# local tooling and caches, not part of the app
+.impeccable/
+.claude/
+.specify/
+spike/
+# internal planning documents
+Agent Ops Feature Spec v2.md
+docs/Agent-Ops-Feature-Spec-v3.md
+# large media: host videos elsewhere and link to them
+art/*.mp4
+

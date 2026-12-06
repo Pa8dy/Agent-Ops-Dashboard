@@ -1,0 +1,18 @@
+<div class="b-frame">
+  <div class="b-side" aria-hidden="true"><i class="b-s1"></i><i class="b-s2"></i><i class="b-s3"></i><i class="b-s4"></i></div>
+  <div class="b-main">
+    <div data-slot="header"></div>
+    <div data-slot="limits"></div>
+    <div data-slot="alerts"></div>
+    <div data-slot="kpis"></div>
+    <div class="cols">
+      <section class="graph">
+        <div class="row graph-h"><h2>AGENT GRAPH</h2><span class="b-count">{{sessionCount}} SESSIONS</span></div>
+        <div data-slot="sessions"></div>
+        <div data-slot="repos"></div>
+      </section>
+      <aside><div data-slot="sidebar"></div></aside>
+    </div>
+    <div data-slot="footer"></div>
+  </div>
+</div>

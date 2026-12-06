@@ -1,0 +1,4 @@
+<section class="panel side-card" data-panel="{{key}}" data-open="{{#if open}}1{{else}}0{{/if}}">
+  <button type="button" class="side-h" data-act="side-toggle" data-panel="{{key}}" aria-expanded="{{#if open}}true{{else}}false{{/if}}">{{widget "sideicon"}}<span class="side-t">{{title}}</span>{{#if hasSummary}}<span class="side-s mono">{{summary}}</span>{{/if}}<span class="side-chev" aria-hidden="true">{{#if open}}&#9662;{{else}}&#9656;{{/if}}</span></button>
+  {{#if open}}<div class="side-b">{{widget "sidebody"}}</div>{{/if}}
+</section>

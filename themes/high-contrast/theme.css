@@ -1,0 +1,12 @@
+/* High Contrast: thicker borders, no decoration. */
+.panel,.card,.tag,.tagb,.chip,.chipb,.btn,.mbadge,.tg,.lchip,.seg,.pop,.drawer{border-width:2px}
+.panel{clip-path:none}
+.card[data-state]{border-width:3px}
+.gbar{height:14px}.gbar .fill{height:14px}
+:focus-visible{outline:3px solid #FFE600;outline-offset:2px}
+
+/* v3 parts */
+.perm,.hrow,.sel,.scrub,.amb-tile{border-width:2px}
+.perm{border-left-width:6px}
+.perm-bar{height:10px}.perm-bar i{height:10px}
+.ambient{background:#000}

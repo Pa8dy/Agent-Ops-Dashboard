@@ -1,0 +1,20 @@
+{{#if quiet}}
+<div class="away-quiet mono" role="status">{{quietText}}</div>
+{{else}}
+<section class="panel away" role="region" aria-label="While you were away">
+  <div class="away-h"><div><h2>{{headline}}</h2><span class="mono dim">{{range}}</span></div><button type="button" class="chipb mono" data-act="away-dismiss">DISMISS</button></div>
+  {{#if loading}}<p class="mono dim">Loading...</p>{{/if}}
+  {{#if error}}<p class="mono" data-kind="fail">{{error}}</p>{{/if}}
+  {{#if hasNeeds}}<div class="away-sec" data-kind="ask"><h3>NEEDS YOU NOW</h3>
+    {{#each needs}}<div class="away-row" data-kind="ask"><span class="aw-who">{{#if isLive}}<button type="button" class="linkb" data-act="jump" data-sid="{{sid}}">{{name}}</button>{{else}}{{name}}{{/if}}</span>{{#if hasSrc}}<span class="srcb mono">{{srcLabel}}</span>{{/if}}<span class="aw-t mono">{{text}}</span><span class="aw-m mono dim">{{meta}}</span>
+      {{#if canDecide}}<span class="aw-acts"><button type="button" class="btn perm-allow" data-act="perm-allow" data-id="{{permId}}">ALLOW</button><button type="button" class="btn perm-deny" data-act="perm-deny" data-id="{{permId}}">DENY</button></span>{{/if}}</div>{{/each}}</div>{{/if}}
+  {{#if hasFinished}}<div class="away-sec" data-kind="done"><h3>FINISHED</h3>
+    {{#each finished}}<div class="away-row" data-kind="done"><span class="aw-who">{{#if isLive}}<button type="button" class="linkb" data-act="jump" data-sid="{{sid}}">{{name}}</button>{{else}}{{#if href}}<a class="linkb" href="{{href}}">{{name}} &#8250; REPLAY</a>{{else}}{{name}}{{/if}}{{/if}}</span>{{#if hasSrc}}<span class="srcb mono">{{srcLabel}}</span>{{/if}}<span class="aw-t mono">{{text}}</span>
+      {{#each checks}}<span class="tag mono" data-kind="{{kind}}">{{text}}</span>{{/each}}</div>{{/each}}</div>{{/if}}
+  {{#if hasProblems}}<div class="away-sec" data-kind="fail"><h3>PROBLEMS</h3>
+    {{#each problems}}<div class="away-row" data-kind="{{kind}}"><span class="aw-who">{{#if isLive}}<button type="button" class="linkb" data-act="jump" data-sid="{{sid}}">{{name}}</button>{{else}}{{name}}{{/if}}</span><span class="aw-t mono">{{text}}</span><span class="aw-m mono dim">{{meta}}</span></div>{{/each}}</div>{{/if}}
+  {{#if hasGit}}<div class="away-sec" data-kind="work"><h3>CHANGED IN GIT</h3>
+    {{#each commits}}<div class="away-row" data-kind="{{kind}}"><span class="aw-who">{{name}}</span><span class="aw-t mono">{{text}}</span><span class="aw-m mono dim">{{meta}}</span></div>{{/each}}</div>{{/if}}
+  {{#if hasSpend}}<div class="away-sec" data-kind="hi"><h3>SPEND</h3><div class="away-row"><span class="aw-t mono">{{spend}}</span>{{#if hasLimits}}<span class="aw-m mono dim">{{limitMoves}}</span>{{/if}}</div></div>{{/if}}
+</section>
+{{/if}}

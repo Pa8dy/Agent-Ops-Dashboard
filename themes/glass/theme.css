@@ -1,0 +1,52 @@
+/* Glass: light, frosted panels, soft depth, calm motion. Replaces session, mainAgent, agentCard and lineageTurn. */
+:root{--font-display:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif;--font-mono:"Cascadia Mono",Consolas,monospace}
+body{background:linear-gradient(160deg,#DCE8F8 0%,#E9E4F5 100%) fixed;font-family:var(--font-display)}
+h1{letter-spacing:.02em;font-size:30px;text-shadow:none}.sub{letter-spacing:.04em}
+h2,h3,.lbl{letter-spacing:.04em}
+.panel{clip-path:none;border:1px solid rgba(255,255,255,.8);background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 1px 2px rgba(26,34,51,.06),0 12px 30px rgba(26,34,51,.08)}
+.chip,.chipb,.btn,.seg,.tag,.tagb,.mbadge,.abadge{border-radius:999px}
+.chip,.chipb{border-color:rgba(26,34,51,.14);background:rgba(255,255,255,.7)}
+.seg{overflow:hidden}.segb{font-family:var(--font-display);font-size:13px;letter-spacing:.02em}
+.tg{border-radius:6px;font-family:var(--font-mono)}
+.kpi b{font-family:var(--font-display);font-weight:600}
+.lim .big{font-family:var(--font-display)}
+.gbar,.gbar .fill{border-radius:99px}
+.card,.core-c{border-radius:var(--radius)}
+.drawer{border-radius:22px 0 0 22px;background:rgba(255,255,255,.96);box-shadow:-12px 0 40px rgba(26,34,51,.18)}
+.drawer-scrim{background:rgba(26,34,51,.22)}
+.pop,.dbox,.dstats{border-radius:16px}
+.alerts,.alert{box-shadow:0 0 0 1px var(--ask),0 12px 30px rgba(26,34,51,.08)}
+/* session, replaced */
+.g-sess{display:flex;flex-direction:column;gap:14px;padding:22px;border-radius:26px;background:rgba(255,255,255,.88);border:1px solid rgba(255,255,255,.9);box-shadow:0 1px 2px rgba(26,34,51,.06),0 14px 34px rgba(26,34,51,.1)}
+.g-head{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:flex-start}
+.g-title{margin:0;font-size:24px;font-weight:650;color:var(--hi);letter-spacing:0}
+.g-sub{margin:2px 0 0;font-size:13px;color:var(--dim);overflow-wrap:anywhere}
+.g-right{display:flex;gap:10px;align-items:center}.g-cost{font-weight:650;color:var(--done);font-size:18px}
+.g-main{display:flex;gap:16px;align-items:center;padding:14px 16px;border-radius:20px;background:color-mix(in srgb,var(--c) 10%,#fff)}
+.g-main .core{width:64px;height:64px}.g-main .core .ring{display:none}.g-main .core-c{inset:0;border:3px solid var(--c);background:#fff;box-shadow:none;animation:none}
+.g-main .core-name{font-size:12px;font-weight:650;letter-spacing:.02em;color:var(--c);text-transform:none}.g-main .core-model,.g-main .core-tok{display:none}
+.g-main-t{display:flex;flex-direction:column;gap:3px;min-width:0}
+.g-st{font-size:18px;font-weight:650;color:var(--hi)}
+.g-line{font-size:13px;color:var(--mid);overflow-wrap:anywhere;margin:0}
+.g-meta{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:12px;color:var(--dim);margin-top:2px}
+.g-subs{display:flex;flex-direction:column;gap:10px;margin-left:34px;padding-left:18px;border-left:2px solid var(--line)}
+.g-card{display:flex;flex-direction:column;gap:3px;padding:14px 16px;border-radius:18px;background:#fff;border:1px solid var(--line);box-shadow:0 1px 2px rgba(26,34,51,.05);cursor:pointer;position:relative}
+.g-card:hover,.g-card:focus-visible{border-color:var(--c);outline:0}
+.g-card[data-alerting]{border:2px solid var(--ask);--c:var(--ask)}
+.g-card[data-hl]{box-shadow:0 0 0 3px color-mix(in srgb,var(--work) 40%,transparent)}
+.g-card[data-bg]{border-style:dashed}.g-card[data-quiet]{opacity:.6}
+.g-card-t{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.g-name{font-size:16px;font-weight:650;color:var(--hi)}
+.g-pill{margin-left:auto;padding:3px 12px;border-radius:999px;font-size:12px;font-weight:600;color:var(--c);background:color-mix(in srgb,var(--c) 12%,#fff)}
+.g-desc{margin:0;font-size:14px;color:var(--mid)}
+.g-solo{margin:0;color:var(--dim);font-size:14px}
+.g-earlier{display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:12px}
+.g-lt{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}.g-ltn{font-size:12px;color:var(--dim);flex:0 0 120px}
+.g-chips{display:flex;flex-wrap:wrap;gap:6px}
+.g-chip{padding:4px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:12px;color:var(--mid);cursor:pointer}.g-chip:hover,.g-chip:focus-visible{border-color:var(--work)}.g-chip i{font-style:normal;color:var(--dim)}
+*{text-shadow:none!important}
+
+/* v3 parts: soft corners, frosted rows */
+.perm,.hrow,.away,.sel,.scrub,.rp-perms,.amb-tile,.amb-take{border-radius:16px}
+.hrow{background:rgba(255,255,255,.88)}
+.ambient{background:#E9EEF8}

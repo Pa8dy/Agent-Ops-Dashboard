@@ -1,0 +1,14 @@
+<section class="panel hist" aria-label="Session history">
+  <div class="hist-h"><h2>HISTORY</h2><span class="mono dim">{{countLabel}}</span></div>
+  <div class="hist-f">
+    <select class="sel mono" data-act="hist-filter" data-k="project" aria-label="Project">{{#each projects}}<option value="{{value}}"{{#if selected}} selected{{/if}}>{{label}}</option>{{/each}}</select>
+    <select class="sel mono" data-act="hist-filter" data-k="src" aria-label="Source">{{#each srcItems}}<option value="{{value}}"{{#if selected}} selected{{/if}}>{{label}}</option>{{/each}}</select>
+    <select class="sel mono" data-act="hist-filter" data-k="day" aria-label="Day">{{#each days}}<option value="{{value}}"{{#if selected}} selected{{/if}}>{{label}}</option>{{/each}}</select>
+    <select class="sel mono" data-act="hist-filter" data-k="flag" aria-label="Outcome">{{#each flagItems}}<option value="{{value}}"{{#if selected}} selected{{/if}}>{{label}}</option>{{/each}}</select>
+    <input type="search" class="sel mono hist-q" data-act="hist-q" data-keep="hist-q" placeholder="Search name, folder or file" aria-label="Search sessions" value="{{q}}">
+  </div>
+  {{#if loading}}<p class="mono dim">Loading...</p>{{/if}}
+  {{#if error}}<p class="mono" data-kind="fail">{{error}}</p>{{/if}}
+  <div class="hist-l">{{#each rows}}{{> historyRow}}{{/each}}</div>
+  {{#if !has}}{{#if !loading}}{{#if !error}}<p class="mono dim hist-empty">No sessions match.</p>{{/if}}{{/if}}{{/if}}
+</section>

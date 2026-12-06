@@ -1,0 +1,138 @@
+/* Fluent: Microsoft Fluent 2 inspired light theme. Segoe UI comes from Windows; other systems fall back to their own UI font. */
+:root{--font-display:"Segoe UI Variable Text","Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",sans-serif;--font-mono:"Cascadia Mono","Cascadia Code",Consolas,"SF Mono",monospace;
+--sh2:0 0 2px var(--fl-sa),0 1px 2px var(--fl-sb);--sh4:0 0 2px var(--fl-sa),0 2px 4px var(--fl-sb);--sh8:0 0 2px var(--fl-sa),0 4px 8px var(--fl-sb);--sh28:0 0 8px var(--fl-sa),0 14px 28px var(--fl-sb)}
+:root{--fl-sa:rgba(0,0,0,.12);--fl-sb:rgba(0,0,0,.14);--fl-suite:#0F6CBD;--fl-brand:#0F6CBD;--fl-brand-bg:#0F6CBD;--fl-hover:#F5F5F5;--fl-hover2:#FAFAFA;--fl-tint:#EBF3FC;--fl-rail:#EBEBEB;--fl-rail-hover:rgba(255,255,255,.5);--fl-stroke-hover:#C7C7C7;--fl-avatar:#E8EBFA;--fl-note-bg:#FDF6F3;--fl-search-bg:rgba(255,255,255,.9)}
+body{background-image:none;font-size:14px;-webkit-font-smoothing:antialiased}
+*{text-shadow:none!important}
+/* type: Fluent uses sentence case and no tracking. Fixed labels are lower-cased with a capital first letter; names keep their case. */
+h1,h2,h3,.lbl,.sub,.legend,.legend span,.st,.card .s,.tl-st,.side-t,.side-bar,.dsec,.lh,.ltn,.chip,.chipb,.btn,.segb,.tagb,.tag,.mbadge,.abadge,.amb-st,.amb-lvl,.amb-take-h,.empty,.solo,.live,.core-name{letter-spacing:0!important}
+h2,.lbl,.st,.card .s,.tl-st,.dsec,.side-t,.amb-st,.legend span,.empty,.solo,.core-name,.lh{text-transform:lowercase}
+h2::first-letter,.lbl::first-letter,.st::first-letter,.card .s::first-letter,.tl-st::first-letter,.dsec::first-letter,.side-t::first-letter,.amb-st::first-letter,.empty::first-letter,.solo::first-letter,.core-name::first-letter,.lh::first-letter{text-transform:uppercase}
+.legend span{display:inline-block}.legend span::first-letter{text-transform:none}
+h1{font-size:24px;font-weight:600;color:var(--hi)}
+.sub{font-size:12px;color:var(--dim)}
+h2{font-size:16px;font-weight:600;color:var(--hi)}
+h3{font-size:20px;font-weight:600}
+.lbl{font-size:12px;font-weight:600;color:var(--dim)}
+.kpi b{font-family:var(--font-display);font-size:28px;font-weight:600}
+.lim .big{font-family:var(--font-display);font-weight:600}
+.st,.card .s{font-size:12px;font-weight:600}
+.card .n{font-size:14px;font-weight:600;letter-spacing:0}
+.legend{font-size:12px}
+/* logo: calm, no spin */
+.logo .l1,.logo .l2,.logo .l3{animation:none!important}
+.logo .l1{border:2px solid var(--work);border-right-color:var(--line)}.logo .l2{border-color:var(--work);opacity:.5}.logo .l3{box-shadow:none}
+/* surfaces: white cards, 8px corners, Fluent shadows, no cut corners */
+.panel{clip-path:none;border:0;border-radius:8px;box-shadow:var(--sh4);background:var(--panel)}
+.alerts,.alert{border:0;box-shadow:var(--sh4),inset 4px 0 0 var(--ask)}
+.card{border:1px solid var(--line);border-left:3px solid var(--c);border-radius:4px;box-shadow:var(--sh2)}
+.card:hover{background:var(--fl-hover2);box-shadow:var(--sh8)}
+.card[data-hl]{box-shadow:0 0 0 2px var(--work),var(--sh8);border-color:var(--work)}
+.ln,.trunk{height:1px}.branches{border-left:1px solid var(--line2)}
+.pk{box-shadow:none}
+/* controls: Fluent buttons, 4px corners, neutral stroke */
+.chip,.chipb,.btn,.bell,.seg,.close,.export,.tag,.tagb,.mbadge,.abadge,.tg,.lchip,.fchip{border-radius:4px}
+.chip,.chipb,.btn,.bell{background:var(--card);border:1px solid var(--line2);color:var(--mid);font-family:var(--font-display);font-size:13px;font-weight:600}
+.chipb:hover,.btn:hover,.bell:hover{background:var(--fl-hover);border-color:var(--fl-stroke-hover);color:var(--hi)}
+.chip.live{background:var(--card)}
+.btn{color:var(--work)}
+.seg{border-color:var(--line2);overflow:hidden;background:var(--card)}
+.segb{font-family:var(--font-display);font-weight:600;font-size:13px;color:var(--mid)}
+.segb[aria-pressed=true]{background:var(--fl-brand-bg);color:#fff}
+.tag,.tagb,.mbadge,.abadge{font-family:var(--font-display);font-size:11px;font-weight:600;background:color-mix(in srgb,var(--c,var(--dim)) 8%,var(--card));border-color:color-mix(in srgb,var(--c,var(--dim)) 35%,var(--card))}
+.mbadge{background:color-mix(in srgb,var(--m,var(--dim)) 8%,var(--card))}
+.tg{background:var(--card);border-color:var(--line2)}
+.tg[data-state=running]{box-shadow:none;background:color-mix(in srgb,var(--work) 10%,var(--card))}
+/* progress: thin rounded bars */
+.gbar{height:6px;border-radius:3px;overflow:visible}.gbar .fill{height:6px;border-radius:3px;box-shadow:none}.gbar .tick{top:-4px;height:14px;background:var(--hi);box-shadow:none;border-radius:1px}
+.split .b,.split .b div,.abar i{border-radius:3px;box-shadow:none}.bars div{box-shadow:none;border-radius:2px 2px 0 0}
+/* main agent: thin rings, no glow */
+.core .r1{border-width:2px;border-style:solid;border-color:color-mix(in srgb,var(--c) 30%,var(--card))}
+.core .r2{border-width:3px}
+.core-c{box-shadow:var(--sh4)}
+/* overlays: Fluent dialog and flyout */
+.drawer{border-left:0;box-shadow:var(--sh28);border-radius:8px 0 0 8px}
+.drawer-scrim{background:rgba(0,0,0,.4)}
+.pop,.side-fly{border:0;border-radius:8px;box-shadow:var(--sh28)}
+#ao-tip{background:var(--card);color:var(--hi);border:0;border-radius:4px;box-shadow:var(--sh8);font-family:var(--font-display)}
+.dbox{border:1px solid var(--line);border-left:3px solid var(--wait);border-radius:4px;background:var(--fl-hover2)}
+.dbox.result{border-left-color:var(--done)}
+.side-ic,.side-rb,.side-rail{border-radius:4px}.side-rb[aria-pressed=true]{box-shadow:none;background:color-mix(in srgb,var(--work) 10%,var(--card))}
+.side-badge{border-radius:9px;color:#fff}
+.side-dot{box-shadow:none}
+/* focus: Fluent double ring */
+:where(button,a,select,input,summary,[role=button],[tabindex]):focus-visible{outline:2px solid var(--hi);outline-offset:1px;box-shadow:0 0 0 1px var(--card) inset}
+/* timeline */
+.tl-bar{fill:color-mix(in srgb,var(--c) 18%,var(--card))}
+/* v3 parts */
+.hrow,.perm{box-shadow:var(--sh2);border-radius:8px}
+.ambient{background:var(--bg)}
+.amb-tile{border-width:1px;border-left-width:6px;border-radius:8px;background:var(--card);box-shadow:var(--sh4)}
+.amb-lvl{border-radius:4px;border-width:1px}
+.amb-take{background:var(--card);border-width:6px}
+/* Segoe for supporting text; mono only for commands, paths and code */
+.kpi small,.note,.limnote,.lim-h .mono,.al,.ago,.alerts-h .mono,.meta,.tl-ds,.who,.srow,.split,table,.side-s,.dsec+p,.desc,.amb-sub,.amb-meta,.amb-acts .chipb,.chipb.mono,.chip,.segb{font-family:var(--font-display)}
+.note{text-transform:lowercase;font-weight:600}.note::first-letter{text-transform:uppercase}
+.note{display:block}
+.legend span{color:var(--c);font-weight:600}
+.chipb[data-kind]{color:var(--c);border-color:color-mix(in srgb,var(--c) 45%,var(--card));background:color-mix(in srgb,var(--c) 6%,var(--card))}
+
+/* ===== Microsoft 365 shell: suite bar, left rail, command bar ===== */
+body{padding:0 24px 32px 92px}
+.fl-page{max-width:1480px;gap:16px}
+.fl-suite{position:fixed;top:0;left:0;right:0;z-index:30;height:48px;display:flex;align-items:center;gap:16px;padding:0 16px 0 0;background:var(--fl-suite);color:#fff}
+.fl-suite-l{display:flex;align-items:center;gap:12px;min-width:0}
+.fl-waffle{width:48px;height:48px;display:grid;place-items:center;color:#fff}
+.fl-suite .fl-app{margin:0;font-size:16px;font-weight:600;color:#fff;letter-spacing:0;text-transform:none}
+.fl-subt{font-size:14px;color:rgba(255,255,255,.85);padding-left:12px;border-left:1px solid rgba(255,255,255,.35);white-space:nowrap}
+.fl-search{flex:0 1 460px;margin:0 auto;height:32px;display:flex;align-items:center;gap:8px;padding:0 12px;border-radius:4px;background:var(--fl-search-bg);color:var(--dim);font-size:14px;min-width:0;overflow:hidden;white-space:nowrap}
+.fl-search svg{color:var(--fl-brand);flex:none}.fl-obs{margin-left:auto;color:var(--dim);font-size:12px;overflow:hidden;text-overflow:ellipsis}
+.fl-suite-r{display:flex;align-items:center;gap:14px;font-size:13px;white-space:nowrap}
+.fl-meter{color:rgba(255,255,255,.85)}.fl-meter b{color:#fff;font-weight:600}
+.fl-note{padding:2px 8px;border-radius:4px;background:var(--fl-note-bg);color:var(--ask);font-weight:600}
+.fl-clock{font-variant-numeric:tabular-nums;color:#fff}
+.fl-avatar{position:relative;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--fl-avatar);color:var(--fl-brand);font-size:12px;font-weight:600}
+.fl-avatar i{position:absolute;right:-1px;bottom:-1px;width:10px;height:10px;border-radius:50%;background:var(--c,#6BB700);box-shadow:0 0 0 2px var(--fl-suite)}
+.fl-avatar[data-state=done] i{background:#6BB700}
+/* left rail, Teams style */
+.fl-rail{position:fixed;z-index:25;top:48px;left:0;bottom:0;width:68px;display:flex;flex-direction:column;align-items:stretch;gap:2px;padding:8px 0;background:var(--fl-rail);border-right:1px solid var(--line)}
+.fl-ri{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;border:0;background:none;color:var(--dim);font:inherit;font-size:10px;text-decoration:none;cursor:pointer}
+.fl-ri span{text-transform:lowercase;font-weight:400}.fl-ri span::first-letter{text-transform:uppercase}
+.fl-ri:hover{color:var(--fl-brand);background:var(--fl-rail-hover)}
+.fl-ri[aria-current=page]{color:var(--fl-brand);font-weight:600}
+.fl-ri[aria-current=page]::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:0 2px 2px 0;background:var(--fl-brand)}
+.fl-ri svg{display:none;width:22px;height:22px}
+.fl-ri[data-screen=live] .ic-live,.fl-ri[data-screen=history] .ic-history,.fl-ri[data-screen=projects] .ic-projects,button.fl-ri svg{display:block}
+.fl-perm{margin-top:auto;color:var(--ask)}.fl-perm span{display:none}
+.fl-badge{position:absolute;top:4px;right:14px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--fail);color:#fff;font-size:10px;line-height:16px;font-weight:600}
+/* command bar */
+.fl-cmd{margin-top:64px;display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:4px;background:var(--card);border-radius:8px;box-shadow:var(--sh2)}
+.fl-cmd .chipb{border:0;background:none;box-shadow:none;color:var(--text);font-weight:400;padding:6px 10px}
+.fl-cmd .chipb:hover{background:var(--fl-hover)}
+.fl-cmd .screens{display:contents}
+/* page header */
+.fl-pagehead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-top:4px}
+.fl-crumb{font-size:12px;color:var(--dim)}.fl-crumb span{margin:0 4px}
+.fl-title{font-size:28px!important;font-weight:600;margin-top:2px;text-transform:none!important}
+.fl-title::first-letter{text-transform:none}
+.fl-pill{padding:4px 12px;border-radius:999px;background:var(--fl-tint);color:var(--fl-brand);font-size:12px;font-weight:600}
+/* KPI tiles with icons */
+.fl-kpi{display:grid;grid-template-columns:40px 1fr;grid-template-rows:auto auto auto;column-gap:12px;align-items:center}
+.fl-kpi .fl-kic{grid-row:1 / 4;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;align-self:start;color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--card))}
+.fl-kpi[data-state=hi] .fl-kic{color:var(--fl-brand);background:var(--fl-tint)}
+.fl-kic svg{display:none}
+.kpis>:nth-child(1) .k1,.kpis>:nth-child(2) .k2,.kpis>:nth-child(3) .k3,.kpis>:nth-child(4) .k4,.kpis>:nth-child(5) .k5,.kpis>:nth-child(6) .k6{display:block}
+.fl-kpi .lbl,.fl-kpi b,.fl-kpi small{grid-column:2}
+.fl-kpi b{line-height:1.1}
+/* session cards as Fluent cards with a header divider */
+.sess .shead{padding-bottom:12px;border-bottom:1px solid var(--line)}
+.sess h3{font-size:18px;text-transform:lowercase}.sess h3::first-letter{text-transform:uppercase}
+.graph-h h2{font-size:20px}
+@media (max-width:900px){body{padding:0 12px 24px 12px}.fl-rail{top:auto;bottom:0;left:0;right:0;width:auto;height:56px;flex-direction:row;justify-content:space-around;padding:0;border-right:0;border-top:1px solid var(--line)}.fl-ri[aria-current=page]::before{left:20%;right:20%;top:0;bottom:auto;width:auto;height:3px}.fl-perm{margin-top:0}.fl-search,.fl-subt,.fl-meter{display:none}body{padding-bottom:72px}}
+.btn,.segb,.side-bar .chipb,.fl-cmd .chipb{text-transform:lowercase;font-weight:600}
+.btn::first-letter,.segb::first-letter,.side-bar .chipb::first-letter{text-transform:uppercase}
+.fl-cmd .chipb{font-weight:400;text-transform:capitalize}
+.fl-ph-history,.fl-ph-projects{display:none}
+body:has(.fl-ri[data-screen=history][aria-current=page]) .fl-ph-history,body:has(.fl-ri[data-screen=projects][aria-current=page]) .fl-ph-projects{display:block}
+body:has(.fl-ri[data-screen=history][aria-current=page]) .fl-ph-live,body:has(.fl-ri[data-screen=projects][aria-current=page]) .fl-ph-live{display:none}
+.fl-cmd .chipb{text-transform:lowercase}

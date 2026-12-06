@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theme Lab - Agent Ops</title>
+<link rel="stylesheet" href="/web/lab.css">
+</head>
+<body class="lab-body">
+<div class="lab-page">
+  <header class="lab-head">
+    <div><h1 class="lab-h1">THEME LAB</h1><p class="lab-path" id="lab-path"></p></div>
+    <div class="lab-ctl">
+      <label class="lab-sel"><span class="lab-vis">Theme</span><select id="lab-theme" aria-label="Theme"></select></label>
+      <span class="lab-seg" role="group" aria-label="Width"><button type="button" data-w="desktop" aria-pressed="true">DESKTOP</button><button type="button" data-w="narrow" aria-pressed="false">NARROW</button></span>
+      <span class="lab-seg" role="group" aria-label="Data"><button type="button" data-d="full" aria-pressed="true">SAMPLE DATA</button><button type="button" data-d="empty" aria-pressed="false">EMPTY</button></span>
+      <span class="lab-seg" role="group" aria-label="View"><button type="button" data-v="tree" aria-pressed="true">TREE</button><button type="button" data-v="timeline" aria-pressed="false">TIMELINE</button></span>
+    </div>
+  </header>
+  <div class="lab-grid">
+    <section class="lab-card"><h2 class="lab-h2">DASHBOARD · EVERY STATE</h2>
+      <p class="lab-note">Working, waiting, needs you, idle and ended sessions, a loop alert, a file collision, a 14-lane timeline and long names, drawn with the selected theme from sample data. Click an agent to open the result panel.</p>
+      <div class="lab-frame" id="lab-frame"><div id="preview"></div></div>
+    </section>
+    <aside class="lab-side">
+      <section class="lab-card"><h2 class="lab-h2">CHECKS</h2><div id="lab-checks" class="lab-checks"></div><p class="lab-note" id="lab-same"></p></section>
+      <section class="lab-card"><h2 class="lab-h2">STATES</h2><div class="lab-probes" id="lab-probes"></div></section>
+    </aside>
+  </div>
+  <section class="lab-make">
+    <div class="lab-make-h"><h2 class="lab-h2 hot">MAKE YOUR OWN</h2><button type="button" class="lab-btn" id="lab-copy">COPY AGENT PROMPT</button></div>
+    <p class="lab-note">Paste this into Claude Code or another coding agent, with the Agent Ops folder open. Fill in the brief, an id and your name. The agent builds the theme in themes/&lt;id&gt;/, runs the checks, reviews it here and exports a zip.</p>
+    <pre class="lab-pre" id="lab-prompt">Loading...</pre>
+  </section>
+</div>
+<div id="overlay"></div>
+<script src="/web/template.js"></script>
+<script src="/web/vm.js"></script>
+<script src="/web/vm3.js"></script>
+<script src="/web/timeline.js"></script>
+<script src="/web/v3.js"></script>
+<script src="/web/sample.js"></script>
+<script src="/web/ui.js"></script>
+<script src="/web/lab.js"></script>
+</body>
+</html>

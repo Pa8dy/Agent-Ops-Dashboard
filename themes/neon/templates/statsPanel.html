@@ -1,0 +1,7 @@
+{{#if showActivity}}<section class="panel stats"><div class="stats-h"><h2>ACTIVITY</h2><span class="mono dim small">events per second, last 60 s</span></div>{{widget "activity"}}</section>{{/if}}
+{{#if showToday}}<section class="panel stats"><h2>TODAY</h2>{{#each rows}}<div class="srow mono"><span>{{label}}</span><span>{{value}}</span></div>{{/each}}</section>{{/if}}
+{{#if showHistory}}<section class="panel stats"><h2>LAST FEW DAYS</h2>
+  <table class="mono"><thead><tr><th>Day</th><th>Sessions</th><th>Tools</th><th>Agents</th><th>Waiting</th></tr></thead><tbody>
+    {{#each history}}<tr><td>{{day}}</td><td>{{sessions}}</td><td>{{tools}}</td><td>{{agents}}</td><td>{{waiting}}</td></tr>{{else}}<tr><td colspan="5">Nothing logged yet.</td></tr>{{/each}}
+  </tbody></table>
+</section>{{/if}}

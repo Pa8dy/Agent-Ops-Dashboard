@@ -1,0 +1,12 @@
+<div class="main" data-kind="main" data-state="{{state}}" data-sid="{{sid}}" data-agent="main" data-who="main"{{#if hl}} data-hl="1"{{/if}}>
+  {{widget "rings"}}
+  <div class="minfo">
+    <span class="st">{{label}}</span>
+    {{#if hasLine}}<span class="tool mono">{{line}}</span>{{/if}}
+    {{widget "trail"}}
+    {{widget "files"}}
+    {{widget "alertbadge"}}
+    <span class="tool mono dim">{{timing}}</span>
+  </div>
+</div>
+{{#each perms}}<div class="perm-slot">{{> permission}}</div>{{/each}}

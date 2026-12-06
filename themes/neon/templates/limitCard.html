@@ -1,0 +1,9 @@
+<div class="panel lim" data-state="{{state}}">
+  <div class="lim-h"><span class="lbl">{{title}}</span><span class="mono dim small">{{resets}}</span></div>
+  {{#if has}}
+    <div class="lim-row" data-tip="White marker shows how much of the window has passed."><span class="big">{{pctText}}<small>%</small></span><div class="lim-bar">{{widget "limitbar"}}</div></div>
+    <span class="mono note" data-state="{{noteState}}">{{note}}</span>
+  {{else}}
+    <span class="mono dim small">{{note}}</span>
+  {{/if}}
+</div>

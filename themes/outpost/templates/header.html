@@ -1,0 +1,15 @@
+<header class="op-head">
+  <div class="op-brand">
+    <div class="op-name"><h1>{{title}}</h1><span class="sub">{{subtitle}}</span></div>
+    <div class="op-ledbox"><span class="op-leds" aria-hidden="true"><i data-l="r"></i><i data-l="r"></i><i data-l="w"></i><i data-l="off"></i><i data-l="w"></i><i data-l="r"></i></span><span class="op-plate">{{host}}</span></div>
+  </div>
+  <div class="chips mono">
+    {{#each notes}}<span class="chip" data-kind="ask" data-tip="{{tip}}">{{text}}</span>{{/each}}
+    {{#if hasFive}}<span class="chip op-read">5H <b data-state="{{fiveState}}">{{five}}</b></span>{{/if}}
+    {{#if hasSeven}}<span class="chip op-read">7D <b data-state="{{sevenState}}">{{seven}}</b></span>{{/if}}
+    <span class="chip live" data-state="{{linkState}}"><i class="op-led" aria-hidden="true"></i>{{linkLabel}}</span>
+    {{widget "controls"}}
+    <span class="chip op-read">{{observer}}</span>
+    <span class="chip op-read hi">{{clock}}</span>
+  </div>
+</header>

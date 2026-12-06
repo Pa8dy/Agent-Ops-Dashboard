@@ -1,0 +1,10 @@
+<section class="panel repos">
+  <div class="repos-h"><h2>REPOSITORIES &amp; BRANCHES</h2><span class="mono dim small">read-only git, no network</span></div>
+  {{#each repos}}
+    <div class="repo"><div class="rn">{{name}}<span class="mono dim small">{{count}}</span></div>
+      {{#each trees}}<div class="tr"><div class="strip">{{#each tags}}{{#if hasHref}}<a class="tag mono" data-kind="{{kind}}" href="{{href}}" target="_blank" rel="noopener noreferrer">{{text}}</a>{{else}}<span class="tag mono" data-kind="{{kind}}">{{text}}</span>{{/if}}{{/each}}</div>
+        <span class="who mono">{{#each who}}<span data-state="{{state}}">&#9679;</span> {{name}} &nbsp; {{/each}}</span></div>{{/each}}
+      {{#each idle}}<div class="tr idle"><span class="tag mono" data-kind="dim">IDLE WORKTREE {{branch}}</span><span class="who mono dim">{{folder}}</span></div>{{/each}}
+    </div>
+  {{/each}}
+</section>

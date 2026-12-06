@@ -1,0 +1,13 @@
+<header class="b-head">
+  <div class="b-title"><span class="b-cap"></span><h1>{{title}}</h1><span class="sub">{{subtitle}}</span></div>
+  <div class="chips mono">
+    {{#each notes}}<span class="chip" data-kind="ask" data-tip="{{tip}}">{{text}}</span>{{/each}}
+    <span class="chip live" data-state="{{linkState}}">{{linkLabel}}</span>
+    {{#if hasFive}}<span class="chip">5H <b data-state="{{fiveState}}">{{five}}</b></span>{{/if}}
+    {{#if hasSeven}}<span class="chip">7D <b data-state="{{sevenState}}">{{seven}}</b></span>{{/if}}
+    {{widget "controls"}}
+    <span class="chip">{{host}}</span>
+    <span class="chip">{{observer}}</span>
+    <span class="chip hi">{{clock}}</span>
+  </div>
+</header>

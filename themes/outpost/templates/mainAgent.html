@@ -1,0 +1,20 @@
+<div class="main op-main" data-kind="main" data-state="{{state}}" data-sid="{{sid}}" data-agent="main" data-who="main"{{#if hl}} data-hl="1"{{/if}}>
+  <div class="op-ret">
+    <svg class="op-ret-svg" viewBox="0 0 160 160" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="1.6">
+        <line x1="6" y1="6" x2="38" y2="38"/><line x1="154" y1="6" x2="122" y2="38"/><line x1="6" y1="154" x2="38" y2="122"/><line x1="154" y1="154" x2="122" y2="122"/>
+        <path d="M16 62 h-8 v36 h8"/><path d="M144 62 h8 v36 h-8"/>
+      </g>
+      <g fill="currentColor"><polygon points="80,10 74,1 86,1"/><polygon points="80,150 74,159 86,159"/><polygon points="10,80 1,74 1,86"/><polygon points="150,80 159,74 159,86"/></g>
+    </svg>
+    {{widget "rings"}}
+  </div>
+  <div class="minfo">
+    <span class="st">{{label}}</span>
+    {{#if hasLine}}<span class="tool mono">{{line}}</span>{{/if}}
+    {{widget "trail"}}
+    {{widget "files"}}
+    {{widget "alertbadge"}}
+    <span class="tool mono dim">{{timing}}</span>
+  </div>
+</div>

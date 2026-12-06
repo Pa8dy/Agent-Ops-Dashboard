@@ -1,0 +1,19 @@
+<div class="perm" data-perm="{{id}}" data-kind="ask" data-state="{{tone}}"{{#if flash}} data-flash="1"{{/if}}{{#if isFirst}} data-first="1"{{/if}} role="group" aria-label="Permission request">
+  <div class="perm-h"><b class="perm-req">PERMISSION REQUEST</b><span class="perm-tool mono">{{tool}}</span><span class="mono dim">{{who}}</span>{{#if hasQueue}}<span class="mono dim">{{queueLabel}}</span>{{/if}}</div>
+  <pre class="perm-target mono">{{target}}</pre>
+  {{#if hasCwd}}<div class="perm-cwd mono dim">IN {{cwd}}</div>{{/if}}
+  {{#if hasDiff}}<div class="perm-diff mono"><div class="perm-df">{{diffKind}} &middot; {{diffFile}}</div>{{#each diffLines}}<div class="dl" data-kind="{{kind}}"><i>{{sign}}</i><span>{{text}}</span></div>{{/each}}{{#if hasMore}}<div class="dl dim"><i></i><span>{{diffMore}}</span></div>{{/if}}</div>{{/if}}
+  {{#if pending}}
+    <div class="perm-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{pct}}" aria-label="Time left before this goes to the terminal"><i style="width:{{pct}}%"></i></div>
+    <div class="perm-left mono dim">Goes back to the terminal prompt in {{leftLabel}}</div>
+    <input type="text" class="perm-note mono" data-act="perm-note" data-keep="note-{{id}}" data-id="{{id}}" maxlength="300" autocomplete="off" placeholder="Optional note sent to the agent if you deny" aria-label="Deny note" value="{{note}}">
+    <div class="perm-acts">
+      <button type="button" class="btn perm-allow" data-act="perm-allow" data-id="{{id}}">ALLOW{{#if isFirst}} <kbd>A</kbd>{{/if}}</button>
+      <button type="button" class="btn perm-deny" data-act="perm-deny" data-id="{{id}}">DENY{{#if isFirst}} <kbd>D</kbd>{{/if}}</button>
+      <button type="button" class="btn perm-term" data-act="perm-term" data-id="{{id}}">LET ME ANSWER IN THE TERMINAL{{#if isFirst}} <kbd>T</kbd>{{/if}}</button>
+    </div>
+    {{#if hasError}}<div class="perm-err mono" role="alert">{{error}}</div>{{/if}}
+  {{else}}
+    <div class="perm-res mono">{{stateLabel}}</div>
+  {{/if}}
+</div>

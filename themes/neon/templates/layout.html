@@ -1,0 +1,17 @@
+<div class="wrap">
+  <div data-slot="header"></div>
+  <div data-slot="limits"></div>
+  <div data-slot="alerts"></div>
+  <div data-slot="kpis"></div>
+  <div class="cols">
+    <section class="graph">
+      <div class="row graph-h"><h2>AGENT GRAPH</h2>
+        <div class="legend"><span data-state="work">&#9679; WORKING</span><span data-state="wait">&#9679; WAITING ON AGENT</span><span data-state="ask">&#9679; NEEDS YOU</span><span data-state="done">&#9679; DONE</span><span data-state="idle">&#9679; IDLE</span></div>
+      </div>
+      <div data-slot="sessions"></div>
+      <div data-slot="repos"></div>
+    </section>
+    <aside><div data-slot="sidebar"></div></aside>
+  </div>
+  <div data-slot="footer"></div>
+</div>

@@ -1,0 +1,4 @@
+<section class="panel files-panel"><h2>MOST EDITED FILES</h2>
+  {{#each rows}}<div class="frow2 mono" data-file="{{name}}" tabindex="0"{{#if hl}} data-hl="1"{{/if}}><span class="fname">{{name}}</span><span class="fcount">{{count}}{{#if agents}} · {{agents}}{{/if}}</span></div>{{else}}<span class="mono dim small">none yet</span>{{/each}}
+  {{#if has}}<p class="mono dim small">{{hint}}</p>{{/if}}
+</section>

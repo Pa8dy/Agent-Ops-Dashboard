@@ -1,0 +1,18 @@
+<div class="wrap op-wrap">
+  <div data-slot="header"></div>
+  <div data-slot="alerts"></div>
+  <div data-slot="kpis"></div>
+  <div data-slot="limits"></div>
+  <div class="cols">
+    <section class="graph">
+      <div class="row graph-h"><h2 class="op-plate">AGENT GRAPH &#183; {{sessionCount}} SESSIONS</h2>
+        <div class="legend"><span data-state="work">&#9632; ACTIVE</span><span data-state="wait">&#9632; WAITING</span><span data-state="ask">&#9632; NEEDS YOU</span><span data-state="done">&#9632; DONE</span><span data-state="idle">&#9632; IDLE</span></div>
+      </div>
+      <div data-slot="sessions"></div>
+      <div data-slot="repos"></div>
+    </section>
+    <aside><div data-slot="sidebar"></div></aside>
+  </div>
+  <div class="op-foot"><span class="op-plate">CONSOLE 01 &#183; AGENT OPERATIONS</span><span class="op-leds" aria-hidden="true"><i data-l="w"></i><i data-l="r"></i><i data-l="off"></i><i data-l="w"></i><i data-l="r"></i></span></div>
+  <div data-slot="footer"></div>
+</div>
