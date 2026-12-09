@@ -1,0 +1,12 @@
+/* Agent Ops motion: small interaction feedback shared by every theme. Themes load after this and can override. */
+.ao-bump{display:inline-block;animation:aoBump .65s cubic-bezier(.2,.8,.2,1);color:var(--hi,inherit)}
+@keyframes aoBump{0%{transform:scale(1)}25%{transform:scale(1.12);text-shadow:0 0 calc(12px * var(--glow,1)) var(--c,var(--work,currentColor))}100%{transform:scale(1)}}
+.ao-shift{animation:aoShift .95s ease-out}
+@keyframes aoShift{0%{box-shadow:inset 0 0 0 2px var(--c,var(--work)),inset 0 0 calc(48px * var(--glow,1)) color-mix(in srgb,var(--c,var(--work)) 45%,transparent);filter:brightness(1.35)}100%{box-shadow:inset 0 0 0 0 transparent,inset 0 0 0 transparent;filter:none}}
+.card,.kpi,.chipb,.side-rb,.alert-row,.hrow,.prow{transition:transform .18s cubic-bezier(.2,.8,.2,1),filter .18s ease,background-color .18s ease,border-color .18s ease}
+.card:hover,.kpi:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.alert-row:hover{transform:translateX(3px)}
+button:active,.chipb:active,[role=button]:active{transform:scale(.97)!important}
+.ao-w{transition:none}
+@media (prefers-reduced-motion:reduce){.ao-bump,.ao-shift{animation:none}.card:hover,.kpi:hover,.alert-row:hover{transform:none}}
+[data-motion=reduced] .ao-bump,[data-motion=reduced] .ao-shift{animation:none}

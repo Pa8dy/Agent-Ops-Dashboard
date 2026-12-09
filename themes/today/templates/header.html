@@ -1,0 +1,32 @@
+<header class="td-head">
+  <div class="td-bar">
+    <div class="td-brand"><span class="td-logo" aria-hidden="true"><i></i></span><b>Agent Ops</b></div>
+    <div class="td-nav">{{widget "controls"}}</div>
+    <div class="td-meta">{{#each notes}}<span class="td-note" data-tip="{{tip}}">{{text}}</span>{{/each}}<span class="td-link" data-state="{{linkState}}" data-tip="{{linkLabel}}"><i></i>{{clock}}</span></div>
+  </div>
+  <div class="td-hero">
+    <div class="td-greet">
+      <h1 class="td-hello">{{hello}}</h1>
+      <p class="td-sum">{{summary}}</p>
+      {{#each now}}<button type="button" class="td-now" {{#if isSub}}data-act="drawer" data-agent="{{agent}}"{{else}}data-act="jump"{{/if}} data-sid="{{sid}}">
+        <span class="td-now-l"><span class="td-live"><i></i>Now running</span><b class="td-now-n">{{name}}</b><span class="td-now-s">{{session}}{{#if model}} · {{model}}{{/if}}</span><code class="td-now-c">{{line}}</code></span>
+        <span class="td-now-r"><b>{{forLabel}}</b><span>running</span><b>{{calls}}</b><span>calls in 3 min</span></span>
+        <span class="td-now-bar" aria-hidden="true"></span>
+      </button>{{/each}}
+      {{#if hasNow}}{{else}}<div class="td-now td-idle"><span class="td-now-l"><span class="td-live"><i></i>Now running</span><b class="td-now-n">Nothing at the moment</b><span class="td-now-s">Agents will appear here as soon as they start work.</span></span></div>{{/if}}
+    </div>
+    <div class="td-side">
+      <section class="td-box td-next" aria-label="Up next">
+        <div class="td-box-h"><h2>Up next</h2><span class="td-count">{{queueCount}}</span></div>
+        {{#if hasQueue}}<ol class="td-q">{{#each queue}}<li data-perm="{{id}}"><div class="td-q-t"><span class="td-tool">{{tool}}</span><span class="td-q-who">{{session}} · {{who}}</span><span class="td-q-ago">{{ago}}</span></div><code>{{target}}</code><div class="td-q-a"><button type="button" class="td-btn pri" data-act="perm-allow" data-id="{{id}}">Allow</button><button type="button" class="td-btn" data-act="perm-deny" data-id="{{id}}">Deny</button></div></li>{{/each}}</ol>
+        {{else}}<p class="td-empty">Nothing is waiting on you.</p>{{/if}}
+      </section>
+      <section class="td-box td-goal" aria-label="Weekly limit">
+        <div class="td-ring" data-state="{{weekState}}" style="--p:{{weekPct}}"><div><b>{{weekText}}</b><span>this week</span></div></div>
+        <div class="td-goal-t"><h2>Weekly limit</h2><span class="td-dim">{{weekResets}}</span>{{#if hasFiveLimit}}<span class="td-dim">5-hour window {{fiveText}}</span>{{/if}}
+          {{#if hasSpend}}<div class="td-spend"><span class="td-spend-h">Spend today <b>{{spendTotal}}</b></span>{{#each spendModels}}<div class="td-sm" data-model="{{family}}"><span>{{model}}</span><span class="td-sm-b"><i style="width:{{pct}}"></i></span><b>{{cost}}</b></div>{{/each}}</div>{{/if}}
+        </div>
+      </section>
+    </div>
+  </div>
+</header>

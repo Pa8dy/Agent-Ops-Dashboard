@@ -3,7 +3,7 @@
 (function (root) {
   'use strict';
   var Tpl = root.Tpl, VM = root.VM, esc = Tpl.esc, F = VM.fmt;
-  var PARTS = ['layout', 'header', 'kpi', 'alert', 'session', 'mainAgent', 'agentCard', 'lineageTurn', 'limitCard', 'repoPanel', 'feedItem', 'statsPanel', 'filesPanel', 'agentTypes', 'drawer', 'sideCard', 'screens', 'permission', 'awayCard', 'history', 'historyRow', 'replay', 'projects', 'projectRow', 'projectPage', 'ambient', 'ambientTile'];
+  var PARTS = ['layout', 'header', 'kpi', 'alert', 'session', 'mainAgent', 'agentCard', 'lineageTurn', 'limitCard', 'repoPanel', 'feedItem', 'statsPanel', 'filesPanel', 'agentTypes', 'drawer', 'sideCard', 'screens', 'permission', 'awayCard', 'history', 'historyRow', 'replay', 'projects', 'projectRow', 'projectPage', 'ambient', 'ambientTile', 'constellation'];
   var COLOR_KEYS = { bg: 1, panel: 1, card: 1, line: 1, line2: 1, text: 1, hi: 1, dim: 1, mid: 1, work: 1, wait: 1, ask: 1, done: 1, idle: 1, ended: 1, fail: 1, track: 1, modelOpus: 'model-opus', modelSonnet: 'model-sonnet', modelHaiku: 'model-haiku', modelOther: 'model-other' };
   var COLOR_OK = /^(#[0-9a-f]{3,8}|rgba?\([\d\s.,%\/]+\)|hsla?\([\d\s.,%deg\/]+\)|transparent)$/i;
   var NOTICE_KINDS = [['ask', 'Needs you'], ['done', 'Turn finished (over 60 s)'], ['fail', 'Turn failed'], ['alert', 'Loop or stuck alert'], ['limit', 'Limit warning (80% and 95%)'], ['subdone', 'Subagent finished']];
@@ -63,6 +63,8 @@
         themeId = id;
         applyTheme(b, t);
         layoutKey = ''; quiet = true; schedule();
+        // a theme can open on its own screen (theme.json startScreen) when the address names none
+        if (!location.hash && /^(live|constellation|history|projects)$/.test(String(tj.startScreen || ''))) v3.go(tj.startScreen);
       });
     }
     function applyTheme(b, t) {
@@ -121,21 +123,52 @@
     }
 
     // ---------- rendering ----------
+    // Update a block in place rather than rebuilding it, so elements under the pointer keep their hover state,
+    // focus and running animations. Where the shape differs, that branch is rebuilt.
+    function syncNode(a, b) {
+      if (a.nodeType !== 1) { if (a.nodeValue !== b.nodeValue) a.nodeValue = b.nodeValue; return; }
+      var i, at;
+      for (i = a.attributes.length - 1; i >= 0; i--) { at = a.attributes[i]; if (!b.hasAttribute(at.name) && !(at.name === 'open' && a.tagName === 'DETAILS')) a.removeAttribute(at.name); } // a details the user opened stays open
+      for (i = 0; i < b.attributes.length; i++) { at = b.attributes[i]; if (a.getAttribute(at.name) !== at.value) a.setAttribute(at.name, at.value); }
+      if ((a.tagName === 'INPUT' || a.tagName === 'TEXTAREA') && a !== document.activeElement && a.value !== (b.getAttribute('value') || b.textContent || '')) a.value = b.tagName === 'TEXTAREA' ? b.textContent : (b.getAttribute('value') || '');
+      syncKids(a, b);
+    }
+    function syncKids(a, b) {
+      var ak = a.childNodes, bk = b.childNodes, same = ak.length === bk.length;
+      for (var i = 0; same && i < ak.length; i++) if (ak[i].nodeType !== bk[i].nodeType || ak[i].nodeName !== bk[i].nodeName) same = false;
+      if (!same) { a.textContent = ''; while (bk.length) a.appendChild(bk[0]); return; }
+      for (var j = 0; j < ak.length; j++) syncNode(ak[j], bk[j]);
+    }
+    function setHtml(d, h) {
+      if (d.__h == null || !d.firstChild) { d.innerHTML = h; return; }
+      var t = document.createElement('template'); t.innerHTML = h;
+      try { syncKids(d, t.content); } catch (e) { d.innerHTML = h; }
+    }
     function patch(el, items) {
-      var map = el.__w || (el.__w = {}), changed = [], keep = {};
+      var map = el.__w || (el.__w = {}), changed = [], keep = {}, M = root.AoMotion && root.AoMotion.on() && !pointerDown ? root.AoMotion : null, fresh = {}, before = M ? M.snap(map) : null;
       items.forEach(function (it, i) {
         var d = map[it.k];
-        if (!d) { d = map[it.k] = document.createElement('div'); d.className = 'ao-w'; d.setAttribute('data-k', it.k); d.__h = null; }
+        if (!d) { d = map[it.k] = document.createElement('div'); d.className = 'ao-w ao-enter'; d.setAttribute('data-k', it.k); d.__h = null; fresh[it.k] = 1; setTimeout(function () { d.classList.remove('ao-enter'); }, 1800); }
         keep[it.k] = 1;
         if (d.__h !== it.h) {
           // keep the caret in a text box (data-keep) when its card is redrawn
           var ae = document.activeElement, kp = ae && ae.getAttribute && d.contains(ae) ? ae.getAttribute('data-keep') : null, sv = kp ? [ae.value, ae.selectionStart, ae.selectionEnd] : null;
-          d.innerHTML = it.h; d.__h = it.h; changed.push(d);
+          var cap = M && !fresh[it.k] ? M.capture(d) : null;
+          setHtml(d, it.h); d.__h = it.h; changed.push(d);
+          if (cap) M.morph(d, cap);
           if (kp) { var nn = Array.prototype.filter.call(d.querySelectorAll('[data-keep]'), function (x) { return x.getAttribute('data-keep') === kp; })[0]; if (nn) { nn.value = sv[0]; nn.focus(); try { nn.setSelectionRange(sv[1], sv[2]); } catch (e) { /* not a text field */ } } }
         }
-        if (el.children[i] !== d) el.insertBefore(d, el.children[i] || null);
+        var at = Array.prototype.filter.call(el.children, function (x) { return !x.__leaving; })[i];
+        if (at !== d) el.insertBefore(d, at || null);
       });
-      Object.keys(map).forEach(function (k) { if (!keep[k]) { map[k].remove(); delete map[k]; } });
+      var gone = Object.keys(map).filter(function (k) { return !keep[k]; });
+      // a whole slot emptying (screen change) cuts; a card or two finishing animates out
+      gone.forEach(function (k) { if (M && items.length && gone.length < 4) M.leave(map[k]); else map[k].remove(); delete map[k]; });
+      if (M) {
+        M.flip(map, before, fresh);
+        var n = 0;
+        items.forEach(function (it) { if (fresh[it.k]) M.enter(map[it.k], n++); });
+      }
       // CSS animations restart when markup is replaced. Put them back on the wall clock so nothing visibly jumps.
       changed.forEach(function (d) {
         if (!d.getAnimations) return;
@@ -298,6 +331,7 @@
           }
         });
       });
+      svg.style.width = '0px'; svg.style.height = '0px'; // measure the page without the overlay, or it keeps the page as tall as it ever was
       svg.style.width = document.documentElement.scrollWidth + 'px'; svg.style.height = document.documentElement.scrollHeight + 'px';
       if (svg.__d !== d) { svg.innerHTML = d; svg.__d = d; }
     }

@@ -102,7 +102,7 @@ body{padding:0 24px 32px 92px}
 .fl-ri[aria-current=page]{color:var(--fl-brand);font-weight:600}
 .fl-ri[aria-current=page]::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:0 2px 2px 0;background:var(--fl-brand)}
 .fl-ri svg{display:none;width:22px;height:22px}
-.fl-ri[data-screen=live] .ic-live,.fl-ri[data-screen=history] .ic-history,.fl-ri[data-screen=projects] .ic-projects,button.fl-ri svg{display:block}
+.fl-ri[data-screen=live] .ic-live,.fl-ri[data-screen=constellation] .ic-constellation,.fl-ri[data-screen=history] .ic-history,.fl-ri[data-screen=projects] .ic-projects,button.fl-ri svg{display:block}
 .fl-perm{margin-top:auto;color:var(--ask)}.fl-perm span{display:none}
 .fl-badge{position:absolute;top:4px;right:14px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--fail);color:#fff;font-size:10px;line-height:16px;font-weight:600}
 /* command bar */

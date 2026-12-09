@@ -27,7 +27,7 @@ const cfg = Object.assign({
   filesPerAgent: true, notifications: true, notifyTurnSeconds: 60, agentTypes: true, resultPanel: true,
   themes: true, defaultTheme: 'neon', modelBadges: true, modelNames: {},
   permissionApproval: true, permissionHoldSeconds: 20, awayCard: true, awayMinutes: 10, history: true, pinnedSessions: true,
-  ambient: true, ambientDimMinutes: 15, ambientNight: ['22:00', '07:00'], codex: true, codexTranscripts: true, projects: true, summaryDays: 400, projectNames: {}
+  ambient: true, constellation: true, ambientDimMinutes: 15, ambientNight: ['22:00', '07:00'], codex: true, codexTranscripts: true, projects: true, summaryDays: 400, projectNames: {}, userName: ''
 }, readJson(path.join(ROOT, 'config.json'), {}));
 // Environment overrides exist so tests never touch the real log, limits cache or themes.
 cfg.prices = Object.assign({}, DEFAULT_PRICES, cfg.prices); // an older config.json still gets the OpenAI prices
@@ -55,6 +55,8 @@ let sessions = new Map();
 let feed = [];
 let stats = {};
 let recent = [];
+const beats = new Map(); // session id -> [[ts, failed]] for the last ten minutes (Vitals heartbeat)
+const minuteCalls = new Map(); // minute number -> { calls, fails } for the last hour (Constellation strip)
 const clients = new Set();
 const dayUsage = new Map();
 const trackers = new Map();
@@ -1034,7 +1036,9 @@ const pageCfg = () => Object.assign({ timeline: !!cfg.timeline, timelineDefault:
   filesPerAgent: !!cfg.filesPerAgent, notifications: !!cfg.notifications, notifyTurnSeconds: cfg.notifyTurnSeconds, agentTypes: !!cfg.agentTypes, resultPanel: !!cfg.resultPanel,
   themes: !!cfg.themes, defaultTheme: cfg.defaultTheme, modelBadges: !!cfg.modelBadges, quietSeconds: cfg.quietSeconds },
   { permissionApproval: !!cfg.permissionApproval, permissionHoldSeconds: holdSeconds(), awayCard: !!cfg.awayCard, awayMinutes: cfg.awayMinutes, history: !!cfg.history, pinnedSessions: !!cfg.pinnedSessions && !!cfg.history,
-    ambient: !!cfg.ambient, ambientDimMinutes: cfg.ambientDimMinutes, ambientNight: cfg.ambientNight, codex: !!cfg.codex, codexTranscripts: !!cfg.codexTranscripts, projects: !!cfg.projects });
+    ambient: !!cfg.ambient, ambientDimMinutes: cfg.ambientDimMinutes, ambientNight: cfg.ambientNight, codex: !!cfg.codex, codexTranscripts: !!cfg.codexTranscripts, projects: !!cfg.projects, constellation: cfg.constellation !== false, userName: userName() });
+// The first name used in greetings: config userName, else the account name, tidied ("david.byers" -> "David").
+const userName = () => { let n = String(cfg.userName || ''); if (!n) { try { n = os.userInfo().username || ''; } catch (e) { n = ''; } n = n.split(/[._\s-]/)[0]; } n = n.replace(/[^\p{L}\p{N}' -]/gu, '').slice(0, 40); return n ? n.charAt(0).toUpperCase() + n.slice(1) : ''; };
 const holdSeconds = () => Math.min(50, Math.max(5, Number(cfg.permissionHoldSeconds) || 20));
 
 // ---------- heavy data for one session, only when the page asks (shared foundation 4) ----------
@@ -1708,7 +1712,9 @@ function view(s, now, replay) {
   const u = s.usage.total || s.usage.main;
   const tok = (x) => (x ? x.in + x.out + x.cr + x.cw : 0);
   const x = sessionExtra.get(s.id) || {};
+  const beat = []; if (!replay) { for (let i = 0; i < 60; i++) beat.push([0, 0]); (beats.get(s.id) || []).forEach(([t, f]) => { const b = 59 - Math.floor((now - t) / 10000); if (b >= 0 && b < 60) beat[b][f]++; }); }
   return {
+    beat,
     id: s.id, name: dispNames.get(s.id) || s.name, cwd: s.cwd, turn: s.turn, turnTs: s.turnTs, status: so.status, attention: s.attention, tool: s.tool,
     waitingOn: so.waitingOn, waitSince: so.waitSince,
     firstTs: s.firstTs, lastTs: s.lastTs,
@@ -1753,6 +1759,9 @@ function snapshot() {
   recent = recent.filter((t) => now - t < 60000);
   const act = new Array(60).fill(0);
   recent.forEach((t) => { const b = 59 - Math.floor((now - t) / 1000); if (b >= 0 && b < 60) act[b]++; });
+  const nowMin = Math.floor(now / 60000), hour = [];
+  minuteCalls.forEach((v, m) => { if (nowMin - m > 59) minuteCalls.delete(m); });
+  for (let m = nowMin - 59; m <= nowMin; m++) { const v = minuteCalls.get(m); hour.push(v ? [v.calls, v.fails] : [0, 0]); }
   const list = Array.from(sessions.values());
   const counts = {};
   list.forEach((s) => { counts[s.name] = (counts[s.name] || 0) + 1; });
@@ -1771,7 +1780,7 @@ function snapshot() {
   });
   return {
     now, quietSeconds: cfg.quietSeconds, cfg: pageCfg(), alerts: allAlerts(now).map(alertView), agentTypes: cfg.agentTypes ? agentTypes('today') : null,
-    sessions: list.map((s) => view(s, now)), feed: feed.slice(0, 14), totals, activity: act, history,
+    sessions: list.map((s) => view(s, now)), feed: feed.slice(0, 14), totals, activity: act, activityHour: hour, history,
     limits: Object.assign({ five: limitView('five', now, 5 * 3600000), seven: limitView('seven', now, 7 * 86400000), asOf: limits ? limits.asOf : 0 },
       cfg.codex ? { codex: codexLimits ? { five: limitView('five', now, 5 * 3600000, codexLimits, codexSamples), seven: limitView('seven', now, 7 * 86400000, codexLimits, codexSamples), asOf: codexLimits.asOf } : null } : {}),
     repos: buildRepos(), collisions: collisions(now), gitMissing, gh: cfg.pullRequests ? ghStatus.state : 'off',
@@ -2096,6 +2105,7 @@ function readBody(req, res, capBytes, done) {
   });
 }
 // One event in: slim, log, apply, then the side effects. Codex events are first mapped to Claude-shaped ones.
+const E0 = (ev) => ev.hook_event_name;
 function ingest(raw) {
   if (raw.src === 'codex' && !cfg.codex) return;
   (raw.src === 'codex' ? mapCodex(raw) : [raw]).forEach((r) => {
@@ -2103,6 +2113,8 @@ function ingest(raw) {
     appendLog(ev.ts, ev);
     apply(ev);
     recent.push(ev.ts);
+    if (E0(ev) === 'PreToolUse' || failedOf(E0(ev), ev)) { const bl = beats.get(ev.session_id) || []; bl.push([ev.ts, E0(ev) === 'PreToolUse' ? 0 : 1]); while (bl.length && ev.ts - bl[0][0] > 600000) bl.shift(); beats.set(ev.session_id, bl); }
+    if (E0(ev) === 'PreToolUse' || failedOf(E0(ev), ev)) { const m = Math.floor(ev.ts / 60000), b = minuteCalls.get(m) || { calls: 0, fails: 0 }; if (E0(ev) === 'PreToolUse') b.calls++; else b.fails++; minuteCalls.set(m, b); }
     const s = sessions.get(ev.session_id), E = ev.hook_event_name;
     if (s && /^(Stop|SubagentStop|SessionEnd)/.test(E)) refreshUsage(s);
     if (s && (E === 'Stop' || E === 'StopFailure')) summariseMain(s, ev.ts);

@@ -1,0 +1,14 @@
+<article class="panel sess td-card" data-kind="session" data-state="{{state}}" data-sid="{{sid}}">
+  <div class="td-ch">
+    <span class="td-av" data-state="{{state}}" aria-hidden="true">{{#if hasSrc}}{{srcLabel}}{{/if}}</span>
+    <div class="td-nm"><h3>{{name}}</h3><span class="td-proj">{{#if hasProject}}{{project}}{{else}}{{cwd}}{{/if}}</span></div>
+    <span class="td-badge" data-state="{{state}}">{{label}}</span>
+  </div>
+  {{#if line}}<p class="td-line">{{line}}</p>{{/if}}
+  {{#if hasSubs}}<div class="td-subs">{{#each subs}}<button type="button" class="td-sub" data-act="drawer" data-sid="{{sid}}" data-agent="{{agent}}" data-who="{{name}}" data-state="{{state}}" data-tip="{{label}}{{#if hasDesc}} · {{desc}}{{/if}}"><i></i>{{name}}</button>{{#each perms}}<i hidden data-perm="{{id}}"></i>{{/each}}{{/each}}</div>{{/if}}
+  <div class="td-foot"><span>{{elapsed}}</span>{{#if hasTurn}}<span>Turn {{turn}}</span>{{/if}}<span>{{tokens}} tokens</span><b>{{cost}}</b><span class="td-acts">{{widget "bell"}}</span></div>
+  <details class="td-more"><summary>Details</summary>
+    <div class="td-more-b">{{widget "viewswitch"}}{{widget "tags"}}
+    {{#if viewTimeline}}{{widget "timeline"}}{{else}}<div class="tree">{{#with main}}{{> mainAgent}}{{/with}}</div>{{/if}}</div>
+  </details>
+</article>

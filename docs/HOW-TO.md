@@ -108,6 +108,7 @@ Things to try:
 - **Press THEME** in the header to change the look.
 - **Press AMBIENT** (or the F key) for a full-screen view that suits a second monitor. Esc leaves it.
 - **Press HISTORY** to look back at earlier sessions and replay them.
+- **Press CONSTELLATION** for a live map: each session is a cluster, its subagents orbit it, and tool calls drift around it as particles. Click any dot to see that agent on the right. The Constellation theme opens on this map.
 
 When an agent asks for permission, the card shows what it wants to do with ALLOW and DENY buttons. If you do not answer on the dashboard, the normal prompt appears in your terminal as usual.
 

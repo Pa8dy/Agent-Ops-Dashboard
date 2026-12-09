@@ -195,8 +195,13 @@ No new slots: the header switch comes with the `controls` widget (`screens` part
 | `projectPage` | `projectPage` | - | `bars` | `data-act="proj-range"` |
 | `ambient` | `ambient` | `ambientTile` | `ring` | `data-act="ambient-exit"`, `perm-allow`, `perm-deny` |
 | `ambientTile` | `ambientTile` | - | - | `data-sid` |
+| `constellation` | `constellation` | - | - | `data-act="cons-sel"` with `data-sid` and `data-agent` |
 
 New widgets: `scrubber`, `replaycard` (`replay`), `spark` (`projectRow`), `bars` (`projectPage`), `ring` (`ambient`). Text boxes that must keep focus when redrawn carry `data-keep="<unique name>"`. New fields on `agent`: `perms` (list of `permission`), `hasPerms`. New fields on `session`: `src`, `srcLabel`, `hasSrc`, `project`, `hasProject`, `replayHref`, `hasReplay`.
+
+Vitals fields on `session` (any theme can use them): `pulse` (tool calls in the last minute) and `pulseLabel`, `beatState` (`work`, `wait`, `ask`, `fail` or `idle`) and `beatLabel` ("Steady", "Irregular · 2 failures in 2 min", "Resting · quiet 4m"), `hasBeat`, `ctxPct`, `hasCtx`, `ctxDash` (stroke-dasharray for a circle of radius 26), `ctxState`, `turnDone`, `turnTotal`, `turnLabel`, and `notes` (`vnote`: `text`, `rule`, `who`), the session's alerts written as sentences, with `hasNotes`. Today fields on `header` (any theme can use them): `hello` ("Good evening, David"), `userName`, `summary` ("3 agents working, 1 needs you."), `now` (list of at most one `todayNow`: `sid`, `agent`, `name`, `session`, `isSub`, `line`, `forLabel`, `model`, `calls`) with `hasNow`, `queue` (`todayQ`: `id`, `sid`, `session`, `who`, `tool`, `target`, `ago`; buttons with `data-act="perm-allow"` or `perm-deny` and `data-id`) with `hasQueue` and `queueCount`, `spendModels` (`todayModel`: `family`, `model`, `cost`, `pct`) with `hasSpend` and `spendTotal`, `weekPct`, `weekText`, `weekState`, `weekResets`, `hasWeek`, `fiveText`, `hasFiveLimit`, `workingCount`, `askCount`. A session template that shows permission prompts elsewhere can mark them with `data-perm="{{id}}"` so the page does not add them to the card again.
+
+The `heartbeat` widget (allowed in `session`) draws the last ten minutes of tool calls as an ECG-style SVG line (`svg.hb` with `data-state`; parts `.hb-grid`, `.hb-line`, `.hb-glow`, `.hb-fail`, `.hb-sweep`).
 
 Fields (the full lists are in `web/contract.json`):
 - `screens`: `items` (`screenItem`: `key`, `label`, `href`, `active`), `hasDigest`, `hasAmbient`, `hasPerms`, `permCount`, `permLabel`
@@ -206,6 +211,7 @@ Fields (the full lists are in `web/contract.json`):
 - `replay`: `nameUpper`, `project`, `srcLabel`, `cwd`, `loading`, `error`, `pinned`, `canPin`, `live`, `liveHref`, `backHref`, plus data the widgets read (`first`, `last`, `markers`, `playing`, `speedItems`, `hasBlackBox`, `totalLabel`)
 - `projects` / `projectRow` / `projectPage`: see `web/contract.json`
 - `ambient`: `clock`, `date`, `spend`, `level` (1 to 3), `levelLabel`, `tiles` / `strip` (`ambientTile`), `rings` (`ambientRing`), `takeover` (list of `permission`, at most one), `hasTakeover`, `queueLabel`, `soundLabel`, `night`. The page sets `data-level`, `data-night` and `data-dim` on the `.ambient` wrapper; reduced motion removes pulses and drift.
+- `constellation`: `kpis` (`consKpi`), `clusters` (`consCluster`, one per live session), `nodes` (`consNode`, the subagents of the current turn), `lines` (`consLine`: an SVG path `d` in a 1000 x 440 box, and a `state`), `dots` (`consDot`, particles), `callout` and `sel` (lists of at most one: the selected agent and the inspector), `strip` (`consBar`, tool calls per minute for the last hour), `ticks`, `rows` (`consRow`, calls in flight), `summary`, `hasSessions`, `hasSel`, `hasStrip`, `hasRows`, `rowCount`. Positions are percentages of the map, so the map element must be `position:relative` with the SVG filling it. Clicking anything with `data-act="cons-sel"` selects that agent.
 
 ## Click hooks
 
@@ -213,4 +219,4 @@ Elements with these attributes are wired by the page: `data-act="drawer"` (open 
 
 ## theme.json keys
 
-Top level: `name`, `author`, `version`, `contract`, `mode`, `extends`, `description`, `colors`, `effects`, `fonts`, `motion`, `sounds`, `glyphs`, `templates`. `colors`: as above. `effects`: `glow`, `grid`, `corners`, `radius`. `motion`: `level`, `speed`. Font roles: `display`, `mono`. Sound keys: `notify`, `alert`.
+Top level: `name`, `author`, `version`, `contract`, `mode`, `extends`, `description`, `startScreen`, `colors`, `effects`, `fonts`, `motion`, `sounds`, `glyphs`, `templates`. `colors`: as above. `effects`: `glow`, `grid`, `corners`, `radius`. `motion`: `level`, `speed`. Font roles: `display`, `mono`. Sound keys: `notify`, `alert`. `startScreen` (`live`, `constellation`, `history` or `projects`) is the screen the page opens on when this theme is chosen and the address names no screen.

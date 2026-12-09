@@ -1,0 +1,15 @@
+<div class="br vt-dose" data-kind="subagent" data-state="{{state}}">
+  <div class="card" data-state="{{state}}" data-sid="{{sid}}" data-agent="{{agent}}" data-who="{{name}}" data-act="drawer" role="button" tabindex="0"{{#if bg}} data-bg="1"{{/if}}{{#if quiet}} data-quiet="1"{{/if}}{{#if hl}} data-hl="1"{{/if}}{{#if hasAlert}} data-alerting="1"{{/if}}>
+    <span class="vt-tick" aria-hidden="true"></span>
+    <div class="l">
+      <div class="t"><span class="n">{{name}}</span>{{widget "modelbadge"}}</div>
+      <span class="s">{{label}}</span>
+      {{#if hasDesc}}<span class="vt-desc">{{desc}}</span>{{/if}}
+      <span class="tool mono">{{line}}</span>
+      {{widget "alertbadge"}}
+      <span class="row2">{{widget "trail"}}<span class="tool mono timing">{{timing}}</span></span>
+    </div>
+    <div class="r mono"><span>{{tokens}}</span><span class="cost">{{cost}}</span></div>
+  </div>
+</div>
+{{#each perms}}<div class="perm-slot">{{> permission}}</div>{{/each}}

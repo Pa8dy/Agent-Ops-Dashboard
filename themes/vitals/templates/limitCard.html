@@ -1,0 +1,8 @@
+<div class="panel lim vt-lim" data-state="{{state}}">
+  {{#if has}}
+    <div class="vt-gauge" style="--p:{{pct}};--e:{{elapsedPct}}" data-tip="The faint tick shows how much of the window has passed."><div><b>{{pctText}}<small>%</small></b><span>used</span></div></div>
+    <div class="vt-lim-t"><span class="lbl">{{title}}</span><span class="vt-resets">{{resets}}</span><span class="vt-limnote" data-state="{{noteState}}">{{note}}</span><div class="lim-bar">{{widget "limitbar"}}</div></div>
+  {{else}}
+    <div class="vt-lim-t"><span class="lbl">{{title}}</span><span class="vt-resets">{{note}}</span></div>
+  {{/if}}
+</div>

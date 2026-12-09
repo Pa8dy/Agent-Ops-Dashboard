@@ -44,6 +44,8 @@
   "history": true,
   "pinnedSessions": true,
   "ambient": true,
+  "constellation": true,
+  "userName": "",
   "ambientDimMinutes": 15,
   "ambientNight": [
     "22:00",

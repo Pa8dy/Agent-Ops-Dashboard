@@ -1,0 +1,22 @@
+{
+  "name": "Vitals",
+  "author": "Agent Ops",
+  "version": 1,
+  "contract": 1,
+  "mode": "dark",
+  "extends": "neon",
+  "startScreen": "live",
+  "description": "Warm dark-and-gold patient chart. Each session gets a heartbeat line of tool calls, a pulse, a context ring and its subagents as a schedule; limits become health gauges and alerts read like notes on a chart.",
+  "colors": {
+    "bg": "#0C0B09", "panel": "#14120E", "card": "#1B1813", "line": "#2A251C", "line2": "#3A3326",
+    "text": "#EDE6D6", "hi": "#FFF8E7", "dim": "#A0967F", "mid": "#D2C8B2", "track": "#2A251C",
+    "work": "#E8B64C", "wait": "#8FB7E8", "ask": "#F07A2E", "done": "#7CCB8A", "idle": "#A0967F", "ended": "#6B6455", "fail": "#E0444B",
+    "modelOpus": "#E9A3C9", "modelSonnet": "#8FB7E8", "modelHaiku": "#BFD67A", "modelOther": "#A0967F"
+  },
+  "effects": { "glow": 0.5, "grid": false, "corners": "rounded", "radius": 18 },
+  "fonts": {
+    "display": { "family": "Inter", "files": { "400": "assets/inter-latin-400-normal.woff2", "500": "assets/inter-latin-500-normal.woff2", "600": "assets/inter-latin-600-normal.woff2" } }
+  },
+  "motion": { "level": "full", "speed": 0.9 },
+  "templates": ["layout", "header", "session", "agentCard", "limitCard", "alert", "kpi"]
+}

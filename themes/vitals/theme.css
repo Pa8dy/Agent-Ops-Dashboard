@@ -1,0 +1,156 @@
+/* Vitals: each session is a patient. Warm dark and gold, a serif for the readings, Inter for everything else. */
+@font-face{font-family:"Fraunces";font-weight:400;font-display:swap;src:url("assets/fraunces-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Fraunces";font-weight:600;font-display:swap;src:url("assets/fraunces-latin-600-normal.woff2") format("woff2")}
+:root{--serif:"Fraunces",Georgia,"Times New Roman",serif;--vt-gold:var(--work);--vt-r:18px;--vt-glass:#221E17}
+body{padding:22px 28px 36px;background-image:radial-gradient(ellipse at 12% -8%,rgba(232,182,76,.13) 0,transparent 42%),radial-gradient(ellipse at 100% 0,rgba(143,183,232,.06) 0,transparent 35%);background-size:auto;background-repeat:no-repeat;background-attachment:fixed;font-size:14px;-webkit-font-smoothing:antialiased}
+*{text-shadow:none!important}
+.vt-page{max-width:1480px;gap:18px}
+
+/* type: sentence case, no tracking; serif for headings and readings */
+h1,h2,h3,.lbl,.legend,.legend span,.st,.card .s,.tl-st,.side-t,.side-bar,.dsec,.lh,.ltn,.chip,.chipb,.btn,.segb,.tagb,.tag,.empty,.solo,.live,.core-name{letter-spacing:0!important}
+h2,.lbl,.st,.card .s,.tl-st,.dsec,.side-t,.empty,.solo,.core-name,.lh,.chipb,.btn,.segb,.tag,.tagb{text-transform:lowercase}
+h2::first-letter,.lbl::first-letter,.st::first-letter,.card .s::first-letter,.tl-st::first-letter,.dsec::first-letter,.side-t::first-letter,.empty::first-letter,.solo::first-letter,.core-name::first-letter,.lh::first-letter,.chipb::first-letter,.btn::first-letter,.segb::first-letter,.tag::first-letter,.tagb::first-letter{text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);font-weight:600;color:var(--hi)}
+h2{font-size:20px}h2 small{font-family:var(--font-display);font-size:13px;font-weight:400;color:var(--dim)}
+.lbl{font-size:12px;font-weight:500;color:var(--dim)}
+
+/* surfaces */
+.panel{clip-path:none;border:1px solid var(--line);border-radius:var(--vt-r);background:linear-gradient(180deg,#17150F,var(--panel));box-shadow:0 1px 0 rgba(255,240,200,.03) inset}
+.chip,.chipb,.btn,.bell,.seg,.tag,.tagb,.mbadge,.abadge,.tg,.lchip,.fchip,.close,.export,.srcb{border-radius:999px}
+.chipb,.btn,.bell{background:var(--card);border:1px solid var(--line2);color:var(--mid);font-size:13px;font-weight:500;padding:7px 14px}
+.chipb:hover,.btn:hover,.bell:hover{border-color:var(--vt-gold);color:var(--hi)}
+.seg{border:1px solid var(--line2);overflow:hidden}.segb{font-family:var(--font-display);font-size:12px}.segb[aria-pressed=true]{background:var(--vt-gold);color:#1A1405}
+.tg{border-radius:6px}
+.legend{gap:8px;font-size:12px;font-weight:500}.legend span{display:flex;align-items:center;gap:6px;color:var(--mid);border:1px solid var(--line2);border-radius:999px;padding:4px 10px}.legend i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.drawer{border-left:1px solid var(--line2);border-radius:var(--vt-r) 0 0 var(--vt-r);background:var(--panel)}
+.pop,.side-fly{border:1px solid var(--line2);border-radius:14px;background:var(--panel)}
+#ao-tip{background:var(--card);border:1px solid var(--line2);border-radius:10px;font-family:var(--font-display)}
+:where(button,a,select,input,summary,[role=button],[tabindex]):focus-visible{outline:2px solid var(--vt-gold);outline-offset:2px}
+.gbar,.gbar .fill,.split .b,.split .b div,.abar i{border-radius:4px;box-shadow:none}
+
+/* header */
+.vt-head{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}
+.vt-brand{display:flex;align-items:center;gap:12px;margin-right:auto}
+.vt-logo{width:40px;height:40px;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.vt-logo circle{stroke:var(--line2);stroke-width:1.5}.vt-logo path{stroke:var(--vt-gold);stroke-width:2;stroke-dasharray:60;animation:vtTrace 2.6s ease-in-out infinite}
+.vt-brand h1{margin:0;font-size:22px;letter-spacing:.02em!important}.vt-brand .sub{font-size:12px;color:var(--dim);text-transform:none;letter-spacing:0}
+.vt-chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.vt-chip{font-size:12px;color:var(--mid);border:1px solid var(--line2);border-radius:999px;padding:5px 11px;display:inline-flex;align-items:center;gap:7px}
+.vt-chip[data-kind=ask]{color:var(--ask);border-color:color-mix(in srgb,var(--ask) 50%,transparent)}
+.vt-link i{width:8px;height:8px;border-radius:50%;background:var(--c,var(--done));animation:vtPing 2s ease-out infinite;--pc:color-mix(in srgb,var(--c,var(--done)) 60%,transparent)}
+.vt-clock{color:var(--hi)}
+.vt-cmd{display:flex;flex-wrap:wrap;gap:6px;align-items:center;width:100%}
+.vt-cmd .screens{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.vt-cmd .chipb.mono{font-family:var(--font-display)}
+
+/* top: health gauges (limits) and the board (KPIs) */
+.vt-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr);gap:16px;align-items:start}
+.vt-top .limits{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.vt-top .limnote{grid-column:1/-1;font-size:12px;color:var(--dim)}
+.vt-top .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+@media (max-width:1100px){.vt-top{grid-template-columns:1fr}}
+.vt-lim{flex-direction:row;align-items:center;gap:16px;padding:14px 16px}
+.vt-gauge{--p:0;--e:0;flex:none;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;
+background:radial-gradient(closest-side,var(--panel) 78%,transparent 80% 100%),conic-gradient(var(--c,var(--vt-gold)) calc(var(--p) * 1%),var(--track) 0);
+transition:background .6s}
+.vt-lim[data-state=done],.vt-lim[data-state=work],.vt-lim[data-state=idle]{--c:var(--vt-gold)}
+.vt-gauge>div{text-align:center;line-height:1}.vt-gauge b{font-family:var(--serif);font-size:24px;font-weight:600;color:var(--hi)}.vt-gauge b small{font-size:12px;color:var(--dim)}.vt-gauge span{display:block;font-size:10px;color:var(--dim);margin-top:2px}
+.vt-lim-t{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.vt-resets{font-size:12px;color:var(--dim)}
+.vt-limnote{font-size:12px;color:var(--c,var(--mid))}.vt-limnote::first-letter{text-transform:uppercase}
+.vt-lim .lim-bar{margin-top:4px;opacity:.6}
+.vt-kpi{padding:14px 16px;border-left:0}
+.vt-kpi b{font-family:var(--serif);font-size:30px;font-weight:600;color:var(--hi);line-height:1.1}
+.vt-kpi small{font-family:var(--font-display);font-size:12px;color:var(--c,var(--dim))}
+.vt-kpi[data-state=ask]{border-color:color-mix(in srgb,var(--ask) 45%,var(--line))}
+
+/* alerts: notes on the chart */
+.alerts{border-color:color-mix(in srgb,var(--ask) 35%,var(--line));box-shadow:none;background:linear-gradient(180deg,#1E1810,var(--panel))}
+.alerts-h h2{color:var(--ask)}
+.vt-alert{border-top:1px dashed var(--line2);padding-top:8px}
+.vt-alert .alert-go{flex-wrap:nowrap;gap:12px}
+.vt-rx{flex:none;font-family:var(--serif);font-style:italic;font-weight:600;color:var(--ask);font-size:16px;width:28px;height:28px;border-radius:50%;display:inline-grid;place-items:center;border:1px solid color-mix(in srgb,var(--ask) 45%,transparent)}
+.vt-al{display:flex;flex-direction:column;min-width:0;flex:1}.vt-al b{font-weight:600;color:var(--hi)}.vt-al .al{font-family:var(--serif);font-style:italic;color:var(--mid)}
+.vt-alert .tagb{font-family:var(--font-display);font-size:11px}
+
+/* the patient chart */
+.vt-chart{gap:14px}
+.vt-ch{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:flex-start}
+.vt-who{display:flex;align-items:center;gap:12px;min-width:0}
+.vt-who h3{margin:0;font-size:22px;overflow-wrap:anywhere}
+.vt-where{font-size:12px;color:var(--dim);overflow-wrap:anywhere}
+.vt-pip{flex:none;width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 18%,transparent);animation:vtPing calc(1.6s / var(--speed)) ease-out infinite;--pc:color-mix(in srgb,var(--c) 55%,transparent)}
+.vt-pip[data-state=idle]{animation:none}
+.vt-acts{display:flex;gap:8px;align-items:center}
+.vt-vitals{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;padding:14px 16px;border-radius:14px;background:#100E0A;border:1px solid var(--line)}
+.vt-ring{position:relative;width:76px;height:76px}.vt-ring svg{width:76px;height:76px}
+.vt-ring circle{fill:none;stroke-width:5}.vt-ring .trk{stroke:var(--track)}.vt-ring .val{stroke:var(--c);stroke-linecap:round;transition:stroke-dasharray .6s}
+.vt-ring[data-state=done]{--c:var(--vt-gold)}
+.vt-ring>div{position:absolute;inset:0;display:grid;place-content:center;text-align:center;line-height:1}
+.vt-ring b{font-family:var(--serif);font-size:21px;font-weight:600;color:var(--hi)}.vt-ring b small{font-size:11px;color:var(--dim)}.vt-ring span{font-size:10px;color:var(--dim);margin-top:3px}
+.vt-ecg{min-width:0}
+.vt-ecg-h{display:flex;justify-content:space-between;gap:10px;margin-bottom:4px}
+.vt-beat{font-size:12px;font-weight:500;color:var(--c)}
+.vt-beat[data-state=work],.vt-beat[data-state=wait]{color:var(--vt-gold)}
+.hb{display:block;width:100%;height:64px;overflow:visible;--c:var(--vt-gold)}
+.hb[data-state=fail]{--c:var(--fail)}.hb[data-state=ask]{--c:var(--ask)}.hb[data-state=idle]{--c:var(--dim)}
+.hb-grid{stroke:var(--line);stroke-width:1;fill:none;vector-effect:non-scaling-stroke}
+.hb-line{fill:none;stroke:var(--c);stroke-width:1.8;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.hb-glow{fill:none;stroke:var(--c);stroke-width:6;opacity:.18;filter:blur(3px);vector-effect:non-scaling-stroke}
+.hb-fail{stroke:var(--fail);stroke-width:2;vector-effect:non-scaling-stroke}
+.hb-sweep{fill:var(--c);opacity:.07;animation:vtSweep calc(4s / var(--speed)) linear infinite}
+.hb[data-state=idle] .hb-sweep{animation-duration:calc(9s / var(--speed))}
+.ao-enter .hb-line{stroke-dasharray:2000;animation:vtDraw 1.6s ease-out both}
+.hb-none{height:64px;display:grid;place-items:center;font-size:12px;color:var(--dim);border:1px dashed var(--line2);border-radius:10px}
+.vt-pulse{display:grid;justify-items:center;gap:2px;min-width:86px;--c:var(--vt-gold)}
+.vt-pulse[data-state=fail]{--c:var(--fail)}.vt-pulse[data-state=ask]{--c:var(--ask)}.vt-pulse[data-state=idle]{--c:var(--dim)}
+.vt-pulse b{font-family:var(--serif);font-size:34px;font-weight:600;line-height:1;color:var(--hi);font-variant-numeric:tabular-nums}
+.vt-pulse>span:last-child{font-size:11px;color:var(--dim)}
+.vt-heart{width:14px;height:14px;position:relative;transform:rotate(-45deg);background:var(--c);margin:4px 0 6px;animation:vtBeat calc(1.1s / var(--speed)) ease-in-out infinite}
+.vt-heart::before,.vt-heart::after{content:"";position:absolute;width:14px;height:14px;border-radius:50%;background:var(--c)}
+.vt-heart::before{top:-7px;left:0}.vt-heart::after{left:7px;top:0}
+.vt-pulse[data-state=fail] .vt-heart{animation:vtArr calc(1.4s / var(--speed)) steps(1) infinite}
+.vt-pulse[data-state=idle] .vt-heart{animation-duration:calc(2.6s / var(--speed));opacity:.6}
+.vt-obs{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:13px;color:var(--dim)}
+.vt-obs b{font-weight:600;color:var(--text);font-variant-numeric:tabular-nums}.vt-obs .cost{color:var(--vt-gold)}
+.vt-state{margin-left:auto;color:var(--c);font-weight:600;text-transform:lowercase}.vt-state::first-letter{text-transform:uppercase}
+.vt-notes{display:flex;flex-direction:column;gap:6px}
+.vt-note{margin:0;display:flex;align-items:center;gap:10px;font-family:var(--serif);font-style:italic;font-size:15px;color:var(--mid);padding:8px 12px;border-radius:12px;background:color-mix(in srgb,var(--ask) 7%,transparent);border:1px dashed color-mix(in srgb,var(--ask) 35%,transparent)}
+.vt-note em{font-family:var(--font-display);font-style:normal;font-size:12px;color:var(--dim)}
+.vt-now .main{padding:0}
+.vt-now .core{zoom:.74}
+.vt-sched{display:flex;flex-direction:column;gap:8px}
+.vt-sched-h{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.vt-prog{font-size:12px;color:var(--vt-gold)}
+.vt-doses{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.vt-dose{display:block}
+.vt-dose .card{height:100%;display:flex;flex-wrap:nowrap;align-items:flex-start;gap:12px;padding:12px 14px;border:1px solid var(--line2);border-radius:14px;background:var(--card);clip-path:none}
+.vt-dose .card:hover{border-color:color-mix(in srgb,var(--c) 60%,var(--line2));background:var(--vt-glass)}
+.vt-dose .card .l{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.vt-dose .t{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.vt-dose .n{font-weight:600;color:var(--hi)}
+.vt-dose .s{font-size:12px;color:var(--c)}
+.vt-desc{font-size:12px;color:var(--mid);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vt-dose .r{display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-size:11px;color:var(--dim)}.vt-dose .cost{color:var(--vt-gold)}
+.vt-dose .shim{display:none}
+.vt-tick{flex:none;width:20px;height:20px;border-radius:50%;margin-top:1px;border:2px solid var(--c);position:relative}
+.vt-dose[data-state=done] .vt-tick{background:var(--done);border-color:var(--done)}
+.vt-dose[data-state=done] .vt-tick::after{content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;border:solid #10140C;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.vt-dose[data-state=work] .vt-tick{border-style:dashed;animation:vtSpin calc(6s / var(--speed)) linear infinite}
+.vt-dose[data-state=fail] .vt-tick{background:var(--fail);border-color:var(--fail)}
+.vt-dose[data-state=done] .card{opacity:.82}
+.lineage{border-top:1px dashed var(--line2);padding-top:10px}
+.lchip{border-radius:999px}
+
+@keyframes vtTrace{0%{stroke-dashoffset:60}50%{stroke-dashoffset:0}100%{stroke-dashoffset:-60}}
+@keyframes vtPing{0%{box-shadow:0 0 0 0 var(--pc,rgba(232,182,76,.5))}70%,100%{box-shadow:0 0 0 8px transparent}}
+@keyframes vtSweep{from{transform:translateX(-24px)}to{transform:translateX(300px)}}
+@keyframes vtDraw{from{stroke-dashoffset:2000}to{stroke-dashoffset:0}}
+@keyframes vtBeat{0%,100%{transform:rotate(-45deg) scale(1)}12%{transform:rotate(-45deg) scale(1.25)}24%{transform:rotate(-45deg) scale(1)}36%{transform:rotate(-45deg) scale(1.15)}48%{transform:rotate(-45deg) scale(1)}}
+@keyframes vtArr{0%,20%,60%{transform:rotate(-45deg) scale(1.25)}10%,40%,80%,100%{transform:rotate(-45deg) scale(1)}}
+@keyframes vtSpin{to{transform:rotate(360deg)}}
+@media (max-width:760px){.vt-vitals{grid-template-columns:auto 1fr}.vt-pulse{grid-column:1/-1;grid-auto-flow:column;justify-content:start;gap:10px;align-items:center}}
+.vt-doses>.perm-slot{grid-column:1/-1}
+.vt-doses{align-items:start}
+.vt-limnote{text-transform:lowercase}
+.vt-dose .n,.vt-dose .t,.card .n{letter-spacing:0!important}
+.vt-dose .card{height:auto}
