@@ -1,0 +1,22 @@
+{
+  "name": "Today",
+  "author": "Agent Ops",
+  "version": 1,
+  "contract": 1,
+  "mode": "light",
+  "extends": "neon",
+  "startScreen": "live",
+  "description": "Calm, light and friendly, built around you: a greeting, the agent running now, a board of Needs you, Working and Done, an Up next queue of permission prompts with Allow and Deny, and the weekly limit as a goal ring.",
+  "colors": {
+    "bg": "#F5F3FA", "panel": "#FFFFFF", "card": "#FFFFFF", "line": "#E7E3F0", "line2": "#D6D0E4",
+    "text": "#24203A", "hi": "#14112A", "dim": "#625D78", "mid": "#45405E", "track": "#ECE8F5",
+    "work": "#6A4CF0", "wait": "#2F7FC4", "ask": "#C85A1E", "done": "#25875A", "idle": "#57526E", "ended": "#858099", "fail": "#A82337",
+    "modelOpus": "#B83A90", "modelSonnet": "#2F7FC4", "modelHaiku": "#5E8A14", "modelOther": "#6E6986"
+  },
+  "effects": { "glow": 0, "grid": false, "corners": "rounded", "radius": 20 },
+  "fonts": {
+    "display": { "family": "Plus Jakarta Sans", "files": { "400": "assets/plus-jakarta-sans-latin-400-normal.woff2", "500": "assets/plus-jakarta-sans-latin-500-normal.woff2", "600": "assets/plus-jakarta-sans-latin-600-normal.woff2", "700": "assets/plus-jakarta-sans-latin-700-normal.woff2", "800": "assets/plus-jakarta-sans-latin-800-normal.woff2" } }
+  },
+  "motion": { "level": "full", "speed": 0.8 },
+  "templates": ["layout", "header", "screens", "session"]
+}

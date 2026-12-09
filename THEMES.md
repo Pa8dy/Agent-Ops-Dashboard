@@ -80,5 +80,8 @@ Themes inspired by a film, show or brand use the general look only: no logos, of
 | `outpost` | all four | Late-70s film console: maroon hull, CRT screens, vector line art, lit keys, targeting reticle. Replaces layout, header, kpi, session, mainAgent, agentCard, limitCard, agentTypes |
 | `fluent` | layout, header, screens, kpi | Microsoft 365 style: blue suite bar with app launcher, Teams-style left rail, command bar, breadcrumbs, KPI tiles with Fluent icons, Segoe UI. Replaces layout, header, screens, kpi |
 | `fluent-dark` | layout, header, screens, kpi | Fluent in dark mode: same Microsoft 365 shell with Fluent 2 dark neutrals. Shares its CSS with `fluent`; only the colour block at the end differs |
+| `constellation` | layout, header, screens, constellation | Deep teal night sky with a left-hand menu. Opens on the Constellation map (`startScreen`) |
+| `vitals` | layout, header, session, agentCard, limitCard, alert, kpi | Warm dark and gold patient chart: heartbeat line, pulse and context ring per session, subagents as this turn's schedule, limits as health gauges, alerts as notes on the chart. Uses the `heartbeat` widget and the vitals fields on `session` |
+| `today` | layout, header, screens, session | Calm and light, built around you: greeting, the agent running now, Up next queue with Allow and Deny, weekly goal ring with spend by model, and sessions sorted into Needs you, Working and Done columns by CSS grid. Uses the today fields on `header` |
 
 URL `?theme=<id>` overrides the saved choice for that load. Switching theme never drops the live connection or view state.

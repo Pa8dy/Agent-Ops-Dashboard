@@ -3,7 +3,7 @@
   "slots": ["header", "limits", "alerts", "kpis", "sessions", "repos", "sidebar", "agentTypes", "files", "feed", "stats", "footer"],
   "requiredSlots": ["sessions"],
   "states": ["work", "wait", "ask", "done", "idle", "ended", "fail"],
-  "themeJson": {"top": ["name", "author", "version", "contract", "mode", "extends", "description", "colors", "effects", "fonts", "motion", "sounds", "glyphs", "templates"], "colors": ["bg", "panel", "card", "line", "line2", "text", "hi", "dim", "mid", "track", "work", "wait", "ask", "done", "idle", "ended", "fail", "modelOpus", "modelSonnet", "modelHaiku", "modelOther"], "effects": ["glow", "grid", "corners", "radius"], "motion": ["level", "speed"], "fontRoles": ["display", "mono"], "soundKeys": ["notify", "alert"]},
+  "themeJson": {"top": ["name", "author", "version", "contract", "mode", "extends", "description", "startScreen", "colors", "effects", "fonts", "motion", "sounds", "glyphs", "templates"], "colors": ["bg", "panel", "card", "line", "line2", "text", "hi", "dim", "mid", "track", "work", "wait", "ask", "done", "idle", "ended", "fail", "modelOpus", "modelSonnet", "modelHaiku", "modelOther"], "effects": ["glow", "grid", "corners", "radius"], "motion": ["level", "speed"], "fontRoles": ["display", "mono"], "soundKeys": ["notify", "alert"]},
   "widgets": {
     "trail": ["mainAgent", "agentCard"],
     "files": ["mainAgent", "agentCard"],
@@ -26,7 +26,8 @@
     "replaycard": ["replay"],
     "spark": ["projectRow"],
     "bars": ["projectPage"],
-    "ring": ["ambient"]
+    "ring": ["ambient"],
+    "heartbeat": ["session"]
   },
   "internalFields": ["briefHtml", "resultHtml", "bodyHtml"],
   "parts": {
@@ -56,11 +57,12 @@
     "projectRow": {"schema": "projectRow", "keep": ["spark"]},
     "projectPage": {"schema": "projectPage", "hooks": ["data-act=\"proj-range\""], "keep": ["bars"]},
     "ambient": {"schema": "ambient", "partials": ["ambientTile"], "hooks": ["data-act=\"ambient-exit\"", "data-act=\"perm-allow\"", "data-act=\"perm-deny\""], "keep": ["ring"]},
-    "ambientTile": {"schema": "ambientTile", "hooks": ["data-sid"]}
+    "ambientTile": {"schema": "ambientTile", "hooks": ["data-sid"]},
+    "constellation": {"schema": "constellation", "hooks": ["data-act=\"cons-sel\""]}
   },
   "schemas": {
     "layout": {"fields": ["title", "themeName", "sessionCount"]},
-    "header": {"fields": ["title", "subtitle", "linked", "linkLabel", "linkState", "host", "clock", "observer", "notes", "hasNotes", "five", "fiveState", "hasFive", "seven", "sevenState", "hasSeven", "notifyLabel", "themeName"], "lists": {"notes": "note"}},
+    "header": {"fields": ["title", "subtitle", "linked", "linkLabel", "linkState", "host", "clock", "observer", "notes", "hasNotes", "five", "fiveState", "hasFive", "seven", "sevenState", "hasSeven", "notifyLabel", "themeName", "hello", "userName", "summary", "now", "hasNow", "workingCount", "askCount", "queue", "hasQueue", "queueCount", "spendModels", "hasSpend", "spendTotal", "weekPct", "weekText", "hasWeek", "weekState", "weekResets", "fiveText", "hasFiveLimit"], "lists": {"notes": "note", "now": "todayNow", "queue": "todayQ", "spendModels": "todayModel"}},
     "note": {"fields": ["text", "tip"]},
     "kpi": {"fields": ["label", "value", "sub", "state"]},
     "alert": {"fields": ["key", "sid", "agent", "session", "who", "rule", "tag", "label", "ago"]},
@@ -71,7 +73,7 @@
     "chip": {"fields": ["sid", "agent", "type", "desc", "took", "bg", "model", "modelFamily", "modelFull", "hasModel", "glyphs", "hasGlyphs", "tip"]},
     "lineageTurn": {"fields": ["turn", "turnLabel", "tokens", "cost", "total", "chips"], "lists": {"chips": "chip"}},
     "lineage": {"fields": ["has", "label", "turns", "hasMore", "moreLabel"], "lists": {"turns": "lineageTurn"}},
-    "session": {"fields": ["id", "sid", "name", "nameUpper", "cwd", "state", "label", "line", "turn", "hasTurn", "elapsed", "tokens", "cost", "tags", "hasTags", "main", "subs", "hasSubs", "anyWork", "returning", "trunkState", "flowDir", "older", "lineage", "hasOlder", "alerts", "hasAlerts", "viewMode", "viewTimeline", "viewTree", "canTimeline", "muted", "canNotify", "collision", "src", "srcLabel", "hasSrc", "project", "hasProject", "replayHref", "hasReplay"], "lists": {"tags": "tag", "main": "agent", "subs": "agent", "older": "lineageTurn", "lineage": "lineage", "alerts": "alertRef"}},
+    "session": {"fields": ["id", "sid", "name", "nameUpper", "cwd", "state", "label", "line", "turn", "hasTurn", "elapsed", "tokens", "cost", "tags", "hasTags", "main", "subs", "hasSubs", "anyWork", "returning", "trunkState", "flowDir", "older", "lineage", "hasOlder", "alerts", "hasAlerts", "viewMode", "viewTimeline", "viewTree", "canTimeline", "muted", "canNotify", "collision", "src", "srcLabel", "hasSrc", "project", "hasProject", "replayHref", "hasReplay", "pulse", "pulseLabel", "beatState", "beatLabel", "hasBeat", "ctxPct", "hasCtx", "ctxDash", "ctxState", "turnDone", "turnTotal", "turnLabel", "notes", "hasNotes"], "lists": {"tags": "tag", "main": "agent", "subs": "agent", "older": "lineageTurn", "lineage": "lineage", "alerts": "alertRef", "notes": "vnote"}},
     "limitCard": {"fields": ["title", "empty", "has", "pct", "pctText", "state", "resets", "note", "noteState", "elapsedPct", "hasTick"]},
     "repoPanel": {"fields": ["has", "repos"], "lists": {"repos": "repo"}},
     "repo": {"fields": ["name", "count", "trees", "idle", "hasIdle"], "lists": {"trees": "tree", "idle": "idleWt"}},
@@ -110,6 +112,25 @@
     "psession": {"fields": ["sid", "name", "srcLabel", "startLabel", "cost", "turns", "state", "stateLabel", "href", "hasHref"]},
     "ambient": {"fields": ["clock", "date", "spend", "spendLabel", "level", "levelLabel", "tiles", "hasTiles", "strip", "hasStrip", "rings", "hasRings", "takeover", "hasTakeover", "queueLabel", "hasQueue", "soundLabel", "night"], "lists": {"tiles": "ambientTile", "strip": "ambientTile", "rings": "ambientRing", "takeover": "permission"}},
     "ambientRing": {"fields": ["title", "titleWords", "has", "pct", "pctText", "state", "resets", "sub"]},
-    "ambientTile": {"fields": ["sid", "name", "nameUpper", "project", "src", "srcLabel", "hasSrc", "state", "label", "tool", "hasTool", "subs", "subsLabel", "hasSubs", "since", "compact", "marker", "markerLabel", "hasMarker", "pulse"]}
+    "ambientTile": {"fields": ["sid", "name", "nameUpper", "project", "src", "srcLabel", "hasSrc", "state", "label", "tool", "hasTool", "subs", "subsLabel", "hasSubs", "since", "compact", "marker", "markerLabel", "hasMarker", "pulse"]},
+    "constellation": {"fields": ["kpis", "clusters", "nodes", "lines", "dots", "hasSessions", "callout", "hasCallout", "summary", "sel", "hasSel", "strip", "hasStrip", "ticks", "rows", "hasRows", "rowCount"], "lists": {"kpis": "consKpi", "clusters": "consCluster", "nodes": "consNode", "lines": "consLine", "dots": "consDot", "callout": "consCallout", "sel": "consSel", "strip": "consBar", "ticks": "consTick", "rows": "consRow"}},
+    "consKpi": {"fields": ["label", "value", "sub", "state", "spark", "hasSpark"], "lists": {"spark": "consSpark"}},
+    "consSpark": {"fields": ["h"]},
+    "consCluster": {"fields": ["sid", "name", "state", "x", "y", "size", "glyph", "hasGlyph", "isAsk", "isWait", "meta", "aria", "selected"]},
+    "consNode": {"fields": ["sid", "agent", "x", "y", "state", "size", "label", "showLabel", "alerting", "bg", "fx", "fy", "fd", "aria", "selected"]},
+    "consLine": {"fields": ["d", "state"]},
+    "consDot": {"fields": ["x", "y", "size", "state", "o", "du", "dl", "dx", "dy"]},
+    "consCallout": {"fields": ["x", "y", "name", "line", "state", "flip", "up"]},
+    "consSel": {"fields": ["sid", "agent", "isMain", "title", "sub", "state", "stateLabel", "tags", "hasTags", "ringPct", "ringLabel", "ringDash", "stats", "brief", "hasBrief", "briefTitle", "trail", "hasTrail", "canDrawer", "replayHref", "canReplay"], "lists": {"tags": "consTag", "stats": "consStat", "trail": "consTrail"}},
+    "consTag": {"fields": ["text", "kind"]},
+    "consStat": {"fields": ["k", "v", "kind"]},
+    "consTrail": {"fields": ["clock", "tool", "text", "state"]},
+    "consBar": {"fields": ["h", "state", "tip", "d"]},
+    "consTick": {"fields": ["text"]},
+    "consRow": {"fields": ["clock", "session", "agent", "tool", "target", "state", "stateLabel", "sid", "agentId"]},
+    "vnote": {"fields": ["text", "rule", "who"]},
+    "todayNow": {"fields": ["sid", "agent", "name", "session", "isSub", "line", "forLabel", "model", "calls"]},
+    "todayQ": {"fields": ["id", "sid", "session", "who", "tool", "target", "ago"]},
+    "todayModel": {"fields": ["family", "model", "cost", "pct"]}
   }
 }

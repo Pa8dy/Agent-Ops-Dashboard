@@ -1,0 +1,13 @@
+<header class="vt-head">
+  <div class="vt-brand">
+    <svg class="vt-logo" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18"></circle><path d="M5 21h7l3-7 5 14 4-10 2 3h9"></path></svg>
+    <div><h1>{{title}}</h1><span class="sub">Vitals · {{subtitle}}</span></div>
+  </div>
+  <div class="vt-chips">
+    {{#each notes}}<span class="vt-chip" data-kind="ask" data-tip="{{tip}}">{{text}}</span>{{/each}}
+    <span class="vt-chip vt-link" data-state="{{linkState}}"><i></i>{{linkLabel}}</span>
+    <span class="vt-chip mono">{{host}}</span>
+    <span class="vt-chip vt-clock mono">{{clock}}</span>
+  </div>
+  <div class="vt-cmd">{{widget "controls"}}</div>
+</header>

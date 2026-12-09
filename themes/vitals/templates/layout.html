@@ -1,0 +1,19 @@
+<div class="wrap vt-page">
+  <div data-slot="header"></div>
+  <div class="vt-top">
+    <div class="vt-health"><div data-slot="limits"></div></div>
+    <div class="vt-board"><div data-slot="kpis"></div></div>
+  </div>
+  <div data-slot="alerts"></div>
+  <div class="cols">
+    <section class="graph">
+      <div class="row graph-h"><h2>Patients <small>· {{sessionCount}} sessions on the ward</small></h2>
+        <div class="legend"><span data-state="work"><i></i>Working</span><span data-state="wait"><i></i>Waiting on agents</span><span data-state="ask"><i></i>Needs you</span><span data-state="done"><i></i>Done</span><span data-state="fail"><i></i>Irregular</span></div>
+      </div>
+      <div data-slot="sessions"></div>
+      <div data-slot="repos"></div>
+    </section>
+    <aside><div data-slot="sidebar"></div></aside>
+  </div>
+  <div data-slot="footer"></div>
+</div>

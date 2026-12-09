@@ -39,7 +39,7 @@
   // ---------- header switch ----------
   VM.screens = function (c) {
     var v3 = c.v3 || {}, scr = v3.screen || 'live', cfg = c.cfg, n = VM.pendingPerms(c).length;
-    var items = [['live', 'LIVE', true], ['history', 'HISTORY', cfg.history !== false], ['projects', 'PROJECTS', cfg.projects !== false]].filter(function (x) { return x[2]; })
+    var items = [['live', 'LIVE', true], ['constellation', 'CONSTELLATION', cfg.constellation !== false], ['history', 'HISTORY', cfg.history !== false], ['projects', 'PROJECTS', cfg.projects !== false]].filter(function (x) { return x[2]; })
       .map(function (x) { return { key: x[0], label: x[1], href: '#' + x[0], active: scr === x[0] }; });
     return { items: items, hasDigest: cfg.awayCard !== false, hasAmbient: cfg.ambient !== false, hasPerms: n > 0, permCount: n, permLabel: n + (n === 1 ? ' PROMPT' : ' PROMPTS') };
   };

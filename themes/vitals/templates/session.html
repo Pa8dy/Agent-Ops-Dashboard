@@ -1,0 +1,26 @@
+<article class="panel sess vt-chart" data-kind="session" data-state="{{state}}" data-sid="{{sid}}">
+  <div class="vt-ch">
+    <div class="vt-who"><span class="vt-pip" data-state="{{beatState}}"></span><div><h3>{{name}}</h3><span class="vt-where">{{#if hasProject}}{{project}} · {{/if}}<span class="mono">{{cwd}}</span></span></div>{{#if hasSrc}}<span class="srcb mono" data-src="{{src}}">{{srcLabel}}</span>{{/if}}</div>
+    <div class="vt-acts">{{widget "viewswitch"}}{{widget "bell"}}</div>
+  </div>
+  <div class="vt-vitals">
+    <div class="vt-ring" data-state="{{ctxState}}">{{#if hasCtx}}<svg viewBox="0 0 60 60" aria-hidden="true"><circle class="trk" cx="30" cy="30" r="26"></circle><circle class="val" cx="30" cy="30" r="26" stroke-dasharray="{{ctxDash}}" transform="rotate(-90 30 30)"></circle></svg>{{/if}}<div><b>{{#if hasCtx}}{{ctxPct}}<small>%</small>{{else}}–{{/if}}</b><span>context</span></div></div>
+    <div class="vt-ecg"><div class="vt-ecg-h"><span class="lbl">Heartbeat · last 10 minutes</span><span class="vt-beat" data-state="{{beatState}}">{{beatLabel}}</span></div>{{widget "heartbeat"}}</div>
+    <div class="vt-pulse" data-state="{{beatState}}"><span class="vt-heart" aria-hidden="true"></span><b>{{pulse}}</b><span>{{pulseLabel}}</span></div>
+  </div>
+  <div class="vt-obs">{{#if hasTurn}}<span>Turn <b>{{turn}}</b></span>{{/if}}<span>Under way <b>{{elapsed}}</b></span><span>Tokens <b>{{tokens}}</b></span><span>Cost <b class="cost">{{cost}}</b></span><span class="vt-state" data-state="{{state}}">{{label}}</span></div>
+  {{#if hasNotes}}<div class="vt-notes">{{#each notes}}<p class="vt-note" data-rule="{{rule}}"><span class="vt-rx" aria-hidden="true">Rx</span>{{text}} <em>({{who}})</em></p>{{/each}}</div>{{/if}}
+  {{widget "tags"}}
+  {{#if viewTimeline}}
+    {{widget "timeline"}}
+  {{else}}
+    <div class="vt-now">{{#with main}}{{> mainAgent}}{{/with}}</div>
+    {{#if hasSubs}}<div class="vt-sched"><div class="vt-sched-h"><span class="lbl">This turn's schedule</span><span class="vt-prog">{{turnLabel}}</span></div><div class="vt-doses">{{#each subs}}{{> agentCard}}{{/each}}</div></div>{{/if}}
+  {{/if}}
+  {{#if hasOlder}}
+    <div class="lineage"><span class="lh mono">{{lineage.label}}</span>
+      {{#each older}}{{> lineageTurn}}{{/each}}
+      {{#if lineage.hasMore}}<span class="lmore mono">{{lineage.moreLabel}}</span>{{/if}}
+    </div>
+  {{/if}}
+</article>

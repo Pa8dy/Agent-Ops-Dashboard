@@ -111,7 +111,7 @@ Interface between server and page: `docs/build-contract.md`.
 - **Tool trail** on every agent card, **loop and stuck alerts** (strip at the top, dismissible), **files per agent** (click the count), **model badge** on every agent (dashed = expected, solid = confirmed).
 - **Notifications:** press NOTIFY in the header, then choose triggers in the settings popover. Only works while the page is open.
 - **Agent types** panel (today / 7 days) and the **result drawer** (click a subagent or MAIN). Brief and result are read from your transcript on demand and never stored.
-- **Themes:** THEME menu in the header, Install (.zip), Export, Theme Lab at `/theme-lab`. Included: Neon, Daylight, High Contrast, Glass, Bridge, Outpost, Fluent and Fluent Dark. To make one, see `THEMES.md`, `THEME-CONTRACT.md` and `THEME-PROMPT.md`; check with `node theme-check.js <id>`.
+- **Themes:** THEME menu in the header, Install (.zip), Export, Theme Lab at `/theme-lab`. Included: Neon, Daylight, High Contrast, Glass, Bridge, Outpost, Fluent, Fluent Dark, Constellation (opens on the live map), Vitals (each session as a patient chart with a heartbeat line of tool calls) and Today (a calm light board of Needs you, Working and Done, with a greeting and an Up next queue of permission prompts). To make one, see `THEMES.md`, `THEME-CONTRACT.md` and `THEME-PROMPT.md`; check with `node theme-check.js <id>`.
 - **Simulator:** `node simulate.js parallel|loop|background|longwait|permission|churn --port 4790` (add `--fast` for the long waits). From v3 it will not post to port 4777 unless you add `--real`.
 - **Tests:** `node test/run.js` (server) and `node test/page.js` (page and themes). They use temp folders and ports.
 - New `config.json` keys: `timeline`, `timelineDefault`, `toolTrail`, `toolTrailLength`, `alerts`, `filesPerAgent`, `notifications`, `notifyTurnSeconds`, `agentTypes`, `retentionDays` (now 7), `resultPanel`, `themes`, `defaultTheme`, `modelBadges`, `modelNames`.
@@ -127,9 +127,10 @@ Until now the dashboard only watched. v3 can also answer a permission prompt for
 3. **History and replay.** The HISTORY screen lists every session in the log with filters (project, source, day, failures, alerts) and a search box (name, folder, files touched). Open one to play it back on the normal tree and timeline with a scrubber (1x to 600x). A session that failed opens at its last two minutes. PIN keeps a session beyond the 7-day log. Replaying never touches the live screen, notifications or alerts.
 4. **Ambient mode.** A full-screen view for a second monitor: one big tile per active session, the two limit rings, clock and spend. It stays calm until something needs you, then a permission request takes over the screen with ALLOW and DENY. Press `F` or the AMBIENT button; `Esc` leaves.
 5. **Codex.** Codex CLI sessions show next to Claude Code ones (badges CC and CX), with the same cards, history and approval. See "Codex setup" below.
-6. **Projects.** The PROJECTS screen shows time and cost per repository for today, 7 days, 30 days or everything kept. *Active time* counts parallel sessions once; *agent time* adds them up (two sessions working 10 minutes together are 10 minutes active and 20 minutes of agent time). It also shows your time (waiting on you), failure rate, subagent share, commits, a sparkline per row and a CSV export. Daily summaries in `log/summary/` keep the totals for `summaryDays` (400), long after the 7-day event log is pruned.
+6. **Constellation.** A live star map of your agents. Each session is a cluster with its current subagents in orbit, lines that flow while they work, and particles for recent tool calls. Click an agent to inspect it (model, branch, context or token share, recent calls, brief, trail), with the last hour of tool calls underneath and a table of calls in flight. It works in every theme; the Constellation theme restyles the whole app in the same look and opens on the map. Switch it off with `"constellation": false`.
+7. **Projects.** The PROJECTS screen shows time and cost per repository for today, 7 days, 30 days or everything kept. *Active time* counts parallel sessions once; *agent time* adds them up (two sessions working 10 minutes together are 10 minutes active and 20 minutes of agent time). It also shows your time (waiting on you), failure rate, subagent share, commits, a sparkline per row and a CSV export. Daily summaries in `log/summary/` keep the totals for `summaryDays` (400), long after the 7-day event log is pruned.
 
-The page keeps the screen in the address (`#history`, `#projects`, `#ambient`), so refresh and bookmarks work. Fake data and real data never mix: see "Simulator" below.
+The page keeps the screen in the address (`#constellation`, `#history`, `#projects`, `#ambient`), so refresh and bookmarks work. Fake data and real data never mix: see "Simulator" below.
 
 ### Set up the permission hook (Claude Code)
 
@@ -166,6 +167,8 @@ What was checked on this machine: the hook file layout (event name, then a list 
 | `history` | true | The HISTORY screen and replay. |
 | `pinnedSessions` | true | PIN, which keeps sessions beyond the log retention. |
 | `ambient` | true | The AMBIENT screen. |
+| `constellation` | true | The CONSTELLATION screen: a live map of sessions and their subagents. |
+| `userName` | "" | The first name used in greetings (Today theme). Empty uses your account name. |
 | `ambientDimMinutes` | 15 | Ambient dims after this long without activity. |
 | `ambientNight` | ["22:00", "07:00"] | Night hours: darkest look, no sound. |
 | `codex` | true | Accept Codex events. |

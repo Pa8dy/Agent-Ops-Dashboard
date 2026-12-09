@@ -1,0 +1,22 @@
+{
+  "name": "Constellation",
+  "author": "Agent Ops",
+  "version": 1,
+  "contract": 1,
+  "mode": "dark",
+  "extends": "neon",
+  "startScreen": "constellation",
+  "description": "Deep teal night-sky look with a left-hand menu. Opens on the Constellation map: sessions as clusters, subagents in orbit, tool calls as moving particles.",
+  "colors": {
+    "bg": "#05090D", "panel": "#09131A", "card": "#0A151B", "line": "#14232C", "line2": "#23343E",
+    "text": "#D7E6EC", "hi": "#EAF6F8", "dim": "#7F98A3", "mid": "#B8C9D0", "track": "#17282F",
+    "work": "#3BE0C8", "wait": "#9B8CFF", "ask": "#FFB547", "done": "#4ADE80", "idle": "#8AA3AE", "ended": "#4E6470", "fail": "#FF7A7A",
+    "modelOpus": "#F08FD8", "modelSonnet": "#7EA6FF", "modelHaiku": "#C9F26B", "modelOther": "#8AA3AE"
+  },
+  "effects": { "glow": 0.8, "grid": false, "corners": "rounded", "radius": 14 },
+  "fonts": {
+    "display": { "family": "Inter", "files": { "400": "assets/inter-latin-400-normal.woff2", "500": "assets/inter-latin-500-normal.woff2", "600": "assets/inter-latin-600-normal.woff2", "700": "assets/inter-latin-700-normal.woff2" } }
+  },
+  "motion": { "level": "full", "speed": 1 },
+  "templates": ["layout", "header", "screens", "constellation"]
+}

@@ -1,0 +1,19 @@
+<div class="cs-app">
+  <div data-slot="header"></div>
+  <div class="cs-body">
+    <div data-slot="limits"></div>
+    <div data-slot="alerts"></div>
+    <div data-slot="kpis"></div>
+    <div class="cols">
+      <section class="graph">
+        <div class="row graph-h"><h2>Live sessions</h2>
+          <div class="legend"><span data-state="work"><i></i>Working</span><span data-state="wait"><i></i>Waiting on agents</span><span data-state="ask"><i></i>Needs you</span><span data-state="done"><i></i>Done</span><span data-state="idle"><i></i>Idle</span></div>
+        </div>
+        <div data-slot="sessions"></div>
+        <div data-slot="repos"></div>
+      </section>
+      <aside><div data-slot="sidebar"></div></aside>
+    </div>
+    <div data-slot="footer"></div>
+  </div>
+</div>

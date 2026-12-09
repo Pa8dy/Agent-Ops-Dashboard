@@ -3,12 +3,12 @@
 (function (root) {
   'use strict';
   var VM = root.VM, Tpl = root.Tpl, F = VM.fmt, esc = Tpl.esc;
-  var SCREENS = ['live', 'history', 'projects', 'ambient'];
+  var SCREENS = ['live', 'constellation', 'history', 'projects', 'ambient'];
   var AWAY_KEY = 'agentops.away.v1';
 
   function create(host) {
     var st = {
-      screen: 'live', sub: '', permNotes: {}, permErr: {}, permBusy: {}, flash: null, scrollPerm: '', pendingJump: '',
+      screen: 'live', sub: '', cons: { sel: '' }, permNotes: {}, permErr: {}, permBusy: {}, flash: null, scrollPerm: '', pendingJump: '',
       away: { open: false, loading: false, error: '', data: null, since: 0, until: 0, quietUntil: 0, autoHide: 0, brief: false, checking: false, lastSeen: Date.now(), lastDismissed: 0, lastWrite: 0, init: false },
       hist: { project: '', src: '', day: '', flag: '', q: '', data: null, loading: false, error: '', seq: 0 },
       rp: { sid: '', meta: null, data: null, at: 0, playing: false, speed: 1, error: '', busy: false, pending: null, dragging: false, seq: 0, timer: 0, view: { mode: {}, range: {}, expanded: {} }, seen: {}, cardH: '' },
@@ -24,9 +24,9 @@
 
     // ---------- routing ----------
     function route() {
-      var parts = String(location.hash || '').replace(/^#/, '').split('/'), scr = parts[0] || 'live', sub = '';
+      var parts = String(location.hash || '').replace(/^#/, '').split('/'), scr = parts[0] || (host.startScreen && host.startScreen()) || 'live', sub = '';
       try { sub = parts.length > 1 ? decodeURIComponent(parts.slice(1).join('/')) : ''; } catch (e) { sub = ''; }
-      if (SCREENS.indexOf(scr) < 0 || (scr === 'ambient' && cfg().ambient === false)) { scr = 'live'; sub = ''; }
+      if (SCREENS.indexOf(scr) < 0 || (scr === 'ambient' && cfg().ambient === false) || (scr === 'constellation' && cfg().constellation === false)) { scr = 'live'; sub = ''; }
       var prev = st.screen, prevSub = st.sub;
       if (prev === 'ambient' && scr !== 'ambient') leaveAmbient();
       st.screen = scr; st.sub = sub;
@@ -241,7 +241,7 @@
       if (vm.level === 3) a.lastActive = Date.now();
       a.dim = vm.level < 3 && Date.now() - a.lastActive > dimMs;
       var w = a.wrap, h = host.R('ambient', vm, c);
-      if (w.__h !== h) { w.innerHTML = h; w.__h = h; }
+      if (w.__h !== h) { var M = root.AoMotion && root.AoMotion.on() ? root.AoMotion : null, cap = M && w.__h ? M.capture(w) : null; w.innerHTML = h; w.__h = h; if (cap) M.morph(w, cap); }
       w.setAttribute('data-level', vm.level); w.setAttribute('data-night', a.night ? '1' : '0'); w.setAttribute('data-dim', a.dim ? '1' : '0'); w.setAttribute('data-theme-mode', 'ambient');
       if (vm.hasTakeover) { var id = vm.takeover[0].id; if (a.beeped !== id) { a.beeped = id; if (c.settings.ambientSound && !a.night) host.beep('alert'); } } else a.beeped = '';
     }
@@ -268,6 +268,7 @@
     function items(c) {
       var scr = st.screen;
       if (scr === 'history') return st.sub ? [{ k: 'replay', h: host.R('replay', VM.replay(c), c) }] : [{ k: 'history', h: host.R('history', VM.history(c), c) }];
+      if (scr === 'constellation') return [{ k: 'constellation', h: host.R('constellation', VM.constellation(c), c) }];
       if (scr === 'projects') return [{ k: st.sub ? 'projectPage' : 'projects', h: st.sub ? host.R('projectPage', VM.projectPage(c), c) : host.R('projects', VM.projects(c), c) }];
       return [];
     }
@@ -304,6 +305,7 @@
         case 'rp-start': if (st.rp.meta) seek(v === 'black' ? st.rp.meta.blackBox : st.rp.meta.first); return true;
         case 'rp-pin': pin(); return true;
         case 'rp-seek': return true;
+        case 'cons-sel': st.cons.sel = t.getAttribute('data-sid') + '|' + (t.getAttribute('data-agent') || 'main'); host.schedule(); return true;
         case 'proj-range': st.proj.range = v; if (st.sub) loadProjectPage(st.sub); else loadProjects(); host.schedule(); return true;
         default: return false;
       }

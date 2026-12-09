@@ -1,0 +1,6 @@
+<nav class="td-pills" aria-label="Screens">
+  {{#each items}}<a class="td-pill" href="{{href}}" data-screen="{{key}}" aria-pressed="{{#if active}}true{{else}}false{{/if}}"{{#if active}} aria-current="page"{{/if}}>{{label}}</a>{{/each}}
+  {{#if hasPerms}}<button type="button" class="td-pill td-ask perm-q" data-act="perm-first" data-kind="ask" aria-label="Go to the first waiting permission prompt">{{permLabel}}</button>{{/if}}
+  {{#if hasDigest}}<button type="button" class="td-pill" data-act="digest" aria-haspopup="dialog">Digest</button>{{/if}}
+  {{#if hasAmbient}}<button type="button" class="td-pill" data-act="ambient" data-tip="Full-screen second-screen view (F)">Ambient</button>{{/if}}
+</nav>

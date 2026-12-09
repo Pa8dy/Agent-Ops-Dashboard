@@ -1,0 +1,18 @@
+<div class="wrap td-page">
+  <div data-slot="header"></div>
+  <div class="td-hidden"><div data-slot="limits"></div><div data-slot="kpis"></div></div>
+  <div data-slot="alerts"></div>
+  <div class="cols">
+    <section class="graph">
+      <div class="td-board">
+        <h2 class="td-col" data-col="ask"><i></i>Needs you</h2>
+        <h2 class="td-col" data-col="work"><i></i>Working</h2>
+        <h2 class="td-col" data-col="done"><i></i>Done and resting</h2>
+        <div data-slot="sessions"></div>
+      </div>
+      <div data-slot="repos"></div>
+    </section>
+    <aside><div data-slot="sidebar"></div></aside>
+  </div>
+  <div data-slot="footer"></div>
+</div>

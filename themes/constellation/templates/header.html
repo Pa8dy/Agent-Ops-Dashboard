@@ -1,0 +1,13 @@
+<div class="cs-brand">
+  <svg width="28" height="28" viewBox="0 0 26 26" aria-hidden="true"><circle class="b1" cx="13" cy="13" r="11"/><circle class="b2" cx="13" cy="13" r="3.5"/><circle class="b3" cx="21" cy="7" r="2"/><circle class="b4" cx="6" cy="18" r="1.6"/></svg>
+  <div><h1>{{title}}</h1><span class="sub">{{subtitle}}</span></div>
+</div>
+<header class="cs-top">
+  <div class="cs-search"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="m11 11 3.5 3.5"/></svg><span class="cs-host">{{host}}</span><span class="cs-obs mono">{{observer}}</span></div>
+  {{#each notes}}<span class="cs-note" data-kind="ask" data-tip="{{tip}}">{{text}}</span>{{/each}}
+  <span class="cs-live" data-state="{{linkState}}"><i></i><span>{{linkLabel}}</span></span>
+  {{#if hasFive}}<span class="cs-meter" data-tip="5-hour limit used">5h <b data-state="{{fiveState}}">{{five}}</b></span>{{/if}}
+  {{#if hasSeven}}<span class="cs-meter" data-tip="Weekly limit used">7d <b data-state="{{sevenState}}">{{seven}}</b></span>{{/if}}
+  <span class="cs-clock mono">{{clock}}</span>
+  <div class="cs-cmd">{{widget "controls"}}</div>
+</header>
