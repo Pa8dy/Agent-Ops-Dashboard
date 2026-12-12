@@ -1,0 +1,23 @@
+<header class="sg-head">
+  <div class="sg-bar">
+    <div class="sg-brand"><span class="sg-logo" aria-hidden="true"><i></i><i></i><i></i></span><b>agent ops</b></div>
+    <div class="sg-nav">{{widget "controls"}}</div>
+    <div class="sg-meta">{{#each notes}}<span class="sg-note" data-tip="{{tip}}">{{text}}</span>{{/each}}<span class="sg-link" data-state="{{linkState}}" data-tip="{{linkLabel}}"><i></i>{{clock}}</span></div>
+  </div>
+  <div class="sg-intro">
+    <div class="sg-title">
+      <h1 class="sg-h1">Agent Ops</h1>
+      <p class="sg-sum">{{summary}}</p>
+      <div class="sg-facts">{{#if hasFiveLimit}}<span class="sg-fact" data-state="{{fiveState}}"><i></i>5-hour limit <b>{{fiveText}}</b></span>{{/if}}{{#if hasWeek}}<span class="sg-fact" data-state="{{weekState}}" data-tip="{{weekResets}}"><i></i>Weekly limit <b>{{weekText}}</b></span>{{/if}}{{#if hasSpend}}<span class="sg-fact">Spend today <b>{{spendTotal}}</b></span>{{/if}}</div>
+    </div>
+    {{#each now}}<button type="button" class="sg-now" {{#if isSub}}data-act="drawer" data-agent="{{agent}}"{{else}}data-act="jump"{{/if}} data-sid="{{sid}}">
+      <span class="sg-now-l"><span class="sg-now-k"><i></i>Right now</span><b class="sg-now-n">{{name}}</b><span class="sg-now-s">{{session}}{{#if model}} · {{model}}{{/if}}</span><code class="sg-now-c">{{line}}</code></span>
+      <span class="sg-now-r"><b>{{forLabel}}</b><span>running</span><b>{{calls}}</b><span>calls in 3 min</span></span>
+    </button>{{/each}}
+    {{#if hasNow}}{{else}}<div class="sg-now sg-idle"><span class="sg-now-l"><span class="sg-now-k"><i></i>Right now</span><b class="sg-now-n">Nothing running</b><span class="sg-now-s">Agents appear here as soon as they start work.</span></span></div>{{/if}}
+    {{#if hasQueue}}<section class="sg-wait" aria-label="Waiting on you">
+      <div class="sg-wait-h"><span>Waiting on you</span><span class="sg-count">{{queueCount}}</span></div>
+      <ol class="sg-q">{{#each queue}}<li data-perm="{{id}}"><span class="sg-q-t"><b>{{tool}}</b><span>{{session}} · {{who}}</span><span class="sg-q-ago">{{ago}}</span></span><code>{{target}}</code><span class="sg-q-a"><button type="button" class="sg-btn pri" data-act="perm-allow" data-id="{{id}}">Allow</button><button type="button" class="sg-btn" data-act="perm-deny" data-id="{{id}}">Deny</button></span></li>{{/each}}</ol>
+    </section>{{/if}}
+  </div>
+</header>

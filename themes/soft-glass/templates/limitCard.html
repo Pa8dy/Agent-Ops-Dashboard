@@ -1,0 +1,10 @@
+<div class="lim sg-lim" data-state="{{state}}">
+  <div class="lim-h"><span class="lbl">{{title}}</span><span class="sg-lim-r">{{resets}}</span></div>
+  {{#if has}}
+    <span class="big">{{pctText}}<small>% used</small></span>
+    <div class="lim-bar" data-tip="The marker shows how much of the window has passed.">{{widget "limitbar"}}</div>
+    <span class="sg-lim-n">{{note}}</span>
+  {{else}}
+    <span class="sg-lim-n">{{note}}</span>
+  {{/if}}
+</div>

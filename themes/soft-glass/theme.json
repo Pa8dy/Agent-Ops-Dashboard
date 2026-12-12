@@ -1,0 +1,63 @@
+{
+  "name": "Soft Glass",
+  "author": "Agent Ops",
+  "version": 3,
+  "contract": 1,
+  "mode": "light",
+  "extends": "neon",
+  "startScreen": "constellation",
+  "description": "Quiet, light and rounded, built to fit one screen. Opens on the agent map: every session and subagent as soft linked discs, with white glass cards beside it and a gradient card for the agent running now. Limits and spend sit as small facts under the title, prompts waiting on you appear beside the running agent, and the Live screen keeps the full agent tree with limits and panels in one right-hand column.",
+  "colors": {
+    "bg": "#EFEFF2",
+    "panel": "#FFFFFF",
+    "card": "#F6F6F8",
+    "line": "#E4E4EA",
+    "line2": "#CFCFD8",
+    "text": "#26262B",
+    "hi": "#121214",
+    "dim": "#5C5C66",
+    "mid": "#44444C",
+    "track": "#E6E6EB",
+    "work": "#1F7A80",
+    "wait": "#6B4FB3",
+    "ask": "#B5541F",
+    "done": "#4F7A1E",
+    "idle": "#5C5C66",
+    "ended": "#7E7E88",
+    "fail": "#B01E4A",
+    "modelOpus": "#A8418A",
+    "modelSonnet": "#2F6F9E",
+    "modelHaiku": "#5E7F1A",
+    "modelOther": "#6A6A74"
+  },
+  "effects": {
+    "glow": 0,
+    "grid": false,
+    "corners": "rounded",
+    "radius": 24
+  },
+  "fonts": {
+    "display": {
+      "family": "Outfit",
+      "files": {
+        "300": "assets/outfit-latin-300-normal.woff2",
+        "400": "assets/outfit-latin-400-normal.woff2",
+        "500": "assets/outfit-latin-500-normal.woff2",
+        "600": "assets/outfit-latin-600-normal.woff2"
+      }
+    }
+  },
+  "motion": {
+    "level": "full",
+    "speed": 0.8
+  },
+  "templates": [
+    "layout",
+    "header",
+    "screens",
+    "kpi",
+    "session",
+    "limitCard",
+    "constellation"
+  ]
+}
