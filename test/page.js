@@ -95,7 +95,10 @@ t('prompt copies match the spec text', () => {
   const a = fs.readFileSync(path.join(root, 'web/theme-prompt.md'), 'utf8').trim();
   const b = fs.readFileSync(path.join(root, 'THEME-PROMPT.md'), 'utf8');
   assert.ok(b.includes(a), 'THEME-PROMPT.md must contain web/theme-prompt.md');
-  const spec = fs.readFileSync(path.join(root, 'Agent Ops Feature Spec v2.md'), 'utf8');
+  // The spec is a local planning file kept out of git (.gitignore), so a fresh clone or CI has no copy.
+  const specPath = path.join(root, 'Agent Ops Feature Spec v2.md');
+  if (!fs.existsSync(specPath)) { console.log('     (spec file not present, spec comparison not run)'); return; }
+  const spec = fs.readFileSync(specPath, 'utf8');
   assert.ok(spec.includes(a), 'prompt must match the spec block exactly');
 });
 

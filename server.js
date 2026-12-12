@@ -2245,6 +2245,7 @@ function handle(req, res) {
     res.write('data: ' + JSON.stringify(snapshot()) + '\n\n');
     clients.add(res);
     req.on('close', () => { clients.delete(res); if (!clients.size) handoffAll(); }); // no dashboard left: pending prompts go back to the terminal
+    return; // the stream stays open: falling through would reach the 404 at the end and, on Node 18, write it into the stream
   }
   if (url.startsWith('/api/codemap')) {
     if (cfg.codeMap === false) return sendJson(res, 404, {});
