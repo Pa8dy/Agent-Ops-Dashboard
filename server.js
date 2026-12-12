@@ -133,15 +133,42 @@ function summary(name, i) {
   return t ? name + ' · ' + t : String(name || 'tool');
 }
 
+// Hook input is untrusted. These fields are only ever used as strings, and ids become object keys, so anything else is dropped:
+// an object or number here used to crash the server (sid.slice) and an id like "__proto__" reached Object.prototype through s.subs[aid].
+const EV_STR = ['hook_event_name', 'session_id', 'cwd', 'transcript_path', 'agent_id', 'agent_type', 'tool_name', 'tool_use_id',
+  'notification_type', 'message', 'agent_transcript_path', 'reason', 'source'];
+const TI_STR = ['file_path', 'notebook_path', 'pattern', 'description', 'subagent_type', 'url', 'query', 'path', 'model'];
+const EV_KEYS = new Set(['session_id', 'agent_id', 'tool_use_id']);
+const okKey = (v) => typeof v === 'string' && v !== '' && !(v in Object.prototype);
+const okStr = (k, v) => typeof v === 'string' && (!EV_KEYS.has(k) || okKey(v));
+// Returns a copy with only well-typed fields, or null when the event cannot belong to a session. Used for live events and for log replay.
+function cleanEvent(ev) {
+  if (!ev || typeof ev !== 'object' || Array.isArray(ev)) return null;
+  if (!okKey(ev.session_id) || typeof ev.hook_event_name !== 'string' || !ev.hook_event_name) return null;
+  const o = Object.assign({}, ev);
+  EV_STR.forEach((k) => { if (o[k] != null && !okStr(k, o[k])) delete o[k]; });
+  if (o.tool_input != null) {
+    const i = o.tool_input;
+    if (typeof i !== 'object' || Array.isArray(i)) delete o.tool_input;
+    else {
+      const ti = Object.assign({}, i);
+      TI_STR.forEach((k) => { if (ti[k] != null && typeof ti[k] !== 'string') delete ti[k]; });
+      if (ti.command != null && typeof ti.command !== 'string') ti.command = Array.isArray(ti.command) ? ti.command.map(String).join(' ') : String(ti.command);
+      o.tool_input = ti;
+    }
+  }
+  if (!Number.isFinite(o.ts)) o.ts = Date.now();
+  return o;
+}
 // Keep only what the dashboard needs. Prompt text and tool output are never stored.
 function slim(ev) {
   const i = ev.tool_input && typeof ev.tool_input === 'object' ? ev.tool_input : {};
   const ti = {};
-  ['file_path', 'notebook_path', 'pattern', 'description', 'subagent_type', 'run_in_background', 'url', 'query', 'path', 'model'].forEach((k) => { if (i[k] != null) ti[k] = i[k]; });
+  TI_STR.forEach((k) => { if (typeof i[k] === 'string') ti[k] = i[k]; });
+  if (i.run_in_background != null) ti.run_in_background = !!i.run_in_background;
   if (i.command != null) ti.command = String(i.command).slice(0, 200);
   const o = { ts: ev.ts };
-  ['hook_event_name', 'session_id', 'cwd', 'transcript_path', 'agent_id', 'agent_type', 'tool_name', 'tool_use_id',
-    'notification_type', 'message', 'agent_transcript_path', 'reason', 'source'].forEach((k) => { if (ev[k] != null) o[k] = ev[k]; });
+  EV_STR.forEach((k) => { if (ev[k] != null && okStr(k, ev[k])) o[k] = ev[k]; });
   if (ev.src === 'claude' || ev.src === 'codex') o.src = ev.src;       // missing means claude
   if (typeof ev.model === 'string' && ev.model) o.model = ev.model.slice(0, 60);
   if (Object.keys(ti).length) o.tool_input = ti;
@@ -392,8 +419,9 @@ function scanTimeAlerts(now, silent) {
 }
 
 function apply(ev) {
+  ev = cleanEvent(ev);
+  if (!ev) return;
   const ts = ev.ts, sid = ev.session_id, E = ev.hook_event_name;
-  if (!sid || !E) return;
   let s = sessions.get(sid);
   if (!s) {
     s = { id: sid, cwd: ev.cwd || '', name: base(ev.cwd) || sid.slice(0, 8), transcript: ev.transcript_path || '', firstTs: ts, lastTs: ts,
@@ -1586,22 +1614,27 @@ function releasePerms(ev) {
   permissions.forEach((p) => { if (p.state === 'pending' && p.sid === ev.session_id && (!/^PostToolUse/.test(E) || p.agent === (ev.agent_id || 'main'))) settle(p, 'answered', 'terminal', 'none'); });
 }
 function handoffAll() { permissions.forEach((p) => settle(p, 'terminal', 'timeout', 'none')); }
+// A throw in here would be an unhandled rejection, which stops the whole server, so every failure answers {} instead.
 async function permissionHook(req, res) {
   if (req.headers.origin) { res.writeHead(403); return res.end(); }
-  const buf = await readRaw(req, 8e6), none = () => sendJson(res, 200, {});
+  const buf = await readRaw(req, 8e6), none = () => { if (!res.headersSent) sendJson(res, 200, {}); };
+  try { holdPermission(req, res, buf, none); } catch (e) { none(); }
+}
+function holdPermission(req, res, buf, none) {
   let raw;
   try { raw = JSON.parse(buf.toString('utf8')); } catch (e) { return none(); }
-  if (!buf || !raw || typeof raw !== 'object' || !raw.session_id || !cfg.permissionApproval) return none();
+  if (!buf || !raw || typeof raw !== 'object' || Array.isArray(raw) || !okKey(raw.session_id) || !cfg.permissionApproval) return none();
   raw.ts = ALLOW_TS && Number.isFinite(raw.ts) ? raw.ts : Date.now();
   const codex = raw.src === 'codex';
   if (codex && !cfg.codex) return none();
   const me = codex ? mapCodex(raw)[0] || raw : raw;
   if (codex) ingest(raw); // Codex posts only here, so the normal event ingest happens now
+  if (typeof me.tool_name !== 'string' || !me.tool_name) return none(); // nothing to ask about
   if (!clients.size) return none(); // nobody is looking: the terminal prompt must not wait for us
-  const ti = me.tool_input && typeof me.tool_input === 'object' ? me.tool_input : {}, tool = String(me.tool_name || ''), aid = me.agent_id || 'main';
+  const ti = me.tool_input && typeof me.tool_input === 'object' && !Array.isArray(me.tool_input) ? me.tool_input : {}, tool = me.tool_name, aid = okKey(me.agent_id) ? me.agent_id : 'main';
   const s = sessions.get(me.session_id), sub = s && s.subs[aid];
   const now = Date.now();
-  const p = { id: crypto.randomBytes(5).toString('hex'), sid: me.session_id, agent: aid, who: aid === 'main' ? 'main' : (sub && sub.type) || me.agent_type || 'subagent', src: codex ? 'codex' : 'claude',
+  const p = { id: crypto.randomBytes(5).toString('hex'), sid: me.session_id, agent: aid, who: aid === 'main' ? 'main' : (sub && sub.type) || (typeof me.agent_type === 'string' && me.agent_type) || 'subagent', src: codex ? 'codex' : 'claude',
     tool, target: cap(ti.command != null ? String(ti.command) : String(ti.file_path || ti.notebook_path || targetOf(tool, ti)), 4000), short: targetOf(tool, ti), cwd: String(me.cwd || (s && s.cwd) || ''),
     diff: permDiff(tool, ti), ts: now, expiresAt: now + holdSeconds() * 1000, state: 'pending', since: now, res, timer: null };
   p.timer = setTimeout(() => settle(p, 'terminal', 'timeout', 'none'), holdSeconds() * 1000);
@@ -2107,8 +2140,10 @@ function readBody(req, res, capBytes, done) {
 // One event in: slim, log, apply, then the side effects. Codex events are first mapped to Claude-shaped ones.
 const E0 = (ev) => ev.hook_event_name;
 function ingest(raw) {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return;
   if (raw.src === 'codex' && !cfg.codex) return;
   (raw.src === 'codex' ? mapCodex(raw) : [raw]).forEach((r) => {
+    if (!cleanEvent(r)) return; // no usable session id or event name: not logged, not applied
     const ev = slim(r);
     appendLog(ev.ts, ev);
     apply(ev);
@@ -2186,9 +2221,10 @@ function handle(req, res) {
   if (req.method === 'POST' && url === '/statusline') {
     if (req.headers.origin) { res.writeHead(403); return res.end(); }
     return readBody(req, res, 1e6, (j) => {
+      if (!j || typeof j !== 'object') return;
       const now = Date.now();
       if (takeLimits(j.rate_limits, now)) limitNotices();
-      if (j.session_id) {
+      if (okKey(j.session_id)) {
         const x = sessionExtra.get(j.session_id) || {};
         const cw = j.context_window || {}, m = j.model || {}, c = j.cost || {};
         if (typeof cw.used_percentage === 'number') x.ctx = cw.used_percentage;
@@ -2305,4 +2341,4 @@ function start() {
   });
 }
 if (require.main === module) start();
-else module.exports = { takeLimits, limitView, samples, readGit, safeTranscript, shortModel, projectOf, summarizeDay, mapCodex, CODEX_MAP, readCodexUsage, throwaway, price };
+else module.exports = { takeLimits, limitView, samples, readGit, safeTranscript, shortModel, projectOf, summarizeDay, mapCodex, CODEX_MAP, readCodexUsage, throwaway, price, cleanEvent, slim };

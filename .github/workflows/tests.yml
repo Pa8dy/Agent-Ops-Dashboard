@@ -38,3 +38,5 @@ jobs:
         run: node test/v3-server.js
       - name: Code map tests
         run: node test/codemap.js
+      - name: Security tests
+        run: node test/security.js
