@@ -480,7 +480,7 @@
         case 'mute': if (settings.muted[sid]) delete settings.muted[sid]; else settings.muted[sid] = 1; save(); schedule(); break;
         case 'drawer': openDrawer(sid, t.getAttribute('data-agent')); break;
         case 'close-drawer': closeDrawer(); break;
-        case 'files': setPop(pop && pop.type === 'files' && pop.sid === sid && pop.agent === t.getAttribute('data-agent') ? null : { type: 'files', replay: !!t.closest('.rp-card'), sid: sid, agent: t.getAttribute('data-agent'), anchor: t, sel: '[data-act="files"][data-sid="' + sid + '"]' }); break;
+        case 'files': setPop(pop && pop.type === 'files' && pop.sid === sid && pop.agent === t.getAttribute('data-agent') ? null : { type: 'files', replay: !!t.closest('.rp-card'), sid: sid, agent: t.getAttribute('data-agent'), anchor: t, sel: '[data-act="files"][data-sid="' + (window.CSS && CSS.escape ? CSS.escape(sid) : String(sid).replace(/["\\]/g, '\\$&')) + '"]' }); break;
         case 'feed': setPop(pop && pop.type === 'feed' ? null : { type: 'feed', anchor: t, sel: '[data-act="feed"]' }); break;
         case 'notify': setPop(pop && pop.type === 'notify' ? null : { type: 'notify', anchor: t, sel: '[data-act="notify"]' }); break;
         case 'themes': setPop(pop && pop.type === 'themes' ? null : { type: 'themes', anchor: t, sel: '[data-act="themes"]' }); loadThemes(); break;

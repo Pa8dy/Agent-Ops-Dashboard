@@ -160,3 +160,11 @@ Originals: `backup-2026-12-11-pre-codemap/`.
 - `themes/neon/templates/codemap.html` (new) and a code map section in `themes/neon/theme.css`, so every theme gets the screen. `web/contract.json` and `THEME-CONTRACT.md` describe the new part.
 - Fluent, Fluent Dark and Constellation: a code map icon in the left menu; Fluent themes also get a "Code map" page title.
 - `simulate.js`: new `codemap` scenario. `test/codemap.js`: new tests (9).
+
+## Security review fixes (12 December 2026)
+
+- Hooks: one Codex permission request with an object or number as `session_id` stopped the whole server (an error inside the async `/permission` handler). `/permission` now answers `{}` on any bad input instead.
+- Hooks: an `agent_id` or `tool_use_id` named like an `Object.prototype` key (`__proto__`, `constructor`, ...) was used as an object key and could write onto `Object.prototype`. Hook fields that must be strings are now dropped when they are not, and such ids are refused. This runs for live events and for log replay (`cleanEvent` in `server.js`), and bad fields no longer reach the day logs.
+- Theme rules (`web/template.js`, used by `theme-check.js` and the page): the regex checks missed an `on...` attribute after a quoted `>`, entity-encoded `javascript:`, remote URLs with an IP address, backslash or no slashes, and `<meta http-equiv="refresh">`, which navigates (and can carry dashboard data in its URL) even when the page's CSP blocks scripts. A tag scanner now reads tags the way the browser does and checks decoded values. Themes may no longer use `<meta>`, `<link>`, `<form>`, frames or `<noscript>`, and `{{...}}` must sit inside a quoted attribute value. `sanitize()` removes or neutralises the same things in the page. Every built-in theme still passes, and none of their templates change.
+- `web/ui.js`: the files popover finds its anchor with an escaped selector, so an odd session id cannot break rendering.
+- New tests: `test/security.js` (55).
