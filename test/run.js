@@ -552,7 +552,17 @@ const themeZip = (id, version, extra) => writeZip(themeFiles(id, version, extra)
   });
   await t('folders starting with _ are never themes', async () => assert.ok(!(await themes()).some((x) => x.id.startsWith('_'))));
   await t('an oversized upload is refused with 413 and JSON', async () => {
-    const r = await install(Buffer.alloc(26 * 1024 * 1024, 1));
+    // Declare a 26 MB body but send only a little of it: the server must refuse on Content-Length
+    // alone. Pushing the whole body races the server's early close and fails with EPIPE on Linux.
+    const r = await new Promise((resolve, reject) => {
+      const rq = http.request({ host: '127.0.0.1', port: PORT, path: '/api/themes/install', method: 'POST', headers: Object.assign({ 'Content-Type': 'application/zip', 'Content-Length': 26 * 1024 * 1024 }, ORIGIN) }, (res) => {
+        const chunks = [];
+        res.on('data', (c) => chunks.push(c));
+        res.on('end', () => { rq.destroy(); const text = Buffer.concat(chunks).toString('utf8'); resolve({ status: res.statusCode, json: () => JSON.parse(text) }); });
+      });
+      rq.on('error', (e) => { if (e.code !== 'ECONNRESET' && e.code !== 'EPIPE') reject(e); });
+      rq.write(Buffer.alloc(64 * 1024, 1));
+    });
     assert.strictEqual(r.status, 413); assert.strictEqual(r.json().ok, false);
   });
 
