@@ -64,6 +64,7 @@ To turn it off, set `"pullRequests": false` in `config.json`.
 ## Files
 
 - `server.js`: the server. Listens on localhost only.
+- `codemap.js`: builds the Code map (file list, line counts and what loads what), loaded by the server the first time the screen opens.
 - `index.html` and `web/`: the dashboard page and its scripts.
 - `themes/`: one folder per theme. See `THEMES.md`, `THEME-CONTRACT.md` and `THEME-PROMPT.md` to make your own.
 - `theme-lab.html`: preview a theme with sample data, at `/theme-lab`.
@@ -75,8 +76,10 @@ To turn it off, set `"pullRequests": false` in `config.json`.
 - `config.json`: settings (see below).
 - `simulate.js`: sends demo events.
 - `start.cmd`: starts the server and opens the page on Windows.
-- `test/`: the tests.
-- `docs/`: the changelog and build notes.
+- `test/`: the tests (see "Tests" below).
+- `docs/`: the step-by-step guide (`HOW-TO.md`), the changelog, the build contracts and build notes.
+- `art/`: design pictures used while building the dashboard.
+- `.github/workflows/tests.yml`: runs the tests on GitHub for every pull request.
 - `log/`: created when the server runs. One small file per day, pruned automatically. Holds tool names and targets, never prompt text or tool output.
 - `limits-cache.json`: created when the server runs. The last limit reading, so it shows after a restart.
 
@@ -217,6 +220,20 @@ How it is built, and what it costs: nothing in tokens. The server lists files wi
 **GitHub repositories (optional):** press **+ GITHUB REPO** and give `owner/name`. It is read through your signed-in `gh` (nothing is cloned): the file tree, sizes, and the files changed by the last 7 days of commits. Tile size is estimated from bytes, and there are no live agent layers, because agents work on a local copy. Added repositories are kept in `log/codemap-repos.json`.
 
 Settings in `config.json`: `codeMap` (default true; false removes the screen and its addresses), `codeMapMaxFiles` (20000; larger repositories are capped), `codeMapRescanSeconds` (30). Simulator: `node simulate.js codemap --port 4790` builds a small demo repository with two agents editing the same file. Tests: `node test/codemap.js`.
+
+## Tests
+
+All tests are plain Node scripts with no dependencies. Each starts its own server on a spare port with temp folders, so it never touches your real log or port 4777.
+
+| Command | What it covers | Time |
+| --- | --- | --- |
+| `node test/run.js` | server: hooks, sessions, alerts, themes install and export, notices | about 30 s |
+| `node test/page.js` | page view model, timeline and themes against the contract | a few seconds |
+| `node test/v3-server-core.js` | v3 server: approval, digest, history, projects, Codex | about 15 s |
+| `node test/v3-server.js` | v3 safety and privacy (see "Tests" under v3 above) | about a minute |
+| `node test/codemap.js` | Code map scan, layers and access rules | a few seconds |
+
+GitHub runs all five on every pull request and every push to `main` (`.github/workflows/tests.yml`, Node 18 and 22 on Linux and Windows). Not covered by any test: how the Claude Code terminal prompt behaves while the permission hook is waiting. That still needs one run by hand on a real session, as described in `docs/build-notes.md` (v3 Phase 0, Spike 1).
 
 ## Licence
 
