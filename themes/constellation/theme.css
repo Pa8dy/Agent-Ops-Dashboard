@@ -44,7 +44,7 @@ h3{font-weight:600}
 .cs-ni[aria-current=page]{background:#0F1D24;color:#EAF6F8;font-weight:600}
 .cs-ni[aria-current=page] .ic{stroke:var(--work)}
 .cs-ni .ic{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.4;display:none}
-.cs-ni>.ic:only-of-type,button.cs-ni .ic,.cs-ni[data-screen=live] .ic-live,.cs-ni[data-screen=constellation] .ic-constellation,.cs-ni[data-screen=history] .ic-history,.cs-ni[data-screen=projects] .ic-projects{display:block}
+.cs-ni>.ic:only-of-type,button.cs-ni .ic,.cs-ni[data-screen=live] .ic-live,.cs-ni[data-screen=constellation] .ic-constellation,.cs-ni[data-screen=codemap] .ic-codemap,.cs-ni[data-screen=history] .ic-history,.cs-ni[data-screen=projects] .ic-projects{display:block}
 .cs-ni.perm-q{margin-top:auto;color:var(--ask);animation:none}
 .cs-ni.perm-q~.cs-ni{margin-top:0}
 .cs-badge{margin-left:auto;font-family:var(--font-mono);font-size:11px;font-weight:500;background:#2A1C08;color:var(--ask);border-radius:8px;padding:2px 7px;animation:csPing 1.8s ease-out infinite}

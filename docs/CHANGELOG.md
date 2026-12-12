@@ -148,3 +148,15 @@ Spec: `docs/Agent-Ops-Feature-Spec-v3.md`. Contract: `docs/build-contract-v3.md`
 - Foundations: `src` field (not `source`, which Claude Code already uses), project key, `log/index.json`, daily summaries, action token, header screens.
 - Every state-changing endpoint (decide, pin, dismiss, theme install) now needs the action token. `test/run.js` sends it.
 - New tests: `test/v3-server-core.js`, `test/v3-server.js`. Phase 0 (real terminal behaviour of the approval hook) still has to be run by hand: see `docs/build-notes.md`.
+
+## Code map (11 December 2026)
+
+Originals: `backup-2026-12-11-pre-codemap/`.
+
+- New screen, CODE MAP: a treemap of a repository's files with live heat, agent trails, collisions, uncommitted changes, 7-day hotspots and test cover, plus a side panel (agents, blast radius, uncommitted lines, last commit, covering tests, 7-day edits) and a hotspots list.
+- `codemap.js` (new, server side): local scan with `git ls-files`, line counts, import graph, test cover, git changes, 7-day edits from the day logs, live activity from the in-memory sessions, and read-only GitHub repositories through `gh`.
+- `server.js`: routes `/api/codemap`, `/api/codemap/repos`, `/api/codemap/live`, `/api/codemap/file`, and token-protected `POST /api/codemap/github` and `/api/codemap/github/remove`. New config keys `codeMap`, `codeMapMaxFiles`, `codeMapRescanSeconds`.
+- `web/codemap.js` (new): screen controller and view model. Wired into `web/v3.js` (screen, routing, clicks), `web/vm3.js` (header tab), `web/ui.js` (part list), `index.html`.
+- `themes/neon/templates/codemap.html` (new) and a code map section in `themes/neon/theme.css`, so every theme gets the screen. `web/contract.json` and `THEME-CONTRACT.md` describe the new part.
+- Fluent, Fluent Dark and Constellation: a code map icon in the left menu; Fluent themes also get a "Code map" page title.
+- `simulate.js`: new `codemap` scenario. `test/codemap.js`: new tests (9).

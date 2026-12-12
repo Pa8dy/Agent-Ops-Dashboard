@@ -3,7 +3,7 @@
 (function (root) {
   'use strict';
   var VM = root.VM, Tpl = root.Tpl, F = VM.fmt, esc = Tpl.esc;
-  var SCREENS = ['live', 'constellation', 'history', 'projects', 'ambient'];
+  var SCREENS = ['live', 'constellation', 'codemap', 'history', 'projects', 'ambient'];
   var AWAY_KEY = 'agentops.away.v1';
 
   function create(host) {
@@ -16,6 +16,8 @@
       amb: { on: false, marks: {}, pulse: {}, prev: {}, lastActive: Date.now(), night: false, dim: false, timer: 0, fs: false, wrap: null, beeped: '', prevOverflow: '' }
     };
     var qT = 0, flashT = 0;
+    var cm = root.CodeMapScreen ? root.CodeMapScreen.create(host) : null;
+    if (cm) { st.cm = cm.st; st.cmApi = { loadDetail: cm.loadDetail }; }
     function cfg() { var S = host.S(); return (S && S.cfg) || {}; }
     function reduced() { return !!(root.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || document.documentElement.getAttribute('data-motion') === 'reduced'; }
     function enc(s) { return encodeURIComponent(s); }
@@ -26,7 +28,7 @@
     function route() {
       var parts = String(location.hash || '').replace(/^#/, '').split('/'), scr = parts[0] || (host.startScreen && host.startScreen()) || 'live', sub = '';
       try { sub = parts.length > 1 ? decodeURIComponent(parts.slice(1).join('/')) : ''; } catch (e) { sub = ''; }
-      if (SCREENS.indexOf(scr) < 0 || (scr === 'ambient' && cfg().ambient === false) || (scr === 'constellation' && cfg().constellation === false)) { scr = 'live'; sub = ''; }
+      if (SCREENS.indexOf(scr) < 0 || (scr === 'ambient' && cfg().ambient === false) || (scr === 'constellation' && cfg().constellation === false) || (scr === 'codemap' && (cfg().codeMap === false || !cm))) { scr = 'live'; sub = ''; }
       var prev = st.screen, prevSub = st.sub;
       if (prev === 'ambient' && scr !== 'ambient') leaveAmbient();
       st.screen = scr; st.sub = sub;
@@ -35,6 +37,7 @@
       if (scr === 'history' && !sub) loadHistory();
       if (scr === 'projects') { if (sub) loadProjectPage(sub); else loadProjects(); }
       if (scr === 'ambient') enterAmbient();
+      if (cm) { if (scr === 'codemap') cm.open(sub); else cm.close(); }
       if (prev !== scr || prevSub !== sub) root.scrollTo(0, 0);
       host.schedule();
     }
@@ -269,6 +272,7 @@
       var scr = st.screen;
       if (scr === 'history') return st.sub ? [{ k: 'replay', h: host.R('replay', VM.replay(c), c) }] : [{ k: 'history', h: host.R('history', VM.history(c), c) }];
       if (scr === 'constellation') return [{ k: 'constellation', h: host.R('constellation', VM.constellation(c), c) }];
+      if (scr === 'codemap') return [{ k: 'codemap', h: host.R('codemap', VM.codemap(c), c) }];
       if (scr === 'projects') return [{ k: st.sub ? 'projectPage' : 'projects', h: st.sub ? host.R('projectPage', VM.projectPage(c), c) : host.R('projects', VM.projects(c), c) }];
       return [];
     }
@@ -278,6 +282,7 @@
     function key(e) {
       if (e.ctrlKey || e.metaKey || e.altKey) return false;
       if (e.key === 'Escape' && st.screen === 'ambient') { go('live'); return true; }
+      if (cm && st.screen === 'codemap' && cm.key(e)) return true;
       if (typing(e.target) || !e.key || e.key.length !== 1) return false;
       var k = e.key.toLowerCase();
       if (k === 'a' || k === 'd' || k === 't') { var p = firstPending(); if (!p) return false; e.preventDefault(); decide(p.id, k === 'a' ? 'allow' : k === 'd' ? 'deny' : 'terminal'); return true; }
@@ -307,17 +312,19 @@
         case 'rp-seek': return true;
         case 'cons-sel': st.cons.sel = t.getAttribute('data-sid') + '|' + (t.getAttribute('data-agent') || 'main'); host.schedule(); return true;
         case 'proj-range': st.proj.range = v; if (st.sub) loadProjectPage(st.sub); else loadProjects(); host.schedule(); return true;
-        default: return false;
+        default: return cm ? cm.click(act, t) : false;
       }
     }
     function onInput(e) {
       var t = e.target, act = t.getAttribute && t.getAttribute('data-act');
+      if (cm && act && act.indexOf('cm-') === 0) { cm.input(t); return; }
       if (act === 'perm-note') st.permNotes[t.getAttribute('data-id')] = t.value;
       else if (act === 'rp-seek') seek(+t.value);
       else if (act === 'hist-q') { st.hist.q = t.value; clearTimeout(qT); qT = setTimeout(loadHistory, 300); }
     }
     function onChange(e) {
       var t = e.target, act = t.getAttribute && t.getAttribute('data-act');
+      if (cm && act && act.indexOf('cm-') === 0) { cm.change(t); return; }
       if (act === 'hist-filter') { st.hist[t.getAttribute('data-k')] = t.value; loadHistory(); host.schedule(); }
       else if (act === 'proj-src') { st.proj.src = t.value; host.schedule(); }
     }

@@ -196,6 +196,7 @@ No new slots: the header switch comes with the `controls` widget (`screens` part
 | `ambient` | `ambient` | `ambientTile` | `ring` | `data-act="ambient-exit"`, `perm-allow`, `perm-deny` |
 | `ambientTile` | `ambientTile` | - | - | `data-sid` |
 | `constellation` | `constellation` | - | - | `data-act="cons-sel"` with `data-sid` and `data-agent` |
+| `codemap` | `codemap` | - | - | `data-act="cm-sel"`, `cm-dir`, `cm-layer` (with `data-v`), and `cm-repo` on the repository `<select>` |
 
 New widgets: `scrubber`, `replaycard` (`replay`), `spark` (`projectRow`), `bars` (`projectPage`), `ring` (`ambient`). Text boxes that must keep focus when redrawn carry `data-keep="<unique name>"`. New fields on `agent`: `perms` (list of `permission`), `hasPerms`. New fields on `session`: `src`, `srcLabel`, `hasSrc`, `project`, `hasProject`, `replayHref`, `hasReplay`.
 
@@ -212,6 +213,7 @@ Fields (the full lists are in `web/contract.json`):
 - `projects` / `projectRow` / `projectPage`: see `web/contract.json`
 - `ambient`: `clock`, `date`, `spend`, `level` (1 to 3), `levelLabel`, `tiles` / `strip` (`ambientTile`), `rings` (`ambientRing`), `takeover` (list of `permission`, at most one), `hasTakeover`, `queueLabel`, `soundLabel`, `night`. The page sets `data-level`, `data-night` and `data-dim` on the `.ambient` wrapper; reduced motion removes pulses and drift.
 - `constellation`: `kpis` (`consKpi`), `clusters` (`consCluster`, one per live session), `nodes` (`consNode`, the subagents of the current turn), `lines` (`consLine`: an SVG path `d` in a 1000 x 440 box, and a `state`), `dots` (`consDot`, particles), `callout` and `sel` (lists of at most one: the selected agent and the inspector), `strip` (`consBar`, tool calls per minute for the last hour), `ticks`, `rows` (`consRow`, calls in flight), `summary`, `hasSessions`, `hasSel`, `hasStrip`, `hasRows`, `rowCount`. Positions are percentages of the map, so the map element must be `position:relative` with the SVG filling it. Clicking anything with `data-act="cons-sel"` selects that agent.
+- `codemap`: `repos` (`cmRepo`), `crumbs` (`cmCrumb`), `layers` (`cmLayer`), `kpis` (`cmKpi`), `tiles` (`cmTile`: `x`, `y`, `w`, `h` are percentages of the map, plus `heat` (`edit`, `read` or empty), `collision`, `mod`, `hot` (0 to 4), `cover` (`yes`, `no`, `test` or empty)), `dots` (`cmDot`, one per agent: `pos` is a ready `left:..`/`right:..` declaration and `y` a percentage), `trails` (`cmTrail`: an SVG path in a 100 x 100 box), `sel` (a list of at most one: the inspector, with `agents`, `stats`, `blast`, `tests` and `spark`), `hot` (`cmHot`), `legend`, and the flags and labels listed in `web/contract.json`. The map element must be `position:relative` with the SVG filling it. Tiles with `data-act="cm-dir"` open a folder, `cm-sel` selects a file, `cm-layer` toggles a layer. The GitHub box uses `cm-gh`, `cm-gh-text` (with `data-keep`) and `cm-gh-add`.
 
 ## Click hooks
 
@@ -219,4 +221,4 @@ Elements with these attributes are wired by the page: `data-act="drawer"` (open 
 
 ## theme.json keys
 
-Top level: `name`, `author`, `version`, `contract`, `mode`, `extends`, `description`, `startScreen`, `colors`, `effects`, `fonts`, `motion`, `sounds`, `glyphs`, `templates`. `colors`: as above. `effects`: `glow`, `grid`, `corners`, `radius`. `motion`: `level`, `speed`. Font roles: `display`, `mono`. Sound keys: `notify`, `alert`. `startScreen` (`live`, `constellation`, `history` or `projects`) is the screen the page opens on when this theme is chosen and the address names no screen.
+Top level: `name`, `author`, `version`, `contract`, `mode`, `extends`, `description`, `startScreen`, `colors`, `effects`, `fonts`, `motion`, `sounds`, `glyphs`, `templates`. `colors`: as above. `effects`: `glow`, `grid`, `corners`, `radius`. `motion`: `level`, `speed`. Font roles: `display`, `mono`. Sound keys: `notify`, `alert`. `startScreen` (`live`, `constellation`, `codemap`, `history` or `projects`) is the screen the page opens on when this theme is chosen and the address names no screen.

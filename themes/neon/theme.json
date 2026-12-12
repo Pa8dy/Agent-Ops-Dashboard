@@ -18,5 +18,5 @@
   "motion": { "level": "full", "speed": 1 },
   "sounds": {},
   "glyphs": {},
-  "templates": ["layout", "header", "kpi", "alert", "session", "mainAgent", "agentCard", "lineageTurn", "limitCard", "repoPanel", "feedItem", "statsPanel", "filesPanel", "agentTypes", "drawer", "sideCard", "screens", "permission", "awayCard", "history", "historyRow", "replay", "projects", "projectRow", "projectPage", "ambient", "ambientTile", "constellation"]
+  "templates": ["layout", "header", "kpi", "alert", "session", "mainAgent", "agentCard", "lineageTurn", "limitCard", "repoPanel", "feedItem", "statsPanel", "filesPanel", "agentTypes", "drawer", "sideCard", "screens", "permission", "awayCard", "history", "historyRow", "replay", "projects", "projectRow", "projectPage", "ambient", "ambientTile", "constellation", "codemap"]
 }

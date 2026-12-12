@@ -1,7 +1,7 @@
 'use strict';
 // Sends a scripted set of fake events to the dashboard so you can see it working
 // without running Claude Code. Usage: node simulate.js [scenario] [--fast]   (server.js must be running)
-// Scenarios: parallel, loop, background, longwait, permission, churn, approve, away, codex, projects. No scenario runs the full demo.
+// Scenarios: parallel, loop, background, longwait, permission, churn, approve, away, codex, projects, codemap. No scenario runs the full demo.
 // Port: --port N, else AGENT_OPS_PORT, else config.json. Port 4777 (your real dashboard) is refused unless you pass --real.
 // projects writes dated log files into --log-dir (it does not post). Use --log-dir with a temp folder, never your real log/.
 // --fast back-dates events so long waits show at once; start the server with AGENT_OPS_ALLOW_TS=1 for that.
@@ -372,6 +372,39 @@ Object.assign(scenarios, {
     Object.keys(x.days).sort().forEach((d) => Object.keys(x.days[d]).forEach((p) => { const r = x.days[d][p]; console.log('  ' + d + ' ' + r.name + ': ' + r.sessions + ' session(s), active ' + r.activeMs / 60000 + ' min, agent ' + r.agentMs / 60000 + ' min, cost $' + r.cost); }));
   }
 });
+
+// Code map: a small throwaway repo with imports and a test, then three subagents working in it. Two edit the same
+// file (collision), one runs the tests. Open the CODE MAP screen on the test server to see it.
+scenarios.codemap = async function () {
+  const dir = path.join(DEMO, 'demo-shop'), put = (rel, text) => { const f = path.join(dir, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, text); };
+  try {
+    fs.rmSync(dir, { recursive: true, force: true });
+    put('src/cart.js', "const price = require('./price');\nmodule.exports = { total: (xs) => xs.reduce((a, x) => a + price.of(x), 0) };\n");
+    put('src/price.js', 'module.exports = { of: (x) => x.p };\n');
+    put('src/api/orders.js', "const { total } = require('../cart');\nmodule.exports = (xs) => total(xs);\n");
+    put('src/ui/app.js', "import '../api/orders';\nimport './app.css';\n" + '// ui\n'.repeat(60));
+    put('src/ui/app.css', 'body{}\n'.repeat(40));
+    put('index.html', '<script src="/src/ui/app.js"></script>\n');
+    put('test/cart.test.js', "const cart = require('../src/cart');\n");
+    put('README.md', '# Demo shop\n' + 'text\n'.repeat(30));
+    const g = (args) => execFileSync('git', args, { cwd: dir, stdio: 'ignore' });
+    g(['init']); g(['config', 'user.email', 'demo@example.com']); g(['config', 'user.name', 'Demo']); g(['add', '-A']); g(['commit', '-m', 'Initial commit']);
+    put('src/cart.js', fs.readFileSync(path.join(dir, 'src/cart.js'), 'utf8') + '// validate totals\n');
+  } catch (e) { console.log('Could not build the demo repo (is git installed?): ' + e.message); return; }
+  const S = { session_id: 'sim-codemap-' + Date.now().toString(36), cwd: dir };
+  const A = { agent_id: 'cm1', agent_type: 'ui-builder' }, B = { agent_id: 'cm2', agent_type: 'pricing-fixer' }, C = { agent_id: 'cm3', agent_type: 'test-runner' };
+  const f = (rel) => ({ file_path: path.join(dir, rel) });
+  const step = async (ag, name, input, id) => { await post('/hook', T(S, 'PreToolUse', name, input, id, ag)); await wait(500); await post('/hook', T(S, 'PostToolUse', name, input, id, ag)); };
+  await post('/hook', E(S, 'UserPromptSubmit'));
+  for (const ag of [A, B, C]) { await post('/hook', T(S, 'PreToolUse', 'Agent', { subagent_type: ag.agent_type, description: 'Demo task' }, 'cmg' + ag.agent_id)); await post('/hook', E(S, 'SubagentStart', ag)); }
+  await step(null, 'Read', f('README.md'), 'cm-m1');
+  await step(A, 'Read', f('src/ui/app.js'), 'cm-a1'); await step(B, 'Read', f('src/price.js'), 'cm-b1');
+  await step(A, 'Read', f('src/api/orders.js'), 'cm-a2'); await step(B, 'Edit', f('src/cart.js'), 'cm-b2');
+  await step(A, 'Edit', f('src/cart.js'), 'cm-a3');
+  console.log('ui-builder and pricing-fixer both edited src/cart.js: the code map shows a collision.');
+  await step(C, 'Read', f('test/cart.test.js'), 'cm-c1'); await step(C, 'Bash', { command: 'npm test' }, 'cm-c2');
+  console.log('Agents stay on the map for a while; the session is left open. Repo: ' + dir);
+};
 
 module.exports = { projectsData };
 if (require.main === module) {

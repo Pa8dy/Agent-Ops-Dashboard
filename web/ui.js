@@ -3,7 +3,7 @@
 (function (root) {
   'use strict';
   var Tpl = root.Tpl, VM = root.VM, esc = Tpl.esc, F = VM.fmt;
-  var PARTS = ['layout', 'header', 'kpi', 'alert', 'session', 'mainAgent', 'agentCard', 'lineageTurn', 'limitCard', 'repoPanel', 'feedItem', 'statsPanel', 'filesPanel', 'agentTypes', 'drawer', 'sideCard', 'screens', 'permission', 'awayCard', 'history', 'historyRow', 'replay', 'projects', 'projectRow', 'projectPage', 'ambient', 'ambientTile', 'constellation'];
+  var PARTS = ['layout', 'header', 'kpi', 'alert', 'session', 'mainAgent', 'agentCard', 'lineageTurn', 'limitCard', 'repoPanel', 'feedItem', 'statsPanel', 'filesPanel', 'agentTypes', 'drawer', 'sideCard', 'screens', 'permission', 'awayCard', 'history', 'historyRow', 'replay', 'projects', 'projectRow', 'projectPage', 'ambient', 'ambientTile', 'constellation', 'codemap'];
   var COLOR_KEYS = { bg: 1, panel: 1, card: 1, line: 1, line2: 1, text: 1, hi: 1, dim: 1, mid: 1, work: 1, wait: 1, ask: 1, done: 1, idle: 1, ended: 1, fail: 1, track: 1, modelOpus: 'model-opus', modelSonnet: 'model-sonnet', modelHaiku: 'model-haiku', modelOther: 'model-other' };
   var COLOR_OK = /^(#[0-9a-f]{3,8}|rgba?\([\d\s.,%\/]+\)|hsla?\([\d\s.,%deg\/]+\)|transparent)$/i;
   var NOTICE_KINDS = [['ask', 'Needs you'], ['done', 'Turn finished (over 60 s)'], ['fail', 'Turn failed'], ['alert', 'Loop or stuck alert'], ['limit', 'Limit warning (80% and 95%)'], ['subdone', 'Subagent finished']];
@@ -64,7 +64,7 @@
         applyTheme(b, t);
         layoutKey = ''; quiet = true; schedule();
         // a theme can open on its own screen (theme.json startScreen) when the address names none
-        if (!location.hash && /^(live|constellation|history|projects)$/.test(String(tj.startScreen || ''))) v3.go(tj.startScreen);
+        if (!location.hash && /^(live|constellation|codemap|history|projects)$/.test(String(tj.startScreen || ''))) v3.go(tj.startScreen);
       });
     }
     function applyTheme(b, t) {

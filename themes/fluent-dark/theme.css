@@ -102,7 +102,7 @@ body{padding:0 24px 32px 92px}
 .fl-ri[aria-current=page]{color:var(--fl-brand);font-weight:600}
 .fl-ri[aria-current=page]::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:0 2px 2px 0;background:var(--fl-brand)}
 .fl-ri svg{display:none;width:22px;height:22px}
-.fl-ri[data-screen=live] .ic-live,.fl-ri[data-screen=constellation] .ic-constellation,.fl-ri[data-screen=history] .ic-history,.fl-ri[data-screen=projects] .ic-projects,button.fl-ri svg{display:block}
+.fl-ri[data-screen=live] .ic-live,.fl-ri[data-screen=constellation] .ic-constellation,.fl-ri[data-screen=codemap] .ic-codemap,.fl-ri[data-screen=history] .ic-history,.fl-ri[data-screen=projects] .ic-projects,button.fl-ri svg{display:block}
 .fl-perm{margin-top:auto;color:var(--ask)}.fl-perm span{display:none}
 .fl-badge{position:absolute;top:4px;right:14px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--fail);color:#fff;font-size:10px;line-height:16px;font-weight:600}
 /* command bar */
@@ -132,9 +132,9 @@ body{padding:0 24px 32px 92px}
 .btn,.segb,.side-bar .chipb,.fl-cmd .chipb{text-transform:lowercase;font-weight:600}
 .btn::first-letter,.segb::first-letter,.side-bar .chipb::first-letter{text-transform:uppercase}
 .fl-cmd .chipb{font-weight:400;text-transform:capitalize}
-.fl-ph-history,.fl-ph-projects{display:none}
-body:has(.fl-ri[data-screen=history][aria-current=page]) .fl-ph-history,body:has(.fl-ri[data-screen=projects][aria-current=page]) .fl-ph-projects{display:block}
-body:has(.fl-ri[data-screen=history][aria-current=page]) .fl-ph-live,body:has(.fl-ri[data-screen=projects][aria-current=page]) .fl-ph-live{display:none}
+.fl-ph-history,.fl-ph-projects,.fl-ph-codemap{display:none}
+body:has(.fl-ri[data-screen=history][aria-current=page]) .fl-ph-history,body:has(.fl-ri[data-screen=projects][aria-current=page]) .fl-ph-projects,body:has(.fl-ri[data-screen=codemap][aria-current=page]) .fl-ph-codemap{display:block}
+body:has(.fl-ri[data-screen=history][aria-current=page]) .fl-ph-live,body:has(.fl-ri[data-screen=projects][aria-current=page]) .fl-ph-live,body:has(.fl-ri[data-screen=codemap][aria-current=page]) .fl-ph-live{display:none}
 .fl-cmd .chipb{text-transform:lowercase}
 
 /* ===== dark palette (everything above is shared with Fluent) ===== */

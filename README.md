@@ -197,6 +197,27 @@ All scenarios take `--port N` (or `AGENT_OPS_PORT`) and refuse port 4777 unless 
 - `node test/v3-server.js`: approval safety (no answer gives no decision, a missing or wrong token is refused, a stopped server does nothing), digest and project totals unchanged after a restart, replay equals the live view at a recorded time and does not change live state, pinned sessions survive pruning, project totals add up, parallel sessions give 10 minutes active and 20 agent, privacy (planted prompt, result, diff and deny note must not appear in `log/`, `log/summary/` or `log/pinned/`), and size limits. It uses a spare port and temp folders and takes about a minute because one test waits out the 20 second hold time.
 - `node test/run.js` and `node test/page.js` are unchanged.
 
+## Code map
+
+The **CODE MAP** screen shows a repository as a map of its files, with what your agents are doing laid over it. Tile size is lines of code. Folders are tiles you click to open; small folders open in place, so a small repository shows its files straight away. Pick the repository from the REPO list: every folder a session has worked in is there, busiest first.
+
+Layers (switch each on or off; the choice is remembered):
+
+- **Live heat:** files being edited in the last 5 minutes glow in the working colour; files only read show in the waiting colour.
+- **Trails:** a dashed line for each agent through the files it touched in the last 10 minutes, and a marker on the file it is on now.
+- **Collisions:** a file two agents edited within `collisionMinutes` is lit amber.
+- **Uncommitted:** a badge with lines added and removed (or NEW) from `git status` and `git diff`.
+- **7-day hotspots:** a strip along the top of each tile, thicker for files agents edited most this week (from the day logs).
+- **Test cover:** a strip along the bottom: green if a test file imports the file or names it, red if none does.
+
+Click a file for its side panel: agents on it now, blast radius (every file that loads it, directly or through others), uncommitted lines, time since its last commit, the tests that cover it and its edits over the last 7 days. With nothing clicked, the panel picks a collision, else a file being edited, else this week's busiest file. Under it, **Hotspots** lists the files agents changed most this week and whether any test covers them.
+
+How it is built, and what it costs: nothing in tokens. The server lists files with `git ls-files` (so `.gitignore` is respected; without git it walks the folder and skips `node_modules`, `dist`, `build` and similar), counts lines, and reads `import`, `require`, HTML `script`/`link`, CSS `@import` and Python `import`/`from` lines to work out what loads what. Only files that changed since the last scan are read again. Git is read-only. The page asks for live layers every 3 seconds while the screen is open.
+
+**GitHub repositories (optional):** press **+ GITHUB REPO** and give `owner/name`. It is read through your signed-in `gh` (nothing is cloned): the file tree, sizes, and the files changed by the last 7 days of commits. Tile size is estimated from bytes, and there are no live agent layers, because agents work on a local copy. Added repositories are kept in `log/codemap-repos.json`.
+
+Settings in `config.json`: `codeMap` (default true; false removes the screen and its addresses), `codeMapMaxFiles` (20000; larger repositories are capped), `codeMapRescanSeconds` (30). Simulator: `node simulate.js codemap --port 4790` builds a small demo repository with two agents editing the same file. Tests: `node test/codemap.js`.
+
 ## Licence
 
 MIT. See `LICENSE`. Bundled fonts keep their own licences, which are in each theme's `assets` folder.

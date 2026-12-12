@@ -27,7 +27,7 @@ const cfg = Object.assign({
   filesPerAgent: true, notifications: true, notifyTurnSeconds: 60, agentTypes: true, resultPanel: true,
   themes: true, defaultTheme: 'neon', modelBadges: true, modelNames: {},
   permissionApproval: true, permissionHoldSeconds: 20, awayCard: true, awayMinutes: 10, history: true, pinnedSessions: true,
-  ambient: true, constellation: true, ambientDimMinutes: 15, ambientNight: ['22:00', '07:00'], codex: true, codexTranscripts: true, projects: true, summaryDays: 400, projectNames: {}, userName: ''
+  ambient: true, constellation: true, ambientDimMinutes: 15, ambientNight: ['22:00', '07:00'], codex: true, codexTranscripts: true, projects: true, summaryDays: 400, projectNames: {}, userName: '', codeMap: true, codeMapMaxFiles: 20000, codeMapRescanSeconds: 30
 }, readJson(path.join(ROOT, 'config.json'), {}));
 // Environment overrides exist so tests never touch the real log, limits cache or themes.
 cfg.prices = Object.assign({}, DEFAULT_PRICES, cfg.prices); // an older config.json still gets the OpenAI prices
@@ -1036,7 +1036,7 @@ const pageCfg = () => Object.assign({ timeline: !!cfg.timeline, timelineDefault:
   filesPerAgent: !!cfg.filesPerAgent, notifications: !!cfg.notifications, notifyTurnSeconds: cfg.notifyTurnSeconds, agentTypes: !!cfg.agentTypes, resultPanel: !!cfg.resultPanel,
   themes: !!cfg.themes, defaultTheme: cfg.defaultTheme, modelBadges: !!cfg.modelBadges, quietSeconds: cfg.quietSeconds },
   { permissionApproval: !!cfg.permissionApproval, permissionHoldSeconds: holdSeconds(), awayCard: !!cfg.awayCard, awayMinutes: cfg.awayMinutes, history: !!cfg.history, pinnedSessions: !!cfg.pinnedSessions && !!cfg.history,
-    ambient: !!cfg.ambient, ambientDimMinutes: cfg.ambientDimMinutes, ambientNight: cfg.ambientNight, codex: !!cfg.codex, codexTranscripts: !!cfg.codexTranscripts, projects: !!cfg.projects, constellation: cfg.constellation !== false, userName: userName() });
+    ambient: !!cfg.ambient, ambientDimMinutes: cfg.ambientDimMinutes, ambientNight: cfg.ambientNight, codex: !!cfg.codex, codexTranscripts: !!cfg.codexTranscripts, projects: !!cfg.projects, constellation: cfg.constellation !== false, codeMap: cfg.codeMap !== false, userName: userName() });
 // The first name used in greetings: config userName, else the account name, tidied ("david.byers" -> "David").
 const userName = () => { let n = String(cfg.userName || ''); if (!n) { try { n = os.userInfo().username || ''; } catch (e) { n = ''; } n = n.split(/[._\s-]/)[0]; } n = n.replace(/[^\p{L}\p{N}' -]/gu, '').slice(0, 40); return n ? n.charAt(0).toUpperCase() + n.slice(1) : ''; };
 const holdSeconds = () => Math.min(50, Math.max(5, Number(cfg.permissionHoldSeconds) || 20));
@@ -2124,6 +2124,10 @@ function ingest(raw) {
   });
   broadcast();
 }
+// Code map screen (codemap.js): a repository's files with live agent activity laid over them. Built on first use.
+let codeMapInst = null;
+const codeMap = () => codeMapInst || (codeMapInst = require('./codemap')({ cfg, run, git, nk, normPath, projectOf, sessions: () => sessions, indexRows: () => Array.from(index.values()),
+  dispName: (s) => dispNames.get(s.id) || s.name, statusOf, mainModel, subModel, LOG_DIR, EDIT_TOOLS, NO_GIT }));
 const dec = (x) => { try { return decodeURIComponent(x); } catch (e) { return ''; } };
 function handle(req, res) {
   const host = String(req.headers.host || '');
@@ -2205,6 +2209,23 @@ function handle(req, res) {
     res.write('data: ' + JSON.stringify(snapshot()) + '\n\n');
     clients.add(res);
     req.on('close', () => { clients.delete(res); if (!clients.size) handoffAll(); }); // no dashboard left: pending prompts go back to the terminal
+  }
+  if (url.startsWith('/api/codemap')) {
+    if (cfg.codeMap === false) return sendJson(res, 404, {});
+    const done = (p) => p.then((r) => sendJson(res, r.code, r.body), (e) => sendJson(res, 500, { error: String(e && e.message || e) }));
+    if (req.method === 'GET' && url === '/api/codemap/repos') return sendJson(res, 200, { repos: codeMap().repos() });
+    if (req.method === 'GET' && url === '/api/codemap') return done(codeMap().structure(q.get('repo') || '', q.get('rescan') === '1'));
+    if (req.method === 'GET' && url === '/api/codemap/live') return done(codeMap().live(q.get('repo') || ''));
+    if (req.method === 'GET' && url === '/api/codemap/file') return done(codeMap().file(q.get('repo') || '', q.get('path') || ''));
+    if (req.method === 'POST' && (url === '/api/codemap/github' || url === '/api/codemap/github/remove')) {
+      if (!okWrite(req)) { res.writeHead(403); return res.end(); }
+      return readRaw(req, 4096).then((buf) => {
+        let b = {}; try { b = JSON.parse(buf.toString('utf8')) || {}; } catch (e) { return sendJson(res, 400, { error: 'Bad request.' }); }
+        if (url === '/api/codemap/github/remove') { const r = codeMap().ghRemove(String(b.id || '')); return sendJson(res, r.code, r.body); }
+        done(codeMap().ghAdd(String(b.repo || '')));
+      });
+    }
+    return sendJson(res, 404, {});
   }
   if (req.method === 'GET' && url === '/api/state') return sendJson(res, 200, snapshot());
   m = req.method === 'GET' && /^\/api\/session\/([^/]+)\/detail$/.exec(url);

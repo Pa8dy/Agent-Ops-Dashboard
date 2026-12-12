@@ -1,0 +1,60 @@
+<section class="cm" aria-label="Code map">
+  <div class="cm-bar">
+    <div class="cm-pick">
+      <label class="cm-lbl mono">REPO
+        <select class="cm-select mono" data-act="cm-repo" aria-label="Repository">{{#each repos}}<option value="{{id}}"{{#if selected}} selected{{/if}}>{{label}}</option>{{/each}}</select>
+      </label>
+      {{#if sourceLabel}}<span class="cm-src mono" data-state="{{sourceState}}" data-tip="{{scanLabel}}">{{sourceLabel}}</span>{{/if}}
+      <button type="button" class="chipb mono" data-act="cm-rescan"{{#if rescanning}} aria-busy="true"{{/if}} data-tip="Read the folder again now">{{#if rescanning}}SCANNING…{{else}}RESCAN{{/if}}</button>
+      <button type="button" class="chipb mono cm-ghbtn" data-act="cm-gh" aria-expanded="{{#if ghOpen}}true{{else}}false{{/if}}">+ GITHUB REPO</button>
+      {{#if isGh}}<button type="button" class="chipb mono" data-act="cm-gh-remove">REMOVE</button>{{/if}}
+    </div>
+    <div class="cm-layers mono" role="group" aria-label="Map layers">{{#each layers}}<button type="button" class="cm-layer" data-act="cm-layer" data-v="{{key}}" data-kind="{{kind}}" aria-pressed="{{#if on}}true{{else}}false{{/if}}">{{label}}</button>{{/each}}</div>
+  </div>
+  {{#if ghOpen}}<div class="cm-gh">
+    <label class="mono small" for="cm-gh-in">GitHub repository (owner/name). Read through your signed-in <b>gh</b>; nothing is cloned.</label>
+    <div class="cm-gh-row"><input id="cm-gh-in" class="cm-input mono" data-act="cm-gh-text" data-keep="cm-gh-text" value="{{ghText}}" placeholder="owner/repo" autocomplete="off" spellcheck="false">
+      <button type="button" class="chipb mono" data-act="cm-gh-add"{{#if ghBusy}} aria-busy="true"{{/if}}>{{#if ghBusy}}ADDING…{{else}}ADD{{/if}}</button></div>
+    {{#if hasGhError}}<p class="cm-err mono small" role="alert">{{ghError}}</p>{{/if}}
+  </div>{{/if}}
+  {{#if error}}<div class="cm-msg mono" data-state="fail" role="alert">{{error}}</div>{{/if}}
+  {{#if hasNote}}<div class="cm-msg mono" data-state="wait">{{note}}</div>{{/if}}
+  {{#if loading}}<div class="cm-msg mono">READING THE REPOSITORY…</div>{{/if}}
+  {{#if hasEmpty}}<div class="cm-msg mono">{{emptyText}}</div>{{/if}}
+  {{#if hasMap}}
+  <div class="cm-kpis">{{#each kpis}}<div class="cm-kpi" data-state="{{state}}"><span class="lbl mono">{{label}}</span><b>{{value}}</b>{{#if hasSub}}<small class="mono dim">{{sub}}</small>{{/if}}</div>{{/each}}</div>
+  <div class="cm-main">
+    <div class="cm-mapwrap">
+      <div class="cm-h">
+        <nav class="cm-crumbs mono" aria-label="Folder">{{#if canUp}}<button type="button" class="cm-up" data-act="cm-up" aria-label="Up one folder">&#8593;</button>{{/if}}{{#each crumbs}}<button type="button" class="cm-crumb" data-act="cm-dir" data-v="{{path}}"{{#if last}} aria-current="page"{{/if}}>{{label}}</button>{{/each}}</nav>
+        <span class="mono dim small">{{scanLabel}} · tile size = lines · click a folder to open it</span>
+      </div>
+      <div class="cm-map">
+        {{#each tiles}}<button type="button" class="cm-tile" data-act="{{act}}" data-v="{{path}}"{{#if isDir}} data-dir="1"{{/if}}{{#if isMore}} data-more="1"{{/if}} data-heat="{{heat}}"{{#if collision}} data-collide="1"{{/if}}{{#if mod}} data-mod="1"{{/if}} data-hot="{{hot}}" data-cover="{{cover}}"{{#if selected}} aria-pressed="true"{{/if}}{{#if small}} data-small="1"{{/if}}{{#if tiny}} data-tiny="1"{{/if}} aria-label="{{aria}}" data-tip="{{label}} · {{sub}}" style="left:{{x}};top:{{y}};width:{{w}};height:{{h}}">
+          <span class="cm-name mono">{{#if isDir}}{{label}}/{{else}}{{label}}{{/if}}</span><span class="cm-sub mono">{{sub}}</span>{{#if mod}}<span class="cm-mod mono">{{modLabel}}</span>{{/if}}{{#if collision}}<span class="cm-warn mono">&#9888; 2+ AGENTS</span>{{/if}}
+        </button>{{/each}}
+        <svg class="cm-trails" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{{#each trails}}<path d="{{d}}" data-model="{{model}}"></path>{{/each}}</svg>
+        {{#each dots}}<span class="cm-agent mono" data-model="{{model}}" data-state="{{state}}"{{#if working}} data-working="1"{{/if}} role="img" aria-label="{{aria}}" style="{{pos}};top:{{y}}"><i></i>{{label}}</span>{{/each}}
+      </div>
+      <div class="cm-legend mono">{{#each legend}}<span data-state="{{state}}"><i></i>{{text}}</span>{{/each}}</div>
+    </div>
+    <div class="cm-side">
+      {{#each sel}}<div class="cm-ins" role="region"{{#if hasCollision}} data-state="ask"{{/if}} aria-label="Selected">
+        <div class="cm-kick mono">{{kicker}}</div>
+        <h2 class="cm-title mono">{{title}}</h2>
+        {{#if hasCollision}}<p class="cm-col">{{collisionText}}</p>{{/if}}
+        {{#if canOpen}}<button type="button" class="chipb mono" data-act="cm-dir" data-v="{{path}}">OPEN FOLDER</button>{{/if}}
+        {{#if hasAgents}}<div class="cm-sec"><h3>AGENTS HERE</h3>{{#each agents}}<div class="cm-row mono"><span data-model="{{model}}" class="cm-who">{{name}}</span><span>{{text}}</span></div>{{/each}}</div>{{/if}}
+        {{#if showBlast}}<div class="cm-sec"><h3>BLAST RADIUS</h3><p class="cm-p">{{blastText}}</p>{{#if hasBlast}}<div class="cm-chips mono">{{#each blast}}<button type="button" class="cm-chip" data-act="cm-sel" data-v="{{path}}">{{label}}</button>{{/each}}</div>{{/if}}</div>{{/if}}
+        <div class="cm-stats">{{#each stats}}<div data-state="{{state}}"><b class="mono">{{v}}</b><small>{{k}}</small></div>{{/each}}</div>
+        {{#if hasTests}}<div class="cm-sec"><h3>TESTS THAT COVER IT</h3><div class="cm-chips mono">{{#each tests}}<button type="button" class="cm-chip" data-act="cm-sel" data-v="{{path}}">{{path}}</button>{{/each}}</div></div>{{/if}}
+        <div class="cm-sec"><h3>EDITS, LAST 7 DAYS</h3><div class="cm-spark" role="img" aria-label="{{sparkText}}">{{#each spark}}<i{{#if on}} data-on="1"{{/if}} data-tip="{{tip}}" style="height:{{h}}"></i>{{/each}}</div><p class="mono dim small">{{sparkText}}</p></div>
+      </div>{{/each}}
+      <div class="cm-hot">
+        <h3>{{hotTitle}}</h3>
+        {{#if hasHot}}{{#each hot}}<button type="button" class="cm-hrow mono" data-act="cm-sel" data-v="{{path}}"><span>{{path}}</span><span data-state="{{state}}">{{edits}} · {{tests}}</span></button>{{/each}}{{else}}<p class="mono dim small">No agent edits in the last 7 days.</p>{{/if}}
+      </div>
+    </div>
+  </div>
+  {{/if}}
+</section>
