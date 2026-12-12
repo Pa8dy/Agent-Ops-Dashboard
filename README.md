@@ -232,8 +232,9 @@ All tests are plain Node scripts with no dependencies. Each starts its own serve
 | `node test/v3-server-core.js` | v3 server: approval, digest, history, projects, Codex | about 15 s |
 | `node test/v3-server.js` | v3 safety and privacy (see "Tests" under v3 above) | about a minute |
 | `node test/codemap.js` | Code map scan, layers and access rules | a few seconds |
+| `node test/security.js` | theme rule bypasses, malformed hook input, malicious theme installs | about 10 s |
 
-GitHub runs all five on every pull request and every push to `main` (`.github/workflows/tests.yml`, Node 18 and 22 on Linux and Windows). Not covered by any test: how the Claude Code terminal prompt behaves while the permission hook is waiting. That still needs one run by hand on a real session, as described in `docs/build-notes.md` (v3 Phase 0, Spike 1).
+GitHub runs all six on every pull request and every push to `main` (`.github/workflows/tests.yml`, Node 18 and 22 on Linux and Windows). Not covered by any test: how the Claude Code terminal prompt behaves while the permission hook is waiting. That still needs one run by hand on a real session, as described in `docs/build-notes.md` (v3 Phase 0, Spike 1).
 
 ## Licence
 
